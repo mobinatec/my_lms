@@ -1,0 +1,1 @@
+const express=require('express');const c=require('./auth.controller');const adminAuth=require('../../middlewares/adminAuth');const r=express.Router();r.post('/login',c.login);r.get('/me',adminAuth,(req,res)=>res.json({success:true,data:req.adminUser}));module.exports=r;
