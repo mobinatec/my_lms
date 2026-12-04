@@ -8,3 +8,4 @@ backend/data/submissions.json
 backups/
 production-data/
 *.sql.gz
+backend/src/data/
