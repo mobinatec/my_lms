@@ -86,7 +86,7 @@ rollback() {
 
     tar -xzf "$BACKUP" -C "$APP_DIR"
 
-    "${COMPOSE[@]}" up -d --build
+    "${COMPOSE[@]}" up -d --no-build --pull never
 
     echo "Rollback attempted."
     echo "Backup: $BACKUP"
@@ -108,7 +108,8 @@ done
 
 echo "Deploying $REV"
 
-"${COMPOSE[@]}" up -d --build
+"${COMPOSE[@]}" build --pull=false
+"${COMPOSE[@]}" up -d --no-build --pull never
 
 HEALTHY=0
 
