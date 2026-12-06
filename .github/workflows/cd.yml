@@ -43,8 +43,10 @@ jobs:
           chmod 700 ~/.ssh
           printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
-          ssh-keyscan -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts
-
+          ssh-keyscan -v -T 15 -p 22 "$DEPLOY_HOST" >> ~/.ssh/known_hosts 2>&1 || {
+             echo "SSH key scan failed"
+             exit 1
+           }
       - name: Deploy production
         env:
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
