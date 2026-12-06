@@ -1,36 +1,135 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -Eeuo pipefail
 
-TAG="${1:?release tag is required}"
-REMOTE_DIR="$(cd "$(dirname "$0")" && pwd)"
+TAG="${1:?Usage: ./deploy-production.sh v6.2.0}"
 
-cd "$REMOTE_DIR"
-git fetch --tags --prune origin
+REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
+APP_DIR="/srv/codesazan"
+ENV_FILE="$APP_DIR/.env"
+BACKUP_DIR="$APP_DIR/backups/deployments"
 
-git rev-parse --verify "refs/tags/$TAG" >/dev/null
-PREVIOUS="$(git rev-parse HEAD)"
-echo "Deploying $TAG (previous: $PREVIOUS)"
+APP_DIRS=(backend worker notification-worker frontend)
 
-git checkout --detach "$TAG"
+if [[ ! "$TAG" =~ ^v[0-9]+(\.[0-9]+){2,}([+-][A-Za-z0-9.-]+)?$ ]]; then
+  echo "Invalid release tag: $TAG"
+  exit 2
+fi
+
+for f in "$ENV_FILE" \
+  "$APP_DIR/docker-compose.yml" \
+  "$APP_DIR/docker-compose.production.yml"; do
+  [[ -f "$f" ]] || { echo "Missing: $f"; exit 1; }
+done
+
+command -v rsync >/dev/null || {
+  echo "rsync is required"
+  exit 1
+}
+
+exec 9>"$APP_DIR/.deploy.lock"
+flock -n 9 || { echo "Another deployment is running"; exit 1; }
+
+COMPOSE=(
+  docker compose
+  --project-directory "$APP_DIR"
+  --env-file "$ENV_FILE"
+  -f "$APP_DIR/docker-compose.yml"
+  -f "$APP_DIR/docker-compose.production.yml"
+)
+
+git -C "$REPO_DIR" fetch origin --tags --prune
+
+git -C "$REPO_DIR" rev-parse \
+  --verify "refs/tags/${TAG}^{commit}" >/dev/null
+
+STAGE="$(mktemp -d "$APP_DIR/.stage.XXXXXX")"
+
+mkdir -p "$BACKUP_DIR"
+
+BACKUP="$BACKUP_DIR/pre-${TAG}-$(date +%Y%m%d-%H%M%S).tar.gz"
+
+cleanup() {
+  rm -rf "$STAGE"
+}
+trap cleanup EXIT
+
+git -C "$REPO_DIR" archive "$TAG" | tar -xf - -C "$STAGE"
+
+for dir in "${APP_DIRS[@]}"; do
+  [[ -d "$STAGE/$dir" ]] || {
+    echo "Missing build context in release: $dir"
+    exit 1
+  }
+  [[ -d "$APP_DIR/$dir" ]] || {
+    echo "Missing production directory: $dir"
+    exit 1
+  }
+done
+
+# Back up application code only.
+# Never overwrite .env, Compose, Nginx, SSL or persistent data.
+tar -czf "$BACKUP" -C "$APP_DIR" "${APP_DIRS[@]}"
+
+DEPLOY_STARTED=0
 
 rollback() {
-  echo "Deployment failed; rolling back to $PREVIOUS"
-  git checkout --detach "$PREVIOUS" || true
-  docker compose -f docker-compose.yml -f docker-compose.production.yml up -d --build
+  local status=$?
+  trap - ERR
+  set +e
+
+  if [[ "$DEPLOY_STARTED" == "1" ]]; then
+    echo "Deployment failed. Restoring previous files..."
+
+    for dir in "${APP_DIRS[@]}"; do
+      rm -rf "$APP_DIR/$dir"
+    done
+
+    tar -xzf "$BACKUP" -C "$APP_DIR"
+
+    "${COMPOSE[@]}" up -d --build
+
+    echo "Rollback attempted."
+    echo "Backup: $BACKUP"
+  fi
+
+  exit "$status"
 }
+
 trap rollback ERR
 
-docker compose -f docker-compose.yml -f docker-compose.production.yml config >/dev/null
-docker compose -f docker-compose.yml -f docker-compose.production.yml up -d --build
+DEPLOY_STARTED=1
+
+for dir in "${APP_DIRS[@]}"; do
+  rsync -a --delete "$STAGE/$dir/" "$APP_DIR/$dir/"
+done
+
+# Validate production configuration before changing containers.
+"${COMPOSE[@]}" config >/dev/null
+
+echo "Deploying $TAG"
+
+"${COMPOSE[@]}" up -d --build
+
+HEALTHY=0
 
 for i in $(seq 1 30); do
-  if docker compose -f docker-compose.yml -f docker-compose.production.yml exec -T backend wget -q -O - http://localhost:4000/api/health >/dev/null 2>&1; then
-    echo "Production health check passed."
-    trap - ERR
-    exit 0
+  if "${COMPOSE[@]}" exec -T backend \
+    wget -q -O - \
+    http://127.0.0.1:4000/api/health >/dev/null 2>&1; then
+    HEALTHY=1
+    break
   fi
+
   sleep 5
 done
 
-echo "Production health check failed."
-exit 1
+if [[ "$HEALTHY" != "1" ]]; then
+  echo "Health check failed"
+fi
+[[ "$HEALTHY" == "1" ]]
+
+DEPLOY_STARTED=0
+trap - ERR
+
+echo "Deployment successful: $TAG"
+echo "Backup: $BACKUP"
