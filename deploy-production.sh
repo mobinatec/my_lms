@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-TAG="${1:?Usage: ./deploy-production.sh v6.2.0}"
+REV="${1:?Usage: ./deploy-production.sh <tag-or-commit-sha>}"
 
 REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
 APP_DIR="/srv/codesazan"
@@ -10,8 +10,8 @@ BACKUP_DIR="$APP_DIR/backups/deployments"
 
 APP_DIRS=(backend worker notification-worker frontend)
 
-if [[ ! "$TAG" =~ ^v[0-9]+(\.[0-9]+){2,}([+-][A-Za-z0-9.-]+)?$ ]]; then
-  echo "Invalid release tag: $TAG"
+if [[ ! "$REV" =~ ^v[0-9]+(\.[0-9]+){2,}([+-][A-Za-z0-9.-]+)?$ && ! "$REV" =~ ^[0-9a-f]{40}$ ]]; then
+  echo "Invalid release reference: $REV"
   exit 2
 fi
 
@@ -40,20 +40,20 @@ COMPOSE=(
 git -C "$REPO_DIR" fetch origin --tags --prune
 
 git -C "$REPO_DIR" rev-parse \
-  --verify "refs/tags/${TAG}^{commit}" >/dev/null
+  --verify "${REV}^{commit}" >/dev/null
 
 STAGE="$(mktemp -d "$APP_DIR/.stage.XXXXXX")"
 
 mkdir -p "$BACKUP_DIR"
 
-BACKUP="$BACKUP_DIR/pre-${TAG}-$(date +%Y%m%d-%H%M%S).tar.gz"
+BACKUP="$BACKUP_DIR/pre-${REV:0:12}-$(date +%Y%m%d-%H%M%S).tar.gz"
 
 cleanup() {
   rm -rf "$STAGE"
 }
 trap cleanup EXIT
 
-git -C "$REPO_DIR" archive "$TAG" | tar -xf - -C "$STAGE"
+git -C "$REPO_DIR" archive "$REV" | tar -xf - -C "$STAGE"
 
 for dir in "${APP_DIRS[@]}"; do
   [[ -d "$STAGE/$dir" ]] || {
@@ -106,7 +106,7 @@ done
 # Validate production configuration before changing containers.
 "${COMPOSE[@]}" config >/dev/null
 
-echo "Deploying $TAG"
+echo "Deploying $REV"
 
 "${COMPOSE[@]}" up -d --build
 
@@ -131,5 +131,5 @@ fi
 DEPLOY_STARTED=0
 trap - ERR
 
-echo "Deployment successful: $TAG"
+echo "Deployment successful: $REV"
 echo "Backup: $BACKUP"
