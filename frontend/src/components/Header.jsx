@@ -24,6 +24,7 @@ export default function Header() {
   const activeUser = adminSession?.role === 'admin' ? adminSession : user;
 
   useEffect(() => {
+    document.title = 'مبینافناوران | توسعه نرم‌افزار، مشاوره فناوری و آموزش';
     getSiteSettings().then((next) => {
       setSettings(next);
       if (next?.favicon) {
