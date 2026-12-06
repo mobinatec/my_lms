@@ -24,7 +24,11 @@ function verifyPassword(password,stored){
 }
 const roleDefaults=()=>{try{return readJson(rolesFile)}catch{return[]}};
 async function seed(){
-  const pool=getPool(), users=readJson(file), roles=roleDefaults();
+  const pool=getPool();
+  const fs=require('fs');
+  const users=fs.existsSync(file)?readJson(file):[];
+  if(!Array.isArray(users))throw new Error('users.json must contain a JSON array');
+  const roles=roleDefaults();
   for(const r of roles){await pool.query(`INSERT INTO roles(key,title,permissions,is_system) VALUES($1,$2,$3::jsonb,$4) ON CONFLICT(key) DO NOTHING`,[r.key,r.title,JSON.stringify(r.permissions||[]),!!r.system]);}
   const demoPassword=process.env.DEMO_PASSWORD||'';
   const seeds=[['admin','admin@codesazan.local','مدیر سیستم','admin',demoPassword],['employee','employee@codesazan.local','کارمند نمونه','employee',demoPassword],['teacher','teacher@codesazan.local','مدرس نمونه','teacher',demoPassword],['team','team@codesazan.local','عضو تیم نمونه','team',demoPassword],['user','user@codesazan.local','کاربر نمونه','user',demoPassword]];
