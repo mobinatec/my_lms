@@ -14,6 +14,6 @@ export default function CourseCard({course}){
     <p>{course.summary}</p>
     <div className="course-card-meta"><span>◷ {course.duration}</span><span>▣ {(course.lessons||[]).length} جلسه</span></div>
     <div className="stack-row">{(course.topics||[]).slice(0,3).map(x=><span className="badge" key={x}>{x}</span>)}</div>
-    <Link className="btn btn-outline full-btn" to={`/courses/${course.id}`}>مشاهده جزئیات دوره</Link>
+    <Link className="btn btn-outline full-btn" to={`/courses/${course.id}`}>مشاهده دمو و سرفصل‌های دوره</Link>
   </article>
 }
