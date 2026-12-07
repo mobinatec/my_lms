@@ -61,7 +61,10 @@ export default function Contact() {
                   <b>شبکه‌های اجتماعی و راه‌های ارتباطی</b>
                   <div style={{display:'flex',flexWrap:'wrap',gap:12,marginTop:12}}>
                     {socials.map(item => {
-                      const displayValue = String(item.value).replace(/^https?:\\/\\//i, '').replace(/^(t\\.me|instagram\\.com)\\//i, '@').replace(/\\/$/, '');
+                      const displayValue = String(item.value).trim()
+                        .replace('https://', '').replace('http://', '')
+                        .replace('t.me/', '@').replace('instagram.com/', '@')
+                        .replace(/\\/$/, '');
                       return (
                         <a
                           key={item.key}
