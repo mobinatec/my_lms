@@ -1,11 +1,11 @@
 import React,{useState} from 'react';
 export default function PortfolioCard({item}){
  const [open,setOpen]=useState(false); const [activeImage,setActiveImage]=useState(0);
- const initials=item.title.trim().slice(0,2); const images=item.images||[];
+ const initials=item.title.trim().slice(0,2); const previewById={p1:'/project-demo/gallery-1.svg',p2:'/project-demo/clinic.svg',p3:'/project-demo/mobile.svg',p4:'/project-demo/lms.svg',p5:'/project-demo/corporate.svg',p6:'/project-demo/restaurant.svg'}; const images=item.images?.length?item.images:[previewById[item.id]||'/project-demo/software.svg'];
  const showGallery=()=>{setActiveImage(0);setOpen(true)};
  return <>
   <article className="portfolio-card-v2" style={{'--accent':item.accent||'#22d3ee'}} onClick={showGallery}>
-   <div className="portfolio-art">{images[0]?<img src={images[0]} alt=""/>:<><span className="art-grid"/><span className="art-code">{initials}</span></>}<span className="art-year">{item.year}</span><span className="art-arrow">↗</span></div>
+   <div className="portfolio-art">{images[0]?<img src={images[0]} alt={`${item.title} - پیش‌نمایش پروژه`} loading="lazy"/>:<><span className="art-grid"/><span className="art-code">{initials}</span></>}<span className="art-year">{item.year}</span><span className="art-arrow">↗</span></div>
    <div className="portfolio-body"><div className="portfolio-topline"><span>{item.client}</span><span>{item.category}</span></div><h3>{item.title}</h3><p>{item.summary}</p><div className="portfolio-bottom"><div className="stack-row">{(item.stack||[]).slice(0,3).map(s=><span className="badge" key={s}>{s}</span>)}</div><div className="portfolio-actions"><button type="button" className="portfolio-view gallery-trigger" onClick={e=>{e.stopPropagation();showGallery()}}>گالری و دموی پروژه ↗</button>{item.liveUrl&&<a className="portfolio-live-link" href={item.liveUrl} target="_blank" rel="noreferrer" onClick={e=>e.stopPropagation()}>{item.liveLabel||'سایت عملیاتی مشتری'} ↗</a>}</div></div></div>
   </article>
   {open&&<div className="modal-backdrop" onClick={()=>setOpen(false)}><div className="editor-modal portfolio-modal" onClick={e=>e.stopPropagation()}>
