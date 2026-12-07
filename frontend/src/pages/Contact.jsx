@@ -65,7 +65,7 @@ export default function Contact() {
                       const displayValueRaw = String(item.value).trim()
                         .replace('https://', '').replace('http://', '')
                         .replace('t.me/', '@').replace('instagram.com/', '@')
-                        .replace(/\\/$/, '');
+                      const displayValue = displayValueRaw.endsWith('/') ? displayValueRaw.slice(0, -1) : displayValueRaw;
                       return (
                         <a
                           key={item.key}
