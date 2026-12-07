@@ -6,7 +6,8 @@ const externalUrl = (value, platform) => {
   const raw = String(value || '').trim();
   if (!raw) return '';
   if (/^https?:\/\//i.test(raw)) return raw;
-  if (platform === 'telegram') return `https://t.me/${raw.replace(/^@/, '').replace(/^\/+/, '')}`;
+                        .replace('instagram.com/', '@');
+                      const displayValue = displayValueRaw.endsWith('/') ? displayValueRaw.slice(0, -1) : displayValueRaw;
   if (platform === 'instagram') return `https://instagram.com/${raw.replace(/^@/, '').replace(/^\/+/, '')}`;
   return `https://${raw}`;
 };
@@ -61,7 +62,7 @@ export default function Contact() {
                   <b>شبکه‌های اجتماعی و راه‌های ارتباطی</b>
                   <div style={{display:'flex',flexWrap:'wrap',gap:12,marginTop:12}}>
                     {socials.map(item => {
-                      const displayValue = String(item.value).trim()
+                      const displayValueRaw = String(item.value).trim()
                         .replace('https://', '').replace('http://', '')
                         .replace('t.me/', '@').replace('instagram.com/', '@')
                         .replace(/\\/$/, '');
