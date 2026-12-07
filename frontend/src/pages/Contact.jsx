@@ -59,12 +59,41 @@ export default function Contact() {
               <div className="info-row">
                 <div>
                   <b>شبکه‌های اجتماعی و راه‌های ارتباطی</b>
-                  <div style={{display:'flex',flexWrap:'wrap',gap:10,marginTop:10}}>
-                    {socials.map(item => (
-                      <a key={item.key} className="btn btn-outline" href={item.href} target="_blank" rel="noopener noreferrer">
-                        {item.label}
-                      </a>
-                    ))}
+                  <div style={{display:'flex',flexWrap:'wrap',gap:12,marginTop:12}}>
+                    {socials.map(item => {
+                      const displayValue = String(item.value).replace(/^https?:\\/\\//i, '').replace(/^(t\\.me|instagram\\.com)\\//i, '@').replace(/\\/$/, '');
+                      return (
+                        <a
+                          key={item.key}
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`ارتباط از طریق ${item.label}`}
+                          style={{
+                            display:'inline-flex',alignItems:'center',gap:10,padding:'9px 14px',
+                            border:'1px solid var(--line)',borderRadius:14,background:'var(--surface)',
+                            color:'var(--text)',textDecoration:'none',transition:'transform .2s ease, border-color .2s ease',
+                            boxShadow:'0 6px 18px rgba(0,0,0,.06)'
+                          }}
+                        >
+                          <span style={{
+                            width:38,height:38,display:'grid',placeItems:'center',borderRadius:12,
+                            background:item.key === 'telegram' ? 'rgba(36,161,222,.13)' : 'color-mix(in srgb,var(--cyan) 12%,transparent)',
+                            color:item.key === 'telegram' ? '#24A1DE' : 'var(--cyan)',flex:'0 0 38px'
+                          }}>
+                            {item.key === 'telegram' ? (
+                              <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true">
+                                <path d="M21.7 4.35 18.5 19.4c-.24 1.06-.87 1.32-1.76.82l-4.86-3.58-2.35 2.26c-.26.26-.48.48-.98.48l.35-4.94 8.99-8.12c.39-.35-.08-.55-.6-.2L6.18 13.2l-4.78-1.5c-1.04-.33-1.06-1.04.22-1.55L20.3 2.9c.87-.32 1.63.21 1.4 1.45Z"/>
+                              </svg>
+                            ) : item.key === 'instagram' ? '◎' : '↗'}
+                          </span>
+                          <span style={{display:'grid',gap:2,textAlign:'right'}}>
+                            <small style={{fontSize:'.72rem',color:'var(--muted)',lineHeight:1.4}}>{item.label}</small>
+                            <b dir="ltr" style={{fontSize:'.84rem',fontWeight:700,lineHeight:1.5}}>{displayValue}</b>
+                          </span>
+                        </a>
+                      );
+                    })}
                   </div>
                 </div>
               </div>
