@@ -548,3 +548,38 @@ html{scroll-padding-top:92px}.section,.page-header,.course-hero{scroll-margin-to
 .demo-notice button{border:0;background:transparent;color:inherit;font-size:1.2rem;cursor:pointer}
 .demo-disclaimer{display:block;padding:0 24px 18px;color:var(--muted);font-size:.72rem}
 @media(max-width:600px){.demo-screen{margin:14px 12px;min-height:0}.demo-stat-row{gap:7px;margin-inline:12px}.demo-stat-row>div{padding:10px}.demo-product-grid{gap:7px;margin-inline:12px}.demo-product{padding:8px}.demo-product-art{height:65px}.demo-welcome{margin:12px;padding:16px}.demo-panel{margin-inline:12px}.demo-phone-wrap{padding:12px}.portfolio-demo-tabs{padding-inline:14px}}
+
+
+/* Enhanced interactive portfolio demo workspaces */
+.demo-app{background:#f4f7fb;color:#172338;min-height:520px}
+.demo-app-nav{display:flex;gap:7px;overflow-x:auto;padding:10px 16px;background:#fff;border-bottom:1px solid #e2e8f0}
+.demo-app-nav button,.demo-corporate-tabs button{white-space:nowrap;border:0;border-radius:9px;padding:8px 13px;background:transparent;color:#526174;font:inherit;font-size:.76rem;cursor:pointer}
+.demo-app-nav button.active,.demo-corporate-tabs button.active{background:#e0f2fe;color:#0369a1;font-weight:800}
+.demo-shop-tools{display:flex;gap:9px;margin:0 20px 14px}
+.demo-shop-tools input,.demo-shop-tools select,.demo-panel input{min-width:0;border:1px solid #d5deea;border-radius:9px;background:#fff;color:#172338;padding:10px 12px;font:inherit;font-size:.78rem}
+.demo-shop-tools input{flex:1}
+.demo-product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.demo-product{min-width:0}
+.demo-product-art{height:90px}
+.demo-cart-line{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #e7edf4;font-size:.8rem}
+.demo-cart-line>span small{display:block;color:#64748b;font-size:.7rem}
+.demo-cart-line>div{display:flex;align-items:center;gap:9px}
+.demo-cart-line button{width:28px;height:28px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;color:#0f766e;cursor:pointer;font-size:1rem}
+.demo-total{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #dbe3ec;padding:14px 0;margin-top:8px;font-size:.82rem}
+.demo-total strong{color:#0f766e}
+.demo-primary-action{display:block;width:100%;margin-top:12px;padding:11px 15px;border:0;border-radius:10px;background:#0e7490;color:#fff;font:inherit;font-size:.8rem;cursor:pointer}
+.demo-bank-balance{margin:18px 20px;padding:22px;border-radius:15px;background:linear-gradient(125deg,#0f766e,#164e63);color:white;display:grid;gap:7px}
+.demo-bank-balance small,.demo-bank-balance span{color:#c8f7ed;font-size:.75rem}
+.demo-bank-balance strong{font-size:1.45rem}
+.demo-bank-actions{margin:0 20px 16px}
+.demo-panel label{display:grid;gap:6px;margin:10px 0;font-size:.75rem;color:#475569}
+.demo-panel label input{width:100%}
+.demo-player{margin-top:14px;padding:14px;border-radius:12px;background:#0f172a;color:#fff;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.demo-player>div{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#0e7490}
+.demo-player>b{flex:1;font-size:.78rem}
+.demo-player button{border:1px solid #5eead4;border-radius:8px;padding:7px 10px;background:transparent;color:#99f6e4;font:inherit;font-size:.7rem;cursor:pointer}
+.demo-quiz-option{margin:10px 7px 0 0;padding:8px 15px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#334155;cursor:pointer}
+.demo-quiz-option.active{border-color:#0e7490;background:#ecfeff;color:#0e7490}
+.demo-corporate-tabs{display:flex;gap:7px;margin:0 20px 14px;padding:7px;background:#fff;border-radius:12px}
+.demo-footnote{text-align:center;padding:11px;color:#718096;font-size:.68rem;border-top:1px solid #e2e8f0;background:#fff}
+@media(max-width:650px){.demo-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-inline:12px}.demo-shop-tools{margin-inline:12px}.demo-app-nav{padding-inline:10px}.demo-bank-balance{margin-inline:12px}.demo-bank-actions{margin-inline:12px}.demo-cart-line{align-items:flex-start}.demo-player{align-items:flex-start}}
