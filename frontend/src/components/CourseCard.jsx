@@ -3,8 +3,9 @@ import {Link} from 'react-router-dom';
 
 export default function CourseCard({course}){
   const type=course.courseType||((course.plans||[]).some(p=>p.free===true&&p.guestAllowed!==false)?'free':'paid'); const label=type==='free'?'رایگان':type==='vip'?'VIP':'پولی';
+  const courseArt = course.id === 'c1' ? '/course-art/web.svg' : course.id === 'c2' ? '/course-art/react.svg' : course.id === 'c3' ? '/course-art/backend.svg' : '/course-art/code.svg';
   return <article className="course-card card">
-    <div className="course-cover">
+    <div className="course-cover"><img src={courseArt} alt="" loading="lazy" />
       {type!=='paid'&&<span className={`course-ribbon ${type==='free'?'free-ribbon':'vip-ribbon'}`}>{label}</span>}
       <span>{course.level}</span><b>01</b>
     </div>
