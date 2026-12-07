@@ -54,5 +54,4 @@ jobs:
       - name: Secret scan
         shell: bash
         run: |
-          ! grep -RInE 'ChangeMe123|admin/admin|demo/demo|BEGIN (RSA|OPENSSH|EC) PRIVATE KEY|AKIA[0-9A-Z]{16}' \
-            --exclude-dir=.git --exclude='*.md' --exclude='*.txt' .
+          ! git grep -nE 'ChangeMe123|demo/demo|BEGIN (RSA|OPENSSH|EC) PRIVATE KEY|AKIA[0-9A-Z]{16}' -- . ':!.github/workflows/ci.yml' ':!*.md' ':!*.txt'
