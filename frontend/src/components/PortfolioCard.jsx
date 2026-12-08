@@ -1,4 +1,5 @@
 import React,{useMemo,useState} from 'react';
+import PartsDemo from './PartsDemo.jsx';
 
 const money=n=>new Intl.NumberFormat('fa-IR').format(n)+' تومان';
 const catalog={
@@ -6,6 +7,7 @@ const catalog={
  p6:[{name:'پیتزای مخصوص',price:285000,icon:'🍕',group:'پیتزا'},{name:'برگر کلاسیک',price:195000,icon:'🍔',group:'برگر'},{name:'سالاد تازه',price:145000,icon:'🥗',group:'پیش‌غذا'},{name:'نوشیدنی خنک',price:65000,icon:'🥤',group:'نوشیدنی'}]
 };
 function DemoScreen({item}){
+ if(item.id==='p7') return <PartsDemo/>;
  const [section,setSection]=useState('خانه'); const [notice,setNotice]=useState(''); const [search,setSearch]=useState('');
  const [cart,setCart]=useState({}); const [category,setCategory]=useState('همه');
  const [selected,setSelected]=useState(0); const [balance,setBalance]=useState(12480000);
@@ -40,7 +42,7 @@ function DemoScreen({item}){
 
 export default function PortfolioCard({item}){
  const [open,setOpen]=useState(false); const [activeImage,setActiveImage]=useState(0); const [tab,setTab]=useState('demo');
- const initials=item.title.trim().slice(0,2); const previewById={p1:'/project-demo/gallery-1.svg',p2:'/project-demo/clinic.svg',p3:'/project-demo/mobile.svg',p4:'/project-demo/lms.svg',p5:'/project-demo/corporate.svg',p6:'/project-demo/restaurant.svg'}; const images=item.images?.length?item.images:[previewById[item.id]||'/project-demo/software.svg'];
+ const initials=item.title.trim().slice(0,2); const previewById={p1:'/project-demo/gallery-1.svg',p2:'/project-demo/clinic.svg',p3:'/project-demo/mobile.svg',p4:'/project-demo/lms.svg',p5:'/project-demo/corporate.svg',p6:'/project-demo/restaurant.svg',p7:'/project-demo/parts.svg'}; const images=item.images?.length?item.images:[previewById[item.id]||'/project-demo/software.svg'];
  const showGallery=()=>{setActiveImage(0);setTab('demo');setOpen(true)};
  return <>
   <article className="portfolio-card-v2" style={{'--accent':item.accent||'#22d3ee'}} onClick={showGallery} role="button" tabIndex={0} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showGallery()}}}>
