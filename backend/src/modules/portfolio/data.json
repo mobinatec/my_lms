@@ -91,5 +91,27 @@
     ],
     "year": 1403,
     "accent": "#60a5fa"
+  },
+  {
+    "id": "p7",
+    "title": "سامانه هوشمند تأمین و استعلام قطعات خودرو",
+    "category": "web",
+    "client": "پلتفرم تخصصی قطعات خودرو",
+    "summary": "پلتفرم یکپارچه جست‌وجوی قطعات بر اساس خودرو و کد OEM، مقایسه تأمین‌کنندگان، ثبت درخواست قیمت (RFQ) و پیگیری سفارش‌ها.",
+    "stack": [
+      "React",
+      "FastAPI",
+      "PostgreSQL",
+      "Redis",
+      "RabbitMQ"
+    ],
+    "year": 1405,
+    "accent": "#38bdf8",
+    "images": [
+      "/project-demo/parts.svg"
+    ],
+    "demoUrl": "#",
+    "liveUrl": "https://github.com/mobinatec/parts",
+    "liveLabel": "مشاهده مخزن پروژه"
   }
 ]
