@@ -15,7 +15,7 @@ permissions:
 
 concurrency:
   group: forsat-edge-route
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   deploy-edge:
@@ -46,20 +46,6 @@ jobs:
           printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -T 15 -p 22 "$DEPLOY_HOST" >> ~/.ssh/known_hosts
-      - name: Prepare Certbot image on runner
-        run: |
-          set -euo pipefail
-          docker pull certbot/certbot:latest
-          docker save certbot/certbot:latest | gzip -1 > "$RUNNER_TEMP/forsat-certbot.tar.gz"
-      - name: Transfer Certbot image to server
-        env:
-          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
-          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
-        run: |
-          set -euo pipefail
-          scp -i ~/.ssh/deploy_key -P 22 \
-            -o ServerAliveInterval=30 -o ServerAliveCountMax=10 \
-            "$RUNNER_TEMP/forsat-certbot.tar.gz" "$DEPLOY_USER@$DEPLOY_HOST:/tmp/forsat-certbot-$GITHUB_SHA.tar.gz"
       - name: Apply Forsat virtual host and TLS
         env:
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
@@ -69,7 +55,7 @@ jobs:
         run: |
           set -euo pipefail
           ssh -i ~/.ssh/deploy_key "$DEPLOY_USER@$DEPLOY_HOST" \
-            "gzip -dc '/tmp/forsat-certbot-$RELEASE_SHA.tar.gz' | docker load && rm -f '/tmp/forsat-certbot-$RELEASE_SHA.tar.gz' && cd '$DEPLOY_PATH' && git fetch origin main && git cat-file -e '$RELEASE_SHA^{commit}' && git show '$RELEASE_SHA:deploy-edge-config.sh' | bash -s -- '$RELEASE_SHA'"
+            "cd '$DEPLOY_PATH' && git fetch origin main && git cat-file -e '$RELEASE_SHA^{commit}' && git show '$RELEASE_SHA:deploy-edge-config.sh' | bash -s -- '$RELEASE_SHA'"
       - name: Cleanup SSH key
         if: always()
         run: rm -f ~/.ssh/deploy_key "$RUNNER_TEMP/forsat-certbot.tar.gz"
