@@ -20,13 +20,24 @@ trap cleanup EXIT
 
 git -C "$REPO_DIR" fetch origin main
 git -C "$REPO_DIR" cat-file -e "${REV}^{commit}"
-git -C "$REPO_DIR" archive "$REV" deploy/nginx/default.conf deploy/nginx/forsat-ssl.conf | tar -xf - -C "$STAGE"
+git -C "$REPO_DIR" archive "$REV" docker-compose.yml deploy/nginx/default.conf deploy/nginx/forsat-ssl.conf | tar -xf - -C "$STAGE"
 
 BASE_CONFIG="$STAGE/deploy/nginx/default.conf"
 SSL_CONFIG="$STAGE/deploy/nginx/forsat-ssl.conf"
+COMPOSE_SOURCE="$STAGE/docker-compose.yml"
+COMPOSE_FILE="$APP_DIR/docker-compose.yml"
+COMPOSE_BACKUP="$BACKUP_DIR/docker-compose.yml.$(date +%Y%m%d-%H%M%S).bak"
 test -s "$BASE_CONFIG"
 test -s "$SSL_CONFIG"
+test -s "$COMPOSE_SOURCE"
 test -f "$TARGET"
+test -f "$COMPOSE_FILE"
+test -f "$APP_DIR/docker-compose.production.yml"
+test -f "$APP_DIR/.env"
+
+install -d -m 750 "$BACKUP_DIR"
+cp -a "$TARGET" "$BACKUP"
+cp -a "$COMPOSE_FILE" "$COMPOSE_BACKUP"
 
 docker inspect "$EDGE_CONTAINER" >/dev/null
 docker network inspect autoparts_proxy >/dev/null
@@ -34,20 +45,32 @@ docker inspect forsat-prod-web-1 >/dev/null
 docker inspect autoparts-frontend-1 >/dev/null
 docker inspect codesazan-frontend-1 >/dev/null
 
-# Give Codesazan's frontend a unique alias on the shared edge network.
-# This prevents Docker's generic "frontend" alias from resolving to Auto Parts.
-if ! docker inspect --format='{{range $name, $value := .NetworkSettings.Networks}}{{println $name}}{{end}}' codesazan-frontend-1 | grep -qx autoparts_proxy; then
-  docker network connect --alias codesazan-frontend autoparts_proxy codesazan-frontend-1
-fi
-if ! docker inspect --format='{{json .NetworkSettings.Networks.autoparts_proxy.Aliases}}' codesazan-frontend-1 | grep -q '"codesazan-frontend"'; then
-  echo "Codesazan frontend is missing its unique autoparts_proxy alias." >&2
+# Persist the unique Codesazan frontend alias in Compose and recreate only that
+# stateless frontend container; databases, backend, workers, Parts and Forsat stay untouched.
+COMPOSE=(docker compose --project-directory "$APP_DIR" --env-file "$APP_DIR/.env" -f "$COMPOSE_FILE" -f "$APP_DIR/docker-compose.production.yml")
+install -m 640 "$COMPOSE_SOURCE" "$COMPOSE_FILE"
+if ! "${COMPOSE[@]}" config >/dev/null || ! "${COMPOSE[@]}" up -d --no-build --pull never --no-deps frontend; then
+  cp -a "$COMPOSE_BACKUP" "$COMPOSE_FILE"
+  "${COMPOSE[@]}" up -d --no-build --pull never --no-deps frontend || true
+  echo "Could not safely apply the Codesazan frontend network alias." >&2
   exit 1
 fi
+
+if ! docker inspect --format='{{json .NetworkSettings.Networks.autoparts_proxy.Aliases}}' codesazan-frontend-1 | grep -q '"codesazan-frontend"'; then
+  echo "Codesazan frontend is missing its unique autoparts_proxy alias." >&2
+  cp -a "$COMPOSE_BACKUP" "$COMPOSE_FILE"
+  "${COMPOSE[@]}" up -d --no-build --pull never --no-deps frontend || true
+  exit 1
+fi
+
 docker exec "$EDGE_CONTAINER" wget -T 10 -qO- http://codesazan-frontend/ > "$STAGE/codesazan-index.html"
 if ! grep -Eq 'مبینافناوران|کدسازان' "$STAGE/codesazan-index.html" || grep -Fq 'قطعه‌یار' "$STAGE/codesazan-index.html"; then
   echo "Unique Codesazan frontend alias does not return the Codesazan application." >&2
+  cp -a "$COMPOSE_BACKUP" "$COMPOSE_FILE"
+  "${COMPOSE[@]}" up -d --no-build --pull never --no-deps frontend || true
   exit 1
 fi
+
 if ! docker inspect --format='{{range $name, $value := .NetworkSettings.Networks}}{{println $name}}{{end}}' forsat-prod-web-1 | grep -qx autoparts_proxy; then
   echo "Forsat web container is not connected to autoparts_proxy." >&2
   exit 1
@@ -56,9 +79,6 @@ if ! docker inspect --format='{{range $name, $value := .NetworkSettings.Networks
   echo "Auto Parts frontend is not connected to autoparts_proxy." >&2
   exit 1
 fi
-
-install -d -m 750 "$BACKUP_DIR"
-cp -a "$TARGET" "$BACKUP"
 
 restore_backup() {
   cat "$BACKUP" > "$TARGET"
