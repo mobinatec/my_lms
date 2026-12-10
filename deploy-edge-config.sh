@@ -32,6 +32,22 @@ docker inspect "$EDGE_CONTAINER" >/dev/null
 docker network inspect autoparts_proxy >/dev/null
 docker inspect forsat-prod-web-1 >/dev/null
 docker inspect autoparts-frontend-1 >/dev/null
+docker inspect codesazan-frontend-1 >/dev/null
+
+# Give Codesazan's frontend a unique alias on the shared edge network.
+# This prevents Docker's generic "frontend" alias from resolving to Auto Parts.
+if ! docker inspect --format='{{range $name, $value := .NetworkSettings.Networks}}{{println $name}}{{end}}' codesazan-frontend-1 | grep -qx autoparts_proxy; then
+  docker network connect --alias codesazan-frontend autoparts_proxy codesazan-frontend-1
+fi
+if ! docker inspect --format='{{json .NetworkSettings.Networks.autoparts_proxy.Aliases}}' codesazan-frontend-1 | grep -q '"codesazan-frontend"'; then
+  echo "Codesazan frontend is missing its unique autoparts_proxy alias." >&2
+  exit 1
+fi
+docker exec "$EDGE_CONTAINER" wget -T 10 -qO- http://codesazan-frontend/ > "$STAGE/codesazan-index.html"
+if ! grep -Eq 'مبینافناوران|کدسازان' "$STAGE/codesazan-index.html" || grep -Fq 'قطعه‌یار' "$STAGE/codesazan-index.html"; then
+  echo "Unique Codesazan frontend alias does not return the Codesazan application." >&2
+  exit 1
+fi
 if ! docker inspect --format='{{range $name, $value := .NetworkSettings.Networks}}{{println $name}}{{end}}' forsat-prod-web-1 | grep -qx autoparts_proxy; then
   echo "Forsat web container is not connected to autoparts_proxy." >&2
   exit 1
