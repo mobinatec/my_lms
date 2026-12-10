@@ -108,9 +108,9 @@ install -d -m 700 "$HOME/.local/bin"
 cat > "$RENEW_SCRIPT" <<RENEW
 #!/usr/bin/env bash
 set -Eeuo pipefail
-"$DOCKER_BIN" run --rm \\
-  -v /etc/letsencrypt:/etc/letsencrypt \\
-  -v /srv/codesazan/certbot/www:/var/www/certbot \\
+"$DOCKER_BIN" run --rm \
+  -v /etc/letsencrypt:/etc/letsencrypt \
+  -v /srv/codesazan/certbot/www:/var/www/certbot \
   certbot/certbot:latest renew --webroot -w /var/www/certbot
 "$DOCKER_BIN" exec codesazan-edge-1 nginx -s reload
 RENEW
@@ -118,7 +118,7 @@ chmod 700 "$RENEW_SCRIPT"
 
 if command -v crontab >/dev/null 2>&1; then
   (crontab -l 2>/dev/null | grep -v 'forsat-certbot-renew.sh' || true
-   printf '17 3,15 * * * %s >> %s 2>&1\\n' "$RENEW_SCRIPT" "$HOME/forsat-certbot-renew.log") | crontab -
+   printf '17 3,15 * * * %s >> %s 2>&1\n' "$RENEW_SCRIPT" "$HOME/forsat-certbot-renew.log") | crontab -
 else
   echo "WARNING: crontab is unavailable; certificate renewal must be scheduled separately." >&2
 fi
