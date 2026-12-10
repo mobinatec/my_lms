@@ -60,8 +60,7 @@ jobs:
         run: |
           set -euo pipefail
           for endpoint in / /health /admin/; do
-            curl --fail --silent --show-error --retry 5 --retry-delay 3 --max-time 20 \\
-              "https://forsat.mobinatec.ir$endpoint" >/dev/null
+            curl --fail --silent --show-error --retry 5 --retry-delay 3 --max-time 20 "https://forsat.mobinatec.ir$endpoint" >/dev/null
             echo "HTTPS $endpoint: OK"
           done
       - name: Cleanup SSH key
