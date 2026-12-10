@@ -55,7 +55,7 @@ jobs:
         run: |
           set -euo pipefail
           ssh -i ~/.ssh/deploy_key "$DEPLOY_USER@$DEPLOY_HOST" \
-            "cd '$DEPLOY_PATH' && bash deploy-edge-config.sh '$RELEASE_SHA'"
+            "cd '$DEPLOY_PATH' && git fetch origin main && git cat-file -e '$RELEASE_SHA^{commit}' && git show '$RELEASE_SHA:deploy-edge-config.sh' | bash -s -- '$RELEASE_SHA'"
       - name: Cleanup SSH key
         if: always()
         run: rm -f ~/.ssh/deploy_key
