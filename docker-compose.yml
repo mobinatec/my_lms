@@ -157,7 +157,10 @@ services:
     depends_on:
       backend:
         condition: service_healthy
-    networks: [codesazan-net]
+    networks:
+      codesazan-net: {}
+      autoparts_proxy:
+        aliases: [codesazan-frontend]
 
   edge:
     image: nginx:1.27-alpine
@@ -176,4 +179,6 @@ services:
 networks:
   codesazan-net:
     driver: bridge
+  autoparts_proxy:
+    external: true
 
