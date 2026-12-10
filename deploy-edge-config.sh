@@ -68,7 +68,7 @@ if [[ "$HTTP_OK" != "1" ]]; then
 fi
 
 CERT_DIR="/etc/letsencrypt/live/$DOMAIN"
-if [[ ! -s "$CERT_DIR/fullchain.pem" || ! -s "$CERT_DIR/privkey.pem" ]]; then
+if ! docker exec "$EDGE_CONTAINER" sh -c 'test -s "$1/fullchain.pem" && test -s "$1/privkey.pem"' sh "$CERT_DIR"; then
   docker run --pull=never --rm \
     -v /etc/letsencrypt:/etc/letsencrypt \
     -v /srv/codesazan/certbot/www:/var/www/certbot \
@@ -79,8 +79,7 @@ if [[ ! -s "$CERT_DIR/fullchain.pem" || ! -s "$CERT_DIR/privkey.pem" ]]; then
     --keep-until-expiring
 fi
 
-test -s "$CERT_DIR/fullchain.pem"
-test -s "$CERT_DIR/privkey.pem"
+docker exec "$EDGE_CONTAINER" sh -c 'test -s "$1/fullchain.pem" && test -s "$1/privkey.pem"' sh "$CERT_DIR"
 
 # Enable HTTPS only after a valid certificate is present.
 cat "$BASE_CONFIG" > "$TARGET"
