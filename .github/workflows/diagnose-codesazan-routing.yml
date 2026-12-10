@@ -1,0 +1,67 @@
+name: Diagnose Codesazan routing
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/diagnose-codesazan-routing.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Configure SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          set -euo pipefail
+          : "${SSH_PRIVATE_KEY:?Missing SSH_PRIVATE_KEY}"
+          : "${DEPLOY_HOST:?Missing DEPLOY_HOST}"
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -T 15 -p 22 "$DEPLOY_HOST" >> ~/.ssh/known_hosts
+      - name: Read-only routing diagnostics
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          set -euo pipefail
+          ssh -i ~/.ssh/deploy_key "$DEPLOY_USER@$DEPLOY_HOST" 'bash -s' <<'REMOTE'
+          set -u
+          echo "=== edge container networks and aliases ==="
+          docker inspect --format '{{json .NetworkSettings.Networks}}' codesazan-edge-1
+          echo "=== candidate app containers ==="
+          for c in codesazan-frontend-1 codesazan-backend-1 autoparts-frontend-1; do
+            if docker inspect "$c" >/dev/null 2>&1; then
+              echo "--- $c ---"
+              docker inspect --format '{{json .NetworkSettings.Networks}}' "$c"
+            else
+              echo "$c not found"
+            fi
+          done
+          echo "=== active nginx vhost/upstream lines ==="
+          docker exec codesazan-edge-1 nginx -T 2>&1 | grep -E 'server_name|upstream |server (frontend|backend|autoparts-frontend|codesazan-frontend)|proxy_pass' || true
+          echo "=== upstream response fingerprints from edge ==="
+          for host in frontend backend autoparts-frontend codesazan-frontend; do
+            echo "--- $host ---"
+            docker exec codesazan-edge-1 sh -lc "wget -T 5 -qO- http://$host/ 2>/dev/null | head -c 240" || true
+            echo
+          done
+          echo "=== public host response titles ==="
+          for domain in mobinatec.ir parts.mobinatec.ir; do
+            echo "--- $domain ---"
+            curl -kfsSL --max-time 15 "https://$domain/" | head -c 350 || true
+            echo
+          done
+          REMOTE
+      - name: Cleanup SSH key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
