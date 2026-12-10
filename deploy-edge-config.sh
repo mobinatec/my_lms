@@ -101,21 +101,26 @@ curl --fail --silent --show-error --max-time 20 \
 curl --fail --silent --show-error --max-time 20 \
   --resolve "$DOMAIN:443:127.0.0.1" "https://$DOMAIN/admin/" >/dev/null
 
-# Renew certificates twice daily and reload the edge proxy after renewal.
-install -d -m 755 /usr/local/sbin /etc/cron.d
-cat > /usr/local/sbin/forsat-certbot-renew.sh <<'RENEW'
+# Renew certificates twice daily using the deploy user's crontab.
+DOCKER_BIN="$(command -v docker)"
+RENEW_SCRIPT="$HOME/.local/bin/forsat-certbot-renew.sh"
+install -d -m 700 "$HOME/.local/bin"
+cat > "$RENEW_SCRIPT" <<RENEW
 #!/usr/bin/env bash
 set -Eeuo pipefail
-docker run --rm \
-  -v /etc/letsencrypt:/etc/letsencrypt \
-  -v /srv/codesazan/certbot/www:/var/www/certbot \
+"$DOCKER_BIN" run --rm \\
+  -v /etc/letsencrypt:/etc/letsencrypt \\
+  -v /srv/codesazan/certbot/www:/var/www/certbot \\
   certbot/certbot:latest renew --webroot -w /var/www/certbot
-docker exec codesazan-edge-1 nginx -s reload
+"$DOCKER_BIN" exec codesazan-edge-1 nginx -s reload
 RENEW
-chmod 750 /usr/local/sbin/forsat-certbot-renew.sh
-cat > /etc/cron.d/forsat-certbot-renew <<'CRON'
-17 3,15 * * * root /usr/local/sbin/forsat-certbot-renew.sh >> /var/log/forsat-certbot-renew.log 2>&1
-CRON
-chmod 644 /etc/cron.d/forsat-certbot-renew
+chmod 700 "$RENEW_SCRIPT"
+
+if command -v crontab >/dev/null 2>&1; then
+  (crontab -l 2>/dev/null | grep -v 'forsat-certbot-renew.sh' || true
+   printf '17 3,15 * * * %s >> %s 2>&1\\n' "$RENEW_SCRIPT" "$HOME/forsat-certbot-renew.log") | crontab -
+else
+  echo "WARNING: crontab is unavailable; certificate renewal must be scheduled separately." >&2
+fi
 
 echo "Forsat HTTP and HTTPS ingress are healthy."
