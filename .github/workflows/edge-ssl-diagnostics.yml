@@ -48,6 +48,12 @@ jobs:
               docker inspect --format '{{range $name, $value := .NetworkSettings.Networks}}{{println $name}}{{end}}' "$container" || true
               echo "=== CERTIFICATE MOUNTS: $container ==="
               docker inspect --format '{{range .Mounts}}{{println .Source "->" .Destination}}{{end}}' "$container" | grep -E 'letsencrypt|cert|nginx' || true
+              if [ "$container" = "codesazan-edge-1" ]; then
+                for domain in codesazan.mobinatec.ir parts.mobinatec.ir forsat.mobinatec.ir; do
+                  echo "--- certificate files for $domain ---"
+                  docker exec "$container" sh -c 'for file in "/etc/letsencrypt/live/$1/fullchain.pem" "/etc/letsencrypt/live/$1/privkey.pem"; do if test -s "$file"; then echo "PRESENT: $file"; else echo "MISSING: $file"; fi; done; if test -s "/etc/letsencrypt/live/$1/fullchain.pem"; then openssl x509 -in "/etc/letsencrypt/live/$1/fullchain.pem" -noout -subject -issuer -dates -ext subjectAltName; fi' sh "$domain" || true
+                done
+              fi
             fi
           done
 
