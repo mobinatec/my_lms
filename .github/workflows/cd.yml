@@ -6,6 +6,11 @@ on:
       - main
     tags:
       - 'v*.*.*'
+    paths-ignore:
+      - "deploy/nginx/**"
+      - "deploy-edge-config.sh"
+      - ".github/workflows/deploy-edge.yml"
+      - ".github/workflows/cd.yml"
 
 concurrency:
   group: production-deploy
