@@ -64,6 +64,15 @@ jobs:
             curl --fail --silent --show-error --retry 5 --retry-delay 3 --max-time 20 "$url" >/dev/null
             echo "Public HTTPS OK: $url"
           done
+          curl --fail --silent --show-error --max-time 20 https://mobinatec.ir/ -o "$RUNNER_TEMP/codesazan.html"
+          grep -Eq 'مبینافناوران|کدسازان' "$RUNNER_TEMP/codesazan.html"
+          if grep -Fq 'قطعه‌یار' "$RUNNER_TEMP/codesazan.html"; then
+            echo "Codesazan domain returned the Auto Parts frontend." >&2
+            exit 1
+          fi
+          curl --fail --silent --show-error --max-time 20 https://parts.mobinatec.ir/ -o "$RUNNER_TEMP/parts.html"
+          grep -Fq 'قطعه‌یار' "$RUNNER_TEMP/parts.html"
+          echo "Codesazan and Auto Parts frontend identities verified."
           for endpoint in /health /admin/; do
             curl --fail --silent --show-error --retry 5 --retry-delay 3 --max-time 20 "https://forsat.mobinatec.ir$endpoint" >/dev/null
             echo "Forsat HTTPS $endpoint: OK"
