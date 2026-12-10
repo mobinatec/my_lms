@@ -69,7 +69,7 @@ fi
 
 CERT_DIR="/etc/letsencrypt/live/$DOMAIN"
 if [[ ! -s "$CERT_DIR/fullchain.pem" || ! -s "$CERT_DIR/privkey.pem" ]]; then
-  docker run --rm \
+  docker run --pull=never --rm \
     -v /etc/letsencrypt:/etc/letsencrypt \
     -v /srv/codesazan/certbot/www:/var/www/certbot \
     certbot/certbot:latest certonly \
@@ -108,7 +108,7 @@ install -d -m 700 "$HOME/.local/bin"
 cat > "$RENEW_SCRIPT" <<RENEW
 #!/usr/bin/env bash
 set -Eeuo pipefail
-"$DOCKER_BIN" run --rm \
+"$DOCKER_BIN" run --pull=never --rm \
   -v /etc/letsencrypt:/etc/letsencrypt \
   -v /srv/codesazan/certbot/www:/var/www/certbot \
   certbot/certbot:latest renew --webroot -w /var/www/certbot
