@@ -56,12 +56,16 @@ jobs:
           set -euo pipefail
           ssh -i ~/.ssh/deploy_key "$DEPLOY_USER@$DEPLOY_HOST" \
             "cd '$DEPLOY_PATH' && git fetch origin main && git cat-file -e '$RELEASE_SHA^{commit}' && git show '$RELEASE_SHA:deploy-edge-config.sh' | bash -s -- '$RELEASE_SHA'"
-      - name: Verify public Forsat website, API health and admin panel
+      - name: Verify all public HTTPS domains and Forsat API
         run: |
           set -euo pipefail
-          for endpoint in / /health /admin/; do
+          for url in https://mobinatec.ir/ https://www.mobinatec.ir/ https://parts.mobinatec.ir/ https://forsat.mobinatec.ir/; do
+            curl --fail --silent --show-error --retry 5 --retry-delay 3 --max-time 20 "$url" >/dev/null
+            echo "Public HTTPS OK: $url"
+          done
+          for endpoint in /health /admin/; do
             curl --fail --silent --show-error --retry 5 --retry-delay 3 --max-time 20 "https://forsat.mobinatec.ir$endpoint" >/dev/null
-            echo "HTTPS $endpoint: OK"
+            echo "Forsat HTTPS $endpoint: OK"
           done
       - name: Cleanup SSH key
         if: always()
