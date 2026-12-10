@@ -1,0 +1,74 @@
+name: Read-only edge SSL diagnostics
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/edge-ssl-diagnostics.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect-edge:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Configure SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          set -euo pipefail
+          : "${DEPLOY_HOST:?Missing DEPLOY_HOST}"
+          : "${SSH_PRIVATE_KEY:?Missing SSH_PRIVATE_KEY}"
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -T 15 -p 22 "$DEPLOY_HOST" >> ~/.ssh/known_hosts
+
+      - name: Inspect proxy configuration and certificates without changing the server
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          set -euo pipefail
+          ssh -i ~/.ssh/deploy_key -o BatchMode=yes "$DEPLOY_USER@$DEPLOY_HOST" 'bash -s' <<'REMOTE'
+          set -u
+          echo "=== EDGE CONTAINERS ==="
+          docker ps --format '{{.Names}} {{.Status}} {{.Ports}}' | grep -E 'edge|nginx|proxy' || true
+
+          for container in codesazan-edge-1 autoparts-edge-1; do
+            if docker inspect "$container" >/dev/null 2>&1; then
+              echo "=== CONFIG SUMMARY: $container ==="
+              docker exec "$container" nginx -T 2>&1 | grep -E '(^# configuration file|^[[:space:]]*listen[[:space:]]|^[[:space:]]*server_name[[:space:]]|^[[:space:]]*ssl_certificate(_key)?[[:space:]])' || true
+              echo "=== NETWORKS: $container ==="
+              docker inspect --format '{{range $name, $value := .NetworkSettings.Networks}}{{println $name}}{{end}}' "$container" || true
+              echo "=== CERTIFICATE MOUNTS: $container ==="
+              docker inspect --format '{{range .Mounts}}{{println .Source "->" .Destination}}{{end}}' "$container" | grep -E 'letsencrypt|cert|nginx' || true
+            fi
+          done
+
+          echo "=== LOCAL TLS CERTIFICATES SELECTED BY SNI ==="
+          for domain in codesazan.mobinatec.ir parts.mobinatec.ir forsat.mobinatec.ir; do
+            echo "--- $domain ---"
+            timeout 12 openssl s_client -connect 127.0.0.1:443 -servername "$domain" </dev/null 2>/dev/null | openssl x509 -noout -subject -issuer -dates -ext subjectAltName 2>&1 || true
+            curl -kIsS --connect-timeout 5 --max-time 12 --resolve "$domain:443:127.0.0.1" "https://$domain/" | head -n 1 || true
+          done
+
+          echo "=== CERTIFICATES PRESENT ON HOST (METADATA ONLY) ==="
+          if [ -d /etc/letsencrypt/live ]; then
+            find /etc/letsencrypt/live -mindepth 2 -maxdepth 2 -name fullchain.pem -print | while read -r cert; do
+              echo "--- $cert ---"
+              openssl x509 -in "$cert" -noout -subject -issuer -dates -ext subjectAltName 2>&1 || true
+            done
+          else
+            echo "No host /etc/letsencrypt/live directory."
+          fi
+          REMOTE
+
+      - name: Cleanup SSH key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
