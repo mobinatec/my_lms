@@ -57,6 +57,12 @@ jobs:
             fi
           done
 
+          echo "=== ALL CERTIFICATE DOMAINS STORED ON EDGE ==="
+          docker exec codesazan-edge-1 sh -c 'find /etc/letsencrypt/live -mindepth 2 -maxdepth 2 -name fullchain.pem -print 2>/dev/null' | while read -r cert; do
+            echo "--- $cert ---"
+            docker exec codesazan-edge-1 cat "$cert" | openssl x509 -noout -subject -issuer -dates -ext subjectAltName 2>&1 || true
+          done
+
           echo "=== LOCAL TLS CERTIFICATES SELECTED BY SNI ==="
           for domain in codesazan.mobinatec.ir parts.mobinatec.ir forsat.mobinatec.ir; do
             echo "--- $domain ---"
