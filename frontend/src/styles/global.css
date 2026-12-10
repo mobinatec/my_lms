@@ -583,3 +583,6 @@ html{scroll-padding-top:92px}.section,.page-header,.course-hero{scroll-margin-to
 .demo-corporate-tabs{display:flex;gap:7px;margin:0 20px 14px;padding:7px;background:#fff;border-radius:12px}
 .demo-footnote{text-align:center;padding:11px;color:#718096;font-size:.68rem;border-top:1px solid #e2e8f0;background:#fff}
 @media(max-width:650px){.demo-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-inline:12px}.demo-shop-tools{margin-inline:12px}.demo-app-nav{padding-inline:10px}.demo-bank-balance{margin-inline:12px}.demo-bank-actions{margin-inline:12px}.demo-cart-line{align-items:flex-start}.demo-player{align-items:flex-start}}
+
+/* Slightly larger header logo */
+.site-logo{width:52px;height:52px;max-width:52px;max-height:52px}
