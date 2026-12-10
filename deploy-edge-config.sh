@@ -11,7 +11,6 @@ REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
 APP_DIR="/srv/codesazan"
 TARGET="$APP_DIR/deploy/nginx/default.conf"
 EDGE_CONTAINER="codesazan-edge-1"
-DOMAIN="forsat.mobinatec.ir"
 BACKUP_DIR="$APP_DIR/backups/edge"
 STAGE="$(mktemp -d)"
 BACKUP="$BACKUP_DIR/default.conf.$(date +%Y%m%d-%H%M%S).bak"
@@ -30,77 +29,82 @@ test -s "$SSL_CONFIG"
 test -f "$TARGET"
 
 docker inspect "$EDGE_CONTAINER" >/dev/null
-docker inspect forsat-prod-web-1 >/dev/null
 docker network inspect autoparts_proxy >/dev/null
+docker inspect forsat-prod-web-1 >/dev/null
+docker inspect autoparts-frontend-1 >/dev/null
 if ! docker inspect --format='{{range $name, $value := .NetworkSettings.Networks}}{{println $name}}{{end}}' forsat-prod-web-1 | grep -qx autoparts_proxy; then
   echo "Forsat web container is not connected to autoparts_proxy." >&2
+  exit 1
+fi
+if ! docker inspect --format='{{range $name, $value := .NetworkSettings.Networks}}{{println $name}}{{end}}' autoparts-frontend-1 | grep -qx autoparts_proxy; then
+  echo "Auto Parts frontend is not connected to autoparts_proxy." >&2
   exit 1
 fi
 
 install -d -m 750 "$BACKUP_DIR"
 cp -a "$TARGET" "$BACKUP"
 
-restore_base() {
+restore_backup() {
   cat "$BACKUP" > "$TARGET"
   docker exec "$EDGE_CONTAINER" nginx -t
   docker exec "$EDGE_CONTAINER" nginx -s reload
 }
 
-# Apply the HTTP virtual host first so the ACME HTTP-01 challenge is reachable.
+# Apply HTTP virtual hosts first; ACME challenges remain reachable on all domains.
 cat "$BASE_CONFIG" > "$TARGET"
 if ! docker exec "$EDGE_CONTAINER" nginx -t; then
-  restore_base
+  restore_backup
   exit 1
 fi
 docker exec "$EDGE_CONTAINER" nginx -s reload
 
-HTTP_OK=0
-for attempt in $(seq 1 12); do
-  if curl --fail --silent --max-time 5 -H "Host: $DOMAIN" http://127.0.0.1/ >/dev/null; then
-    HTTP_OK=1
-    break
+# Preserve existing certificates. Issue only a missing certificate, without touching
+# certificates belonging to other domains.
+for DOMAIN in mobinatec.ir parts.mobinatec.ir forsat.mobinatec.ir; do
+  CERT_DIR="/etc/letsencrypt/live/$DOMAIN"
+  if ! docker exec "$EDGE_CONTAINER" sh -c 'test -s "$1/fullchain.pem" && test -s "$1/privkey.pem"' sh "$CERT_DIR"; then
+    CERT_ARGS=(-d "$DOMAIN")
+    if [[ "$DOMAIN" == "mobinatec.ir" ]]; then
+      CERT_ARGS+=(-d www.mobinatec.ir)
+    fi
+    docker run --pull=never --rm \
+      -v /etc/letsencrypt:/etc/letsencrypt \
+      -v /srv/codesazan/certbot/www:/var/www/certbot \
+      certbot/certbot:latest certonly \
+      --webroot -w /var/www/certbot \
+      "${CERT_ARGS[@]}" \
+      --non-interactive --agree-tos --register-unsafely-without-email \
+      --keep-until-expiring
   fi
-  sleep 5
+
+  if ! docker exec "$EDGE_CONTAINER" sh -c 'test -s "$1/fullchain.pem" && test -s "$1/privkey.pem"' sh "$CERT_DIR"; then
+    echo "Required certificate is still missing for $DOMAIN." >&2
+    restore_backup
+    exit 1
+  fi
 done
-if [[ "$HTTP_OK" != "1" ]]; then
-  echo "Forsat HTTP virtual host did not become reachable." >&2
-  exit 1
-fi
 
-CERT_DIR="/etc/letsencrypt/live/$DOMAIN"
-if ! docker exec "$EDGE_CONTAINER" sh -c 'test -s "$1/fullchain.pem" && test -s "$1/privkey.pem"' sh "$CERT_DIR"; then
-  docker run --pull=never --rm \
-    -v /etc/letsencrypt:/etc/letsencrypt \
-    -v /srv/codesazan/certbot/www:/var/www/certbot \
-    certbot/certbot:latest certonly \
-    --webroot -w /var/www/certbot \
-    -d "$DOMAIN" \
-    --non-interactive --agree-tos --register-unsafely-without-email \
-    --keep-until-expiring
-fi
-
-docker exec "$EDGE_CONTAINER" sh -c 'test -s "$1/fullchain.pem" && test -s "$1/privkey.pem"' sh "$CERT_DIR"
-
-# Enable HTTPS only after a valid certificate is present.
+# Enable all three HTTPS virtual hosts only after every certificate is present.
 cat "$BASE_CONFIG" > "$TARGET"
 printf '\n' >> "$TARGET"
 cat "$SSL_CONFIG" >> "$TARGET"
 if ! docker exec "$EDGE_CONTAINER" nginx -t; then
-  cat "$BASE_CONFIG" > "$TARGET"
-  docker exec "$EDGE_CONTAINER" nginx -t
-  docker exec "$EDGE_CONTAINER" nginx -s reload
+  restore_backup
   exit 1
 fi
 docker exec "$EDGE_CONTAINER" nginx -s reload
 
+# Verify each SNI receives its own trusted certificate and the expected upstream responds.
+for DOMAIN in mobinatec.ir www.mobinatec.ir parts.mobinatec.ir forsat.mobinatec.ir; do
+  curl --fail --silent --show-error --max-time 20 \
+    --resolve "$DOMAIN:443:127.0.0.1" "https://$DOMAIN/" >/dev/null
+  echo "HTTPS $DOMAIN: OK"
+done
 curl --fail --silent --show-error --max-time 20 \
-  --resolve "$DOMAIN:443:127.0.0.1" "https://$DOMAIN/" >/dev/null
-curl --fail --silent --show-error --max-time 20 \
-  --resolve "$DOMAIN:443:127.0.0.1" "https://$DOMAIN/health" >/dev/null
-curl --fail --silent --show-error --max-time 20 \
-  --resolve "$DOMAIN:443:127.0.0.1" "https://$DOMAIN/admin/" >/dev/null
+  --resolve forsat.mobinatec.ir:443:127.0.0.1 https://forsat.mobinatec.ir/health >/dev/null
+echo "HTTPS Forsat API health: OK"
 
-# Renew certificates twice daily using the deploy user's crontab.
+# Renew certificates twice daily and reload only after Certbot finishes.
 DOCKER_BIN="$(command -v docker)"
 RENEW_SCRIPT="$HOME/.local/bin/forsat-certbot-renew.sh"
 install -d -m 700 "$HOME/.local/bin"
@@ -122,4 +126,4 @@ else
   echo "WARNING: crontab is unavailable; certificate renewal must be scheduled separately." >&2
 fi
 
-echo "Forsat HTTP and HTTPS ingress are healthy."
+echo "Codesazan, Auto Parts and Forsat HTTPS virtual hosts are healthy."
