@@ -23,8 +23,8 @@ export default function Contact() {
     <>
       <div className="page-header">
         <div className="container">
-          <h1>{settings?.content?.contact?.title || 'تماس با کدسازان'}</h1>
-          <p>{settings?.content?.contact?.description || 'برای شروع پروژه، درخواست مشاوره یا ثبت‌نام در دوره‌ها، فرم زیر را پر کنید یا مستقیم تماس بگیرید.'}</p>
+          <h1>{settings?.content?.contact?.title || 'تماس با شرکت مبینا فناوران'}</h1>
+          <p>{settings?.content?.contact?.description || 'برای دریافت مشاوره، بررسی نیاز پروژه و همکاری در زمینه طراحی سایت و توسعه نرم‌افزار اختصاصی با مبینا فناوران در ارتباط باشید.'}</p>
         </div>
       </div>
 
