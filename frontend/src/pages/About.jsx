@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
+import { normalizeSiteSettings } from '../utils/normalizeSiteSettings.js';
 import SectionHead from '../components/SectionHead.jsx';
 import { getTeam,getResumeUrl,getSiteSettings } from '../api/client.js';
 
 export default function About() {
   const [team,setTeam]=useState([]); const [settings,setSettings]=useState(null);
-  useEffect(()=>{getTeam().then(setTeam).catch(()=>{});getSiteSettings().then(setSettings).catch(()=>{})},[]);
+  useEffect(()=>{getTeam().then(setTeam).catch(()=>{});getSiteSettings().then((value) => setSettings(normalizeSiteSettings(value))).catch(()=>{})},[]);
   return <>
     <div className="page-header"><div className="container"><span className="page-kicker">{settings?.content?.about?.kicker || 'THE PEOPLE BEHIND THE CODE'}</span><h1>{settings?.content?.about?.title || 'شرکت مبینا فناوران'}</h1><p>{settings?.content?.about?.description || 'مبینا فناوران در زمینه طراحی وب‌سایت و توسعه نرم‌افزارهای اختصاصی فعالیت می‌کند و از تحلیل نیاز تا طراحی، پیاده‌سازی و پشتیبانی در کنار کسب‌وکارهاست.'}</p></div></div>
     <section className="section"><div className="container">
