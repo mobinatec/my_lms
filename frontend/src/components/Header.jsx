@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { NavLink, Link, useLocation, useNavigate } from 'react-router-dom';
 import ThemeSwitcher from './ThemeSwitcher.jsx';
 import { getSiteSettings } from '../api/client.js';
+import { normalizeSiteSettings } from '../utils/normalizeSiteSettings.js';
 
 const links = [
   { to: '/', key: 'home', label: 'خانه' },
