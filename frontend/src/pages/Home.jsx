@@ -122,8 +122,8 @@ export default function Home() {
       <section className="quote-band">
         <div className="container">
           <blockquote>
-            {settings?.content?.home?.quoteText || '«مبینا فناوران با شناخت نیاز کسب‌وکار، راهکار نرم‌افزاری متناسب با فرایندهای ما طراحی و اجرا کرد.»'}
-            <div className="attribution">{settings?.content?.home?.quoteAttribution || '— مدیرعامل، دیجی‌بازار'}</div>
+            {settings?.content?.home?.quoteText || '«از تحلیل نیاز تا طراحی و توسعه نرم‌افزار اختصاصی، در تمام مراحل پروژه همراه شما هستیم.»'}
+            <div className="attribution">{settings?.content?.home?.quoteAttribution || '— مبینا فناوران'}</div>
           </blockquote>
         </div>
       </section>
@@ -133,7 +133,7 @@ export default function Home() {
         <div className="container">
           <h2>ایده بعدی خود را با ما شروع کنید</h2>
           <p>برای طراحی وب‌سایت یا توسعه نرم‌افزار اختصاصی، نیاز پروژه‌تان را با کارشناسان مبینا فناوران مطرح کنید.</p>
-          <Link to="/contact" className="btn btn-primary">رزرو مشاوره رایگان</Link>
+          <Link to="/contact" className="btn btn-primary">درخواست مشاوره پروژه</Link>
         </div>
       </section>
     </>
