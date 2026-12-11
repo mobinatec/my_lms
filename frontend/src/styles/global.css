@@ -586,3 +586,34 @@ html{scroll-padding-top:92px}.section,.page-header,.course-hero{scroll-margin-to
 
 /* Slightly larger header logo */
 .site-logo{width:54px;height:54px;max-width:54px;max-height:54px}
+
+
+/* Responsive public header: keep authenticated actions from squeezing the main navigation */
+@media (max-width: 1100px) {
+  .site-header .header-inner { gap: 12px; }
+  .site-header .nav-links { display: none; }
+  .site-header .menu-toggle { display: flex; align-items: center; justify-content: center; flex: 0 0 40px; }
+  .site-header .header-actions .cart-link,
+  .site-header .header-actions .user-hub,
+  .site-header .header-actions > .icon-btn,
+  .site-header .header-actions .header-cta { display: none !important; }
+  .site-header .brand { min-width: 0; }
+  .site-header .header-actions { margin-inline-start: auto; }
+}
+@media (max-width: 600px) {
+  .site-header .container.header-inner { gap: 8px; padding-block: 10px; }
+  .site-header .brand { font-size: 1.05rem; gap: 7px; }
+  .site-header .brand .site-logo { max-width: 38px; max-height: 38px; object-fit: contain; }
+  .site-header .header-actions { gap: 6px; }
+  .site-header .menu-toggle { width: 38px; height: 38px; }
+}
+.mobile-nav .mobile-nav-logout {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  text-align: right;
+  cursor: pointer;
+}
+.mobile-nav .mobile-nav-logout:hover { color: var(--cyan); }
