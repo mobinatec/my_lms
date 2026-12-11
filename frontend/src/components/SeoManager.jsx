@@ -94,7 +94,11 @@ export default function SeoManager() {
 
     if (blogMatch) {
       getBlogPost(decodeURIComponent(blogMatch[1])).then((post) => {
-        if (cancelled || !post) return;
+        if (cancelled) return;
+        if (!post) {
+          applyMetadata({ title: `مقاله پیدا نشد | ${BRAND}`, description: 'مقاله موردنظر در دسترس نیست.', path: normalizedPath, privatePage: true });
+          return;
+        }
         const postTitle = `${post.title} | مقالات ${BRAND}`;
         const postDescription = cleanDescription(post.excerpt || post.content, description);
         applyMetadata({
@@ -119,7 +123,11 @@ export default function SeoManager() {
 
     if (courseMatch) {
       getCourseDetail(decodeURIComponent(courseMatch[1])).then((course) => {
-        if (cancelled || !course) return;
+        if (cancelled) return;
+        if (!course) {
+          applyMetadata({ title: `دوره پیدا نشد | ${BRAND}`, description: 'دوره موردنظر در دسترس نیست.', path: normalizedPath, privatePage: true });
+          return;
+        }
         const courseTitle = `${course.title} | آموزش برنامه‌نویسی ${BRAND}`;
         const courseDescription = cleanDescription(course.summary || course.description, description);
         const topics = Array.isArray(course.topics) ? course.topics : [];
