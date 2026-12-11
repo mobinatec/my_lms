@@ -30,8 +30,8 @@ export default function Portfolio() {
   return <>
     <div className="page-header">
       <div className="container">
-        <h1>{settings?.content?.portfolio?.title || 'نمونه‌کارها'}</h1>
-        <p>{settings?.content?.portfolio?.description || 'مروری بر پروژه‌هایی که تیم کدسازان برای مشتریان مختلف طراحی و توسعه داده است.'}</p>
+        <h1>{settings?.content?.portfolio?.title || 'نمونه‌کارهای طراحی سایت و نرم‌افزار'}</h1>
+        <p>{settings?.content?.portfolio?.description || 'نمونه پروژه‌های طراحی وب‌سایت، توسعه نرم‌افزار و سامانه‌های اختصاصی مبینا فناوران را بررسی کنید.'}</p>
       </div>
     </div>
     <section className="section">
