@@ -2,7 +2,9 @@ const BRAND = 'مبینا فناوران';
 
 function replaceBrand(value) {
   if (typeof value !== 'string') return value;
-  return value.replace(/کدسازان|مبینافناوران/g, BRAND);
+  const cleaned = value.replace(/کدسازان|مبینافناوران/g, BRAND);
+  if (['hello@codesazan.dev', '021-88990011 | 0912-0000000', 'تهران، خیابان کارگر شمالی، برج فناوری، طبقه ۶', 'شنبه تا چهارشنبه، ۹:۰۰ تا ۱۸:۰۰'].includes(cleaned)) return '';
+  return cleaned;
 }
 
 function normalizeTree(value) {
