@@ -114,9 +114,11 @@ export default function Header() {
               {settings?.content?.global?.[link.key] || link.label}
             </NavLink>
           ))}
-          <Link to={activeUser ? (activeUser.role==='admin' ? '/admin' : '/account') : '/auth'} onClick={() => setOpen(false)}>
+          {activeUser && <Link to="/cart" onClick={() => setOpen(false)}>{settings?.content?.global?.cart || 'سبد خرید'}</Link>}
+          <Link to={activeUser ? (activeUser.role === 'admin' ? '/admin' : activeUser.role === 'teacher' ? '/teacher' : activeUser.role === 'employee' ? '/employee' : '/account') : '/auth'} onClick={() => setOpen(false)}>
             {activeUser ? 'پنل من' : (settings?.content?.global?.login || 'ثبت‌نام / ورود')}
           </Link>
+          {activeUser && <button type="button" className="mobile-nav-logout" onClick={() => { setOpen(false); logout(); }}>خروج از حساب</button>}
         </div>
       )}
     </header>
