@@ -15,15 +15,15 @@ export default function Courses() {
     <>
       <div className="page-header">
         <div className="container">
-          <h1>{settings?.content?.courses?.title || 'دوره‌های آموزشی'}</h1>
-          <p>{settings?.content?.courses?.description || 'مسیرهای آموزشی از مقدماتی تا پیشرفته، برای علاقه‌مندان به برنامه‌نویسی و تیم‌های فنی سازمان‌ها.'}</p>
+          <h1>{settings?.content?.courses?.title || 'آموزش برنامه‌نویسی'}</h1>
+          <p>{settings?.content?.courses?.description || 'دوره‌های آموزش برنامه‌نویسی مبینا فناوران با تمرین و پروژه عملی طراحی شده‌اند؛ این آموزش‌ها در کنار خدمات اصلی طراحی سایت و توسعه نرم‌افزار اختصاصی ارائه می‌شوند.'}</p>
         </div>
       </div>
 
       <section className="section course-intro-section">
         <div className="container">
           <div className="course-intro card">
-            <div><span className="eyebrow">{settings?.content?.courses?.introEyebrow || 'معرفی آکادمی کدسازان'}</span><h2>{settings?.content?.courses?.introTitle || 'مسیر یادگیری واقعی، از شروع تا ساخت پروژه'}</h2><p>{settings?.content?.courses?.introDescription || 'دوره‌ها با درس‌های مرحله‌ای، تمرین، پروژه و امکان ارتباط با مدرس طراحی شده‌اند. برای شروع، یک دوره رایگان برای مهمان‌ها در دسترس است و برای مسیرهای پیشرفته می‌توانید پلن مناسب خود را انتخاب کنید.'}</p></div>
+            <div><span className="eyebrow">{settings?.content?.courses?.introEyebrow || 'آموزش برنامه‌نویسی در مبینا فناوران'}</span><h2>{settings?.content?.courses?.introTitle || 'مسیر یادگیری واقعی، از شروع تا ساخت پروژه'}</h2><p>{settings?.content?.courses?.introDescription || 'دوره‌ها با درس‌های مرحله‌ای، تمرین، پروژه و امکان ارتباط با مدرس طراحی شده‌اند. برای شروع، یک دوره رایگان برای مهمان‌ها در دسترس است و برای مسیرهای پیشرفته می‌توانید پلن مناسب خود را انتخاب کنید.'}</p></div>
             <div className="course-intro-points"><span>✓ {settings?.content?.courses?.point1 || 'دوره رایگان برای مهمان'}</span><span>✓ {settings?.content?.courses?.point2 || 'مسیرهای مقدماتی تا پیشرفته'}</span><span>✓ {settings?.content?.courses?.point3 || 'تمرین و پروژه عملی'}</span></div>
           </div>
         </div>
