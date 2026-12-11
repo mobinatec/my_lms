@@ -27,9 +27,9 @@ export default function Home() {
       <section className="hero">
         <div className="container">
           <div>
-            <div className="eyebrow"><span className="dot" /> {settings?.content?.home?.eyebrow || 'توسعه نرم‌افزار · مشاوره فناوری · آموزش'}</div>
-            <h1>{settings?.content?.home?.title || 'ایده شما را به محصولی'} <span className="accent">{settings?.content?.home?.titleAccent || 'آماده اجرا'}</span> تبدیل می‌کنیم</h1>
-            <p className="lead">{settings?.content?.home?.description || 'کدسازان تیمی از توسعه‌دهندگان و مشاوران فناوری است که وب‌سایت، اپلیکیشن و زیرساخت سازمان شما را طراحی، می‌سازد و آموزش می‌دهد.'}</p>
+            <div className="eyebrow"><span className="dot" /> {settings?.content?.home?.eyebrow || 'طراحی سایت · توسعه نرم‌افزار اختصاصی · آموزش برنامه‌نویسی'}</div>
+            <h1>{settings?.content?.home?.title || 'شرکت طراحی و توسعه نرم‌افزار'} <span className="accent">{settings?.content?.home?.titleAccent || 'اختصاصی'}</span> تبدیل می‌کنیم</h1>
+            <p className="lead">{settings?.content?.home?.description || 'مبینا فناوران با تمرکز بر طراحی وب‌سایت و توسعه نرم‌افزارهای اختصاصی، ایده‌های کسب‌وکار شما را به راهکارهای دیجیتال کاربردی و قابل توسعه تبدیل می‌کند. آموزش برنامه‌نویسی نیز در کنار خدمات اصلی ارائه می‌شود.'}</p>
             <div className="btn-row">
               <Link to="/contact" className="btn btn-primary">{settings?.content?.home?.primary || 'شروع همکاری'}</Link>
               <Link to="/portfolio" className="btn btn-outline">{settings?.content?.home?.secondary || 'مشاهده نمونه‌کارها'}</Link>
@@ -67,7 +67,7 @@ export default function Home() {
       {/* SERVICES PREVIEW */}
       <section className="section">
         <div className="container">
-          <SectionHead eyebrow={settings?.content?.home?.servicesEyebrow || 'خدمات ما'} title={settings?.content?.home?.servicesTitle || 'یک تیم، سه نقش: سازنده، مشاور، معلم'} description={settings?.content?.home?.servicesDescription || 'از ساخت محصول گرفته تا مشاوره فنی و آموزش تیم داخلی شما.'} />
+          <SectionHead eyebrow={settings?.content?.home?.servicesEyebrow || 'خدمات ما'} title={settings?.content?.home?.servicesTitle || 'خدمات طراحی سایت و توسعه نرم‌افزار اختصاصی'} description={settings?.content?.home?.servicesDescription || 'از طراحی وب‌سایت حرفه‌ای تا پیاده‌سازی سامانه‌های اختصاصی؛ همراه شما در تحلیل، توسعه و پشتیبانی محصول. آموزش برنامه‌نویسی، خدمت مکمل مبینا فناوران است.'} />
           <div className="grid grid-3">
             {(loading ? Array.from({ length: 3 }) : services.slice(0, 3)).map((s, i) => (
               <div className="card service-card" key={s?.id || i}>
@@ -121,7 +121,7 @@ export default function Home() {
       <section className="quote-band">
         <div className="container">
           <blockquote>
-            {settings?.content?.home?.quoteText || '«کدسازان نه‌تنها سایت ما را ساخت، بلکه تیم فنی داخلی‌مان را هم برای نگهداری آن آموزش داد.»'}
+            {settings?.content?.home?.quoteText || '«مبینا فناوران با شناخت نیاز کسب‌وکار، راهکار نرم‌افزاری متناسب با فرایندهای ما طراحی و اجرا کرد.»'}
             <div className="attribution">{settings?.content?.home?.quoteAttribution || '— مدیرعامل، دیجی‌بازار'}</div>
           </blockquote>
         </div>
