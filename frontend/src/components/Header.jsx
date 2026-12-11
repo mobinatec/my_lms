@@ -8,7 +8,7 @@ const links = [
   { to: '/', key: 'home', label: 'خانه' },
   { to: '/services', key: 'services', label: 'خدمات' },
   { to: '/portfolio', key: 'portfolio', label: 'نمونه‌کارها' },
-  { to: '/courses', key: 'courses', label: 'آموزش برنامه‌نویسی' },
+  { to: '/courses', key: 'courses', label: 'دوره‌ها' },
   { to: '/subscriptions', key: 'subscriptions', label: 'اشتراک‌ها' },
   { to: '/blog', key: 'blog', label: 'وبلاگ' },
   { to: '/about', key: 'about', label: 'درباره ما' },
@@ -75,7 +75,7 @@ export default function Header() {
               onClick={() => scrollTopIfCurrentRoute(link.to)}
               className={({ isActive }) => (isActive ? 'active' : '')}
             >
-              {settings?.content?.global?.[link.key] || link.label}
+              {link.key === 'courses' ? 'دوره‌ها' : (settings?.content?.global?.[link.key] || link.label)}
             </NavLink>
           ))}
         </nav>
