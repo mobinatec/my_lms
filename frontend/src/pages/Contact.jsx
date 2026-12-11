@@ -12,7 +12,7 @@ const externalUrl = (value, platform) => {
 };
 
 export default function Contact() {
-  const [settings,setSettings]=React.useState(null); React.useEffect(()=>{getSiteSettings().then(setSettings).catch(()=>{})},[]);
+  const [settings,setSettings]=React.useState(null); React.useEffect(()=>{getSiteSettings().then((value) => setSettings(normalizeSiteSettings(value))).catch(()=>{})},[]);
   const socials = [
     { key: 'telegram', label: 'تلگرام', value: settings?.telegram, href: externalUrl(settings?.telegram, 'telegram') },
     { key: 'instagram', label: 'اینستاگرام', value: settings?.instagram, href: externalUrl(settings?.instagram, 'instagram') },
@@ -23,38 +23,18 @@ export default function Contact() {
     <>
       <div className="page-header">
         <div className="container">
-          <h1>{settings?.content?.contact?.title || 'تماس با کدسازان'}</h1>
-          <p>{settings?.content?.contact?.description || 'برای شروع پروژه، درخواست مشاوره یا ثبت‌نام در دوره‌ها، فرم زیر را پر کنید یا مستقیم تماس بگیرید.'}</p>
+          <h1>{settings?.content?.contact?.title || 'تماس با شرکت مبینا فناوران'}</h1>
+          <p>{settings?.content?.contact?.description || 'برای دریافت مشاوره، بررسی نیاز پروژه و همکاری در زمینه طراحی سایت و توسعه نرم‌افزار اختصاصی با مبینا فناوران در ارتباط باشید.'}</p>
         </div>
       </div>
 
       <section className="section">
         <div className="container contact-grid">
           <div>
-            <div className="info-row">
-              <div>
-                <b>{settings?.content?.contact?.addressLabel || 'آدرس دفتر'}</b>
-                <span>{settings?.content?.contact?.addressValue || 'تهران، خیابان کارگر شمالی، برج فناوری، طبقه ۶'}</span>
-              </div>
-            </div>
-            <div className="info-row">
-              <div>
-                <b>{settings?.content?.contact?.phoneLabel || 'تلفن'}</b>
-                <span>{settings?.content?.contact?.phoneValue || '021-88990011 | 0912-0000000'}</span>
-              </div>
-            </div>
-            <div className="info-row">
-              <div>
-                <b>{settings?.content?.contact?.emailLabel || 'ایمیل'}</b>
-                <span>{settings?.content?.contact?.emailValue || 'hello@codesazan.dev'}</span>
-              </div>
-            </div>
-            <div className="info-row">
-              <div>
-                <b>{settings?.content?.contact?.hoursLabel || 'ساعات پاسخگویی'}</b>
-                <span>{settings?.content?.contact?.hoursValue || 'شنبه تا چهارشنبه، ۹:۰۰ تا ۱۸:۰۰'}</span>
-              </div>
-            </div>
+            {settings?.content?.contact?.addressValue && <div className="info-row"><div><b>{settings.content.contact.addressLabel || 'آدرس دفتر'}</b><span>{settings.content.contact.addressValue}</span></div></div>}
+            {settings?.content?.contact?.phoneValue && <div className="info-row"><div><b>{settings.content.contact.phoneLabel || 'تلفن'}</b><span>{settings.content.contact.phoneValue}</span></div></div>}
+            {settings?.content?.contact?.emailValue && <div className="info-row"><div><b>{settings.content.contact.emailLabel || 'ایمیل'}</b><span>{settings.content.contact.emailValue}</span></div></div>}
+            {settings?.content?.contact?.hoursValue && <div className="info-row"><div><b>{settings.content.contact.hoursLabel || 'ساعات پاسخگویی'}</b><span>{settings.content.contact.hoursValue}</span></div></div>}
             {socials.length > 0 && (
               <div className="info-row">
                 <div>

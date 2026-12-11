@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { normalizeSiteSettings } from '../utils/normalizeSiteSettings.js';
 import { Link } from 'react-router-dom';
 import SectionHead from '../components/SectionHead.jsx';
 import PortfolioCard from '../components/PortfolioCard.jsx';
@@ -11,7 +12,7 @@ export default function Home() {
   const [settings, setSettings] = useState(null);
 
   useEffect(() => {
-    getSiteSettings().then(setSettings).catch(() => {});
+    getSiteSettings().then((value) => setSettings(normalizeSiteSettings(value))).catch(() => {});
     Promise.all([getServices(), getPortfolio()])
       .then(([s, p]) => {
         setServices(s);
@@ -27,11 +28,11 @@ export default function Home() {
       <section className="hero">
         <div className="container">
           <div>
-            <div className="eyebrow"><span className="dot" /> {settings?.content?.home?.eyebrow || 'توسعه نرم‌افزار · مشاوره فناوری · آموزش'}</div>
-            <h1>{settings?.content?.home?.title || 'ایده شما را به محصولی'} <span className="accent">{settings?.content?.home?.titleAccent || 'آماده اجرا'}</span> تبدیل می‌کنیم</h1>
-            <p className="lead">{settings?.content?.home?.description || 'کدسازان تیمی از توسعه‌دهندگان و مشاوران فناوری است که وب‌سایت، اپلیکیشن و زیرساخت سازمان شما را طراحی، می‌سازد و آموزش می‌دهد.'}</p>
+            <div className="eyebrow"><span className="dot" /> {settings?.content?.home?.eyebrow || 'طراحی سایت · توسعه نرم‌افزار اختصاصی · آموزش برنامه‌نویسی'}</div>
+            <h1>شرکت طراحی و توسعه نرم‌افزار <span className="accent">اختصاصی</span></h1>
+            <p className="lead">{settings?.content?.home?.description || 'مبینا فناوران با تمرکز بر طراحی وب‌سایت و توسعه نرم‌افزارهای اختصاصی، ایده‌های کسب‌وکار شما را به راهکارهای دیجیتال کاربردی و قابل توسعه تبدیل می‌کند. آموزش برنامه‌نویسی نیز در کنار خدمات اصلی ارائه می‌شود.'}</p>
             <div className="btn-row">
-              <Link to="/contact" className="btn btn-primary">{settings?.content?.home?.primary || 'شروع همکاری'}</Link>
+              <Link to="/contact" className="btn btn-primary">{settings?.content?.home?.primary || 'درخواست مشاوره پروژه'}</Link>
               <Link to="/portfolio" className="btn btn-outline">{settings?.content?.home?.secondary || 'مشاهده نمونه‌کارها'}</Link>
             </div>
           </div>
@@ -67,7 +68,7 @@ export default function Home() {
       {/* SERVICES PREVIEW */}
       <section className="section">
         <div className="container">
-          <SectionHead eyebrow={settings?.content?.home?.servicesEyebrow || 'خدمات ما'} title={settings?.content?.home?.servicesTitle || 'یک تیم، سه نقش: سازنده، مشاور، معلم'} description={settings?.content?.home?.servicesDescription || 'از ساخت محصول گرفته تا مشاوره فنی و آموزش تیم داخلی شما.'} />
+          <SectionHead eyebrow={settings?.content?.home?.servicesEyebrow || 'خدمات ما'} title={settings?.content?.home?.servicesTitle || 'خدمات طراحی سایت و توسعه نرم‌افزار اختصاصی'} description={settings?.content?.home?.servicesDescription || 'از طراحی وب‌سایت حرفه‌ای تا پیاده‌سازی سامانه‌های اختصاصی؛ همراه شما در تحلیل، توسعه و پشتیبانی محصول. آموزش برنامه‌نویسی، خدمت مکمل مبینا فناوران است.'} />
           <div className="grid grid-3">
             {(loading ? Array.from({ length: 3 }) : services.slice(0, 3)).map((s, i) => (
               <div className="card service-card" key={s?.id || i}>
@@ -121,8 +122,8 @@ export default function Home() {
       <section className="quote-band">
         <div className="container">
           <blockquote>
-            {settings?.content?.home?.quoteText || '«کدسازان نه‌تنها سایت ما را ساخت، بلکه تیم فنی داخلی‌مان را هم برای نگهداری آن آموزش داد.»'}
-            <div className="attribution">{settings?.content?.home?.quoteAttribution || '— مدیرعامل، دیجی‌بازار'}</div>
+            {settings?.content?.home?.quoteText || '«از تحلیل نیاز تا طراحی و توسعه نرم‌افزار اختصاصی، در تمام مراحل پروژه همراه شما هستیم.»'}
+            <div className="attribution">{settings?.content?.home?.quoteAttribution || '— مبینا فناوران'}</div>
           </blockquote>
         </div>
       </section>
@@ -131,8 +132,8 @@ export default function Home() {
       <section className="cta-band">
         <div className="container">
           <h2>ایده بعدی خود را با ما شروع کنید</h2>
-          <p>چه یک محصول تازه در ذهن دارید، چه به مشاوره فنی یا آموزش تیم نیاز دارید، یک قدم با شروع فاصله دارید.</p>
-          <Link to="/contact" className="btn btn-primary">رزرو مشاوره رایگان</Link>
+          <p>برای طراحی وب‌سایت یا توسعه نرم‌افزار اختصاصی، نیاز پروژه‌تان را با کارشناسان مبینا فناوران مطرح کنید.</p>
+          <Link to="/contact" className="btn btn-primary">درخواست مشاوره پروژه</Link>
         </div>
       </section>
     </>

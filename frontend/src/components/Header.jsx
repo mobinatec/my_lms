@@ -2,15 +2,16 @@ import React, { useEffect, useState } from 'react';
 import { NavLink, Link, useLocation, useNavigate } from 'react-router-dom';
 import ThemeSwitcher from './ThemeSwitcher.jsx';
 import { getSiteSettings } from '../api/client.js';
+import { normalizeSiteSettings } from '../utils/normalizeSiteSettings.js';
 
 const links = [
   { to: '/', key: 'home', label: 'خانه' },
   { to: '/services', key: 'services', label: 'خدمات' },
-  { to: '/portfolio', key: 'portfolio', label: 'پورتفولیو' },
-  { to: '/courses', key: 'courses', label: 'دوره‌ها' },
+  { to: '/portfolio', key: 'portfolio', label: 'نمونه‌کارها' },
+  { to: '/courses', key: 'courses', label: 'آموزش برنامه‌نویسی' },
   { to: '/subscriptions', key: 'subscriptions', label: 'اشتراک‌ها' },
   { to: '/blog', key: 'blog', label: 'وبلاگ' },
-  { to: '/about', key: 'about', label: 'تیم ما' },
+  { to: '/about', key: 'about', label: 'درباره ما' },
   { to: '/contact', key: 'contact', label: 'تماس' },
 ];
 
@@ -25,7 +26,7 @@ export default function Header() {
 
   useEffect(() => {
     getSiteSettings().then((next) => {
-      setSettings(next);
+      setSettings(normalizeSiteSettings(next));
       if (next?.favicon) {
         let link = document.querySelector('link[data-codesazan-favicon]');
         if (!link) { link = document.createElement('link'); link.rel = 'icon'; link.dataset.codesazanFavicon = '1'; document.head.appendChild(link); }
@@ -58,11 +59,11 @@ export default function Header() {
       <div className="container header-inner">
         <NavLink to="/" className="brand" onClick={() => scrollTopIfCurrentRoute('/')}>
           {settings?.logo ? (
-            <img src={settings.logo} alt={settings.siteName} className="site-logo" />
+            <img src={settings.logo} alt="مبینا فناوران" className="site-logo" />
           ) : (
             <span className="brand-mark">&lt;/&gt;</span>
           )}
-          <span>{settings?.siteName || 'کدسازان'}</span>
+          <span>{'مبینا فناوران'}</span>
         </NavLink>
 
         <nav className="nav-links" aria-label="ناوبری اصلی">

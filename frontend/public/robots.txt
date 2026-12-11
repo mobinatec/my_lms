@@ -8,4 +8,4 @@ Disallow: /employee
 Disallow: /cart
 Disallow: /contract-sign/
 
-Sitemap: https://mobinatec.ir/sitemap.xml
+Sitemap: https://mobinatec.ir/api/sitemap.xml

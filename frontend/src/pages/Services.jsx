@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { normalizeSiteSettings } from '../utils/normalizeSiteSettings.js';
 import { Link } from 'react-router-dom';
 import SectionHead from '../components/SectionHead.jsx';
 import { getServices,getSiteSettings } from '../api/client.js';
@@ -8,7 +9,7 @@ export default function Services() {
   const [loading, setLoading] = useState(true); const [settings,setSettings]=useState(null);
 
   useEffect(() => {
-    getSiteSettings().then(setSettings).catch(()=>{});
+    getSiteSettings().then((value) => setSettings(normalizeSiteSettings(value))).catch(()=>{});
     getServices().then(setServices).catch(() => {}).finally(() => setLoading(false));
   }, []);
 
@@ -16,8 +17,8 @@ export default function Services() {
     <>
       <div className="page-header">
         <div className="container">
-          <h1>{settings?.content?.services?.title || 'خدمات کدسازان'}</h1>
-          <p>{settings?.content?.services?.description || 'از ساخت محصول نرم‌افزاری گرفته تا مشاوره فنی و آموزش تیم داخلی سازمان شما.'}</p>
+          <h1>{settings?.content?.services?.title || 'خدمات طراحی سایت و برنامه‌نویسی'}</h1>
+          <p>{settings?.content?.services?.description || 'مبینا فناوران خدمات طراحی وب‌سایت، توسعه نرم‌افزار اختصاصی و وب‌اپلیکیشن را متناسب با نیاز کسب‌وکارها ارائه می‌کند. آموزش برنامه‌نویسی نیز به‌عنوان خدمت مکمل در دسترس است.'}</p>
         </div>
       </div>
 

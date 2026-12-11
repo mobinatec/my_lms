@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { normalizeSiteSettings } from '../utils/normalizeSiteSettings.js';
 import BlogCard from '../components/BlogCard.jsx';
 import { getBlogPosts,getSiteSettings } from '../api/client.js';
 
@@ -7,7 +8,7 @@ export default function Blog() {
   const [loading, setLoading] = useState(true); const [settings,setSettings]=useState(null);
 
   useEffect(() => {
-    getSiteSettings().then(setSettings).catch(()=>{});
+    getSiteSettings().then((value) => setSettings(normalizeSiteSettings(value))).catch(()=>{});
     getBlogPosts().then(setPosts).catch(() => {}).finally(() => setLoading(false));
   }, []);
 
@@ -15,8 +16,8 @@ export default function Blog() {
     <>
       <div className="page-header">
         <div className="container">
-          <h1>{settings?.content?.blog?.title || 'وبلاگ کدسازان'}</h1>
-          <p>{settings?.content?.blog?.description || 'یادداشت‌های فنی و مشاوره‌ای تیم ما درباره توسعه نرم‌افزار، معماری و مسیر یادگیری برنامه‌نویسی.'}</p>
+          <h1>{settings?.content?.blog?.title || 'مقالات برنامه‌نویسی و فناوری'}</h1>
+          <p>{settings?.content?.blog?.description || 'مقالات مبینا فناوران درباره طراحی وب‌سایت، توسعه نرم‌افزار، برنامه‌نویسی و فناوری اطلاعات؛ برای آشنایی با راهکارها و دانش فنی روز.'}</p>
         </div>
       </div>
 
