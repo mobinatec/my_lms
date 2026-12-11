@@ -7,11 +7,11 @@ import { normalizeSiteSettings } from '../utils/normalizeSiteSettings.js';
 const links = [
   { to: '/', key: 'home', label: 'خانه' },
   { to: '/services', key: 'services', label: 'خدمات' },
-  { to: '/portfolio', key: 'portfolio', label: 'پورتفولیو' },
-  { to: '/courses', key: 'courses', label: 'دوره‌ها' },
+  { to: '/portfolio', key: 'portfolio', label: 'نمونه‌کارها' },
+  { to: '/courses', key: 'courses', label: 'آموزش برنامه‌نویسی' },
   { to: '/subscriptions', key: 'subscriptions', label: 'اشتراک‌ها' },
   { to: '/blog', key: 'blog', label: 'وبلاگ' },
-  { to: '/about', key: 'about', label: 'تیم ما' },
+  { to: '/about', key: 'about', label: 'درباره ما' },
   { to: '/contact', key: 'contact', label: 'تماس' },
 ];
 
