@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { normalizeSiteSettings } from '../utils/normalizeSiteSettings.js';
 import PortfolioCard from '../components/PortfolioCard.jsx';
 import PartsPortfolioCard from '../components/PartsPortfolioCard.jsx';
 import { getPortfolio, getSiteSettings } from '../api/client.js';
@@ -17,7 +18,7 @@ export default function Portfolio() {
   const [settings, setSettings] = useState(null);
 
   useEffect(() => {
-    getSiteSettings().then(setSettings).catch(() => {});
+    getSiteSettings().then((value) => setSettings(normalizeSiteSettings(value))).catch(() => {});
     setLoading(true);
     getPortfolio(active === 'all' ? undefined : active)
       .then(setItems)
