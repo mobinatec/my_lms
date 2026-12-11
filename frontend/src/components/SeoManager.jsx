@@ -4,7 +4,7 @@ import { getBlogPost, getCourseDetail } from '../api/client.js';
 
 const SITE_URL = 'https://mobinatec.ir';
 const BRAND = 'مبینا فناوران';
-const DEFAULT_TITLE = 'مبینا فناوران | طراحی سایت و توسعه نرم‌افزار اختصاصی';
+const DEFAULT_TITLE = 'مبینافناوران | طراحی سایت، توسعه نرم‌افزار و آموزش برنامه‌نویسی';
 const DEFAULT_DESCRIPTION = 'مبینا فناوران ارائه‌دهنده خدمات طراحی وب‌سایت، توسعه نرم‌افزار اختصاصی، اپلیکیشن، مشاوره فناوری و آموزش برنامه‌نویسی.';
 
 const pages = [
