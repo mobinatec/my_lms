@@ -9,10 +9,10 @@ export default function Footer() {
         <div className="footer-grid">
           <div>
             <div className="brand">
-              {s?.logo?<img src={s.logo} alt={s.siteName} className="site-logo"/>:<span className="brace">&lt;/&gt;</span>}
-              {s?.siteName||'کدسازان'}
+              {s?.logo?<img src={s.logo} alt="مبینا فناوران" className="site-logo"/>:<span className="brace">&lt;/&gt;</span>}
+              {'مبینا فناوران'}
             </div>
-            <p>{s?.tagline||'شرکت توسعه نرم‌افزار، مشاوره فناوری و آموزش برنامه‌نویسی؛ از ایده تا استقرار.'}</p>
+            <p>{s?.tagline||'طراحی وب‌سایت و توسعه نرم‌افزارهای اختصاصی؛ همراه با مشاوره فنی و آموزش برنامه‌نویسی.'}</p>
           </div>
           <div className="footer-col">
             <h4>{s?.content?.footer?.servicesTitle||'خدمات'}</h4>
