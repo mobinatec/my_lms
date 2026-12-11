@@ -31,30 +31,10 @@ export default function Contact() {
       <section className="section">
         <div className="container contact-grid">
           <div>
-            <div className="info-row">
-              <div>
-                <b>{settings?.content?.contact?.addressLabel || 'آدرس دفتر'}</b>
-                <span>{settings?.content?.contact?.addressValue || 'تهران، خیابان کارگر شمالی، برج فناوری، طبقه ۶'}</span>
-              </div>
-            </div>
-            <div className="info-row">
-              <div>
-                <b>{settings?.content?.contact?.phoneLabel || 'تلفن'}</b>
-                <span>{settings?.content?.contact?.phoneValue || '021-88990011 | 0912-0000000'}</span>
-              </div>
-            </div>
-            <div className="info-row">
-              <div>
-                <b>{settings?.content?.contact?.emailLabel || 'ایمیل'}</b>
-                <span>{settings?.content?.contact?.emailValue || 'hello@codesazan.dev'}</span>
-              </div>
-            </div>
-            <div className="info-row">
-              <div>
-                <b>{settings?.content?.contact?.hoursLabel || 'ساعات پاسخگویی'}</b>
-                <span>{settings?.content?.contact?.hoursValue || 'شنبه تا چهارشنبه، ۹:۰۰ تا ۱۸:۰۰'}</span>
-              </div>
-            </div>
+            {settings?.content?.contact?.addressValue && <div className="info-row"><div><b>{settings.content.contact.addressLabel || 'آدرس دفتر'}</b><span>{settings.content.contact.addressValue}</span></div></div>}
+            {settings?.content?.contact?.phoneValue && <div className="info-row"><div><b>{settings.content.contact.phoneLabel || 'تلفن'}</b><span>{settings.content.contact.phoneValue}</span></div></div>}
+            {settings?.content?.contact?.emailValue && <div className="info-row"><div><b>{settings.content.contact.emailLabel || 'ایمیل'}</b><span>{settings.content.contact.emailValue}</span></div></div>}
+            {settings?.content?.contact?.hoursValue && <div className="info-row"><div><b>{settings.content.contact.hoursLabel || 'ساعات پاسخگویی'}</b><span>{settings.content.contact.hoursValue}</span></div></div>}
             {socials.length > 0 && (
               <div className="info-row">
                 <div>
