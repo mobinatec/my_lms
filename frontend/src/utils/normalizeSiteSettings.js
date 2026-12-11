@@ -17,7 +17,10 @@ export function normalizeSiteSettings(settings) {
   normalized.content = normalized.content || {};
   const content = normalized.content;
   const seoCopy = {
+    footer: { copyright: '© مبینا فناوران — تمامی حقوق محفوظ است' },
     home: {
+      quoteText: '«از تحلیل نیاز تا طراحی و توسعه نرم‌افزار اختصاصی، در تمام مراحل پروژه همراه شما هستیم.»',
+      quoteAttribution: '— مبینا فناوران',
       eyebrow: 'طراحی سایت · توسعه نرم‌افزار اختصاصی · آموزش برنامه‌نویسی',
       title: 'شرکت طراحی و توسعه نرم‌افزار',
       titleAccent: 'اختصاصی',
