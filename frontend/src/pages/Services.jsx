@@ -16,8 +16,8 @@ export default function Services() {
     <>
       <div className="page-header">
         <div className="container">
-          <h1>{settings?.content?.services?.title || 'خدمات کدسازان'}</h1>
-          <p>{settings?.content?.services?.description || 'از ساخت محصول نرم‌افزاری گرفته تا مشاوره فنی و آموزش تیم داخلی سازمان شما.'}</p>
+          <h1>{settings?.content?.services?.title || 'خدمات طراحی سایت و برنامه‌نویسی'}</h1>
+          <p>{settings?.content?.services?.description || 'مبینا فناوران خدمات طراحی وب‌سایت، توسعه نرم‌افزار اختصاصی و وب‌اپلیکیشن را متناسب با نیاز کسب‌وکارها ارائه می‌کند. آموزش برنامه‌نویسی نیز به‌عنوان خدمت مکمل در دسترس است.'}</p>
         </div>
       </div>
 
