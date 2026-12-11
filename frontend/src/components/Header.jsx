@@ -26,7 +26,7 @@ export default function Header() {
 
   useEffect(() => {
     getSiteSettings().then((next) => {
-      setSettings(next);
+      setSettings(normalizeSiteSettings(next));
       if (next?.favicon) {
         let link = document.querySelector('link[data-codesazan-favicon]');
         if (!link) { link = document.createElement('link'); link.rel = 'icon'; link.dataset.codesazanFavicon = '1'; document.head.appendChild(link); }
