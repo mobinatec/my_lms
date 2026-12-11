@@ -21,7 +21,7 @@ export default function BlogDetail() {
     <>
       <div className="page-header">
         <div className="container">
-          <div className="blog-detail-kicker">وبلاگ کدسازان · {post.date}</div>
+          <div className="blog-detail-kicker">وبلاگ مبینا فناوران · {post.date}</div>
           <h1>{post.title}</h1>
           <p>{post.excerpt}</p>
         </div>
@@ -37,7 +37,7 @@ export default function BlogDetail() {
               {(post.content || post.excerpt).split(/\n\s*\n/).map((paragraph, i) => <p key={i}>{paragraph}</p>)}
             </div>
             <div className="stack-row blog-detail-tags">
-              {post.tags.map((t) => <span key={t} className="badge">{t}</span>)}
+              {(post.tags || []).map((t) => <span key={t} className="badge">{t}</span>)}
             </div>
             <Link className="btn btn-secondary" to="/blog">← بازگشت به همه مقالات</Link>
           </article>
