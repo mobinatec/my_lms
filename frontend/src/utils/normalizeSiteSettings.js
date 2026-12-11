@@ -19,6 +19,7 @@ export function normalizeSiteSettings(settings) {
   normalized.content = normalized.content || {};
   const content = normalized.content;
   const seoCopy = {
+    global: { portfolio: 'نمونه‌کارها', courses: 'آموزش برنامه‌نویسی', about: 'درباره ما' },
     footer: { copyright: '© مبینا فناوران — تمامی حقوق محفوظ است' },
     home: {
       quoteText: '«از تحلیل نیاز تا طراحی و توسعه نرم‌افزار اختصاصی، در تمام مراحل پروژه همراه شما هستیم.»',
