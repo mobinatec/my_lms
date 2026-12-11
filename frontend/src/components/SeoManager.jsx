@@ -86,10 +86,11 @@ export default function SeoManager() {
     const isPrivate = /^\/(admin|auth|account|teacher|employee|cart|contract-sign)(\/|$)/.test(normalizedPath);
     const blogMatch = normalizedPath.match(/^\/blog\/([^/]+)$/);
     const courseMatch = normalizedPath.match(/^\/courses\/([^/]+)$/);
-    const title = page?.title || (blogMatch ? `مقاله | وبلاگ ${BRAND}` : courseMatch ? `دوره آموزشی | ${BRAND}` : DEFAULT_TITLE);
+    const isNotFound = !page && !blogMatch && !courseMatch && !isPrivate;
+    const title = page?.title || (blogMatch ? `مقاله | وبلاگ ${BRAND}` : courseMatch ? `دوره آموزشی | ${BRAND}` : isNotFound ? `صفحه پیدا نشد | ${BRAND}` : DEFAULT_TITLE);
     const description = page?.description || (blogMatch ? `مطالب تخصصی ${BRAND} درباره فناوری و توسعه نرم‌افزار.` : courseMatch ? `جزئیات دوره، سرفصل‌ها و آموزش برنامه‌نویسی در ${BRAND}.` : DEFAULT_DESCRIPTION);
 
-    applyMetadata({ title, description, path: normalizedPath, type: blogMatch ? 'article' : 'website', privatePage: isPrivate });
+    applyMetadata({ title, description, path: normalizedPath, type: blogMatch ? 'article' : 'website', privatePage: isPrivate || isNotFound });
 
     if (blogMatch) {
       getBlogPost(decodeURIComponent(blogMatch[1])).then((post) => {
