@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { normalizeSiteSettings } from '../utils/normalizeSiteSettings.js';
 import BlogCard from '../components/BlogCard.jsx';
 import { getBlogPosts,getSiteSettings } from '../api/client.js';
 
@@ -7,7 +8,7 @@ export default function Blog() {
   const [loading, setLoading] = useState(true); const [settings,setSettings]=useState(null);
 
   useEffect(() => {
-    getSiteSettings().then(setSettings).catch(()=>{});
+    getSiteSettings().then((value) => setSettings(normalizeSiteSettings(value))).catch(()=>{});
     getBlogPosts().then(setPosts).catch(() => {}).finally(() => setLoading(false));
   }, []);
 
