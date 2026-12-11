@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { normalizeSiteSettings } from '../utils/normalizeSiteSettings.js';
 import CourseCard from '../components/CourseCard.jsx';
 import { getCourses,getSiteSettings } from '../api/client.js';
 
@@ -7,7 +8,7 @@ export default function Courses() {
   const [loading, setLoading] = useState(true); const [settings,setSettings]=useState(null);
 
   useEffect(() => {
-    getSiteSettings().then(setSettings).catch(()=>{});
+    getSiteSettings().then((value) => setSettings(normalizeSiteSettings(value))).catch(()=>{});
     getCourses().then(setCourses).catch(() => {}).finally(() => setLoading(false));
   }, []);
 
