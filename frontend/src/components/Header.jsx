@@ -58,11 +58,11 @@ export default function Header() {
       <div className="container header-inner">
         <NavLink to="/" className="brand" onClick={() => scrollTopIfCurrentRoute('/')}>
           {settings?.logo ? (
-            <img src={settings.logo} alt={settings.siteName} className="site-logo" />
+            <img src={settings.logo} alt="مبینا فناوران" className="site-logo" />
           ) : (
             <span className="brand-mark">&lt;/&gt;</span>
           )}
-          <span>{settings?.siteName || 'کدسازان'}</span>
+          <span>{'مبینا فناوران'}</span>
         </NavLink>
 
         <nav className="nav-links" aria-label="ناوبری اصلی">
