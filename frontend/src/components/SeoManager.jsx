@@ -3,18 +3,19 @@ import { useLocation } from 'react-router-dom';
 import { getBlogPost, getCourseDetail } from '../api/client.js';
 
 const SITE_URL = 'https://mobinatec.ir';
-const DEFAULT_TITLE = 'مبینافناوران | طراحی سایت، توسعه نرم‌افزار و آموزش برنامه‌نویسی';
-const DEFAULT_DESCRIPTION = 'مبینافناوران؛ طراحی و توسعه وب‌سایت و نرم‌افزارهای اختصاصی، اپلیکیشن، مشاوره فناوری و آموزش کاربردی برنامه‌نویسی.';
+const BRAND = 'مبینا فناوران';
+const DEFAULT_TITLE = 'مبینا فناوران | طراحی سایت و توسعه نرم‌افزار اختصاصی';
+const DEFAULT_DESCRIPTION = 'مبینا فناوران ارائه‌دهنده خدمات طراحی وب‌سایت، توسعه نرم‌افزار اختصاصی، اپلیکیشن، مشاوره فناوری و آموزش برنامه‌نویسی.';
 
 const pages = [
   { path: '/', title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION },
-  { path: '/about', title: 'درباره مبینافناوران | تیم توسعه نرم‌افزار', description: 'با تیم مبینافناوران، تجربه و رویکرد ما در طراحی، توسعه و پشتیبانی محصولات نرم‌افزاری آشنا شوید.' },
-  { path: '/services', title: 'خدمات طراحی سایت و توسعه نرم‌افزار | مبینافناوران', description: 'خدمات طراحی وب‌سایت، توسعه نرم‌افزار اختصاصی، اپلیکیشن موبایل، مشاوره فنی و راهکارهای دیجیتال مبینافناوران.' },
-  { path: '/portfolio', title: 'نمونه‌کارهای طراحی سایت و نرم‌افزار | مبینافناوران', description: 'نمونه پروژه‌های طراحی وب‌سایت، سامانه‌های اختصاصی و محصولات نرم‌افزاری اجراشده توسط تیم مبینافناوران.' },
-  { path: '/courses', title: 'دوره‌های آموزش برنامه‌نویسی | آکادمی مبینافناوران', description: 'دوره‌های کاربردی برنامه‌نویسی و توسعه وب، از مقدماتی تا پیشرفته، همراه با تمرین و پروژه عملی.' },
-  { path: '/blog', title: 'وبلاگ فناوری و برنامه‌نویسی | مبینافناوران', description: 'مقالات و آموزش‌های تخصصی درباره برنامه‌نویسی، طراحی وب، توسعه نرم‌افزار و فناوری‌های روز.' },
-  { path: '/contact', title: 'تماس با مبینافناوران | درخواست مشاوره و همکاری', description: 'برای سفارش طراحی سایت، توسعه نرم‌افزار یا دریافت مشاوره فناوری با تیم مبینافناوران در ارتباط باشید.' },
-  { path: '/subscriptions', title: 'طرح‌های عضویت و اشتراک | مبینافناوران', description: 'آشنایی با طرح‌های عضویت و دسترسی به خدمات و محتوای آموزشی مبینافناوران.' },
+  { path: '/services', title: 'خدمات طراحی سایت و توسعه نرم‌افزار | مبینا فناوران', description: 'آشنایی با خدمات مبینا فناوران در زمینه طراحی وب‌سایت، توسعه سامانه‌های اختصاصی، اپلیکیشن و راهکارهای نرم‌افزاری.' },
+  { path: '/portfolio', title: 'نمونه‌کارهای طراحی سایت و نرم‌افزار | مبینا فناوران', description: 'نمونه پروژه‌های طراحی وب‌سایت، توسعه نرم‌افزار و سامانه‌های اختصاصی مبینا فناوران را مشاهده کنید.' },
+  { path: '/about', title: 'درباره مبینا فناوران | معرفی شرکت', description: 'با مبینا فناوران، حوزه فعالیت، رویکرد فنی و خدمات تخصصی این مجموعه در فناوری و توسعه نرم‌افزار آشنا شوید.' },
+  { path: '/courses', title: 'آموزش برنامه‌نویسی | مبینا فناوران', description: 'دوره‌های آموزش برنامه‌نویسی، آموزش پایتون و توسعه وب با تمرین و پروژه عملی در مبینا فناوران.' },
+  { path: '/blog', title: 'مقالات برنامه‌نویسی و فناوری | مبینا فناوران', description: 'مقالات و آموزش‌های مبینا فناوران درباره برنامه‌نویسی، توسعه وب، نرم‌افزار و فناوری اطلاعات.' },
+  { path: '/contact', title: 'تماس با شرکت مبینا فناوران | درخواست مشاوره', description: 'برای دریافت مشاوره، بررسی نیازهای پروژه و همکاری در زمینه طراحی سایت و توسعه نرم‌افزار با مبینا فناوران تماس بگیرید.' },
+  { path: '/subscriptions', title: 'طرح‌های عضویت و اشتراک | مبینا فناوران', description: 'آشنایی با طرح‌های عضویت و دسترسی به خدمات و محتوای آموزشی مبینا فناوران.' },
 ];
 
 function setMeta(attribute, key, content) {
@@ -59,7 +60,7 @@ function applyMetadata({ title, description, path, type = 'website', schema = nu
   setMeta('name', 'robots', privatePage ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
   setMeta('property', 'og:locale', 'fa_IR');
   setMeta('property', 'og:type', type);
-  setMeta('property', 'og:site_name', 'مبینافناوران');
+  setMeta('property', 'og:site_name', BRAND);
   setMeta('property', 'og:title', title);
   setMeta('property', 'og:description', description);
   setMeta('property', 'og:url', `${SITE_URL}${path}`);
@@ -68,6 +69,11 @@ function applyMetadata({ title, description, path, type = 'website', schema = nu
   setMeta('name', 'twitter:description', description);
   setCanonical(path);
   setStructuredData(schema);
+}
+
+function cleanDescription(value, fallback) {
+  const plain = String(value || fallback).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  return plain.slice(0, 300);
 }
 
 export default function SeoManager() {
@@ -80,23 +86,16 @@ export default function SeoManager() {
     const isPrivate = /^\/(admin|auth|account|teacher|employee|cart|contract-sign)(\/|$)/.test(normalizedPath);
     const blogMatch = normalizedPath.match(/^\/blog\/([^/]+)$/);
     const courseMatch = normalizedPath.match(/^\/courses\/([^/]+)$/);
-    const isDetail = Boolean(blogMatch || courseMatch);
-    const title = page?.title || (blogMatch ? 'مطالعه مقاله | وبلاگ مبینافناوران' : courseMatch ? 'جزئیات دوره آموزشی | مبینافناوران' : DEFAULT_TITLE);
-    const description = page?.description || (blogMatch ? 'مطالب تخصصی و آموزشی مبینافناوران درباره فناوری و توسعه نرم‌افزار.' : courseMatch ? 'جزئیات دوره، سرفصل‌ها و آموزش‌های کاربردی برنامه‌نویسی در آکادمی مبینافناوران.' : DEFAULT_DESCRIPTION);
+    const title = page?.title || (blogMatch ? `مقاله | وبلاگ ${BRAND}` : courseMatch ? `دوره آموزشی | ${BRAND}` : DEFAULT_TITLE);
+    const description = page?.description || (blogMatch ? `مطالب تخصصی ${BRAND} درباره فناوری و توسعه نرم‌افزار.` : courseMatch ? `جزئیات دوره، سرفصل‌ها و آموزش برنامه‌نویسی در ${BRAND}.` : DEFAULT_DESCRIPTION);
 
-    applyMetadata({
-      title,
-      description,
-      path: normalizedPath,
-      type: blogMatch ? 'article' : 'website',
-      privatePage: isPrivate,
-    });
+    applyMetadata({ title, description, path: normalizedPath, type: blogMatch ? 'article' : 'website', privatePage: isPrivate });
 
     if (blogMatch) {
       getBlogPost(decodeURIComponent(blogMatch[1])).then((post) => {
         if (cancelled || !post) return;
-        const postTitle = `${post.title} | وبلاگ مبینافناوران`;
-        const postDescription = String(post.excerpt || post.content || description).replace(/\s+/g, ' ').trim().slice(0, 300);
+        const postTitle = `${post.title} | مقالات ${BRAND}`;
+        const postDescription = cleanDescription(post.excerpt || post.content, description);
         applyMetadata({
           title: postTitle,
           description: postDescription,
@@ -109,8 +108,8 @@ export default function SeoManager() {
             description: postDescription,
             inLanguage: 'fa-IR',
             mainEntityOfPage: `${SITE_URL}${normalizedPath}`,
-            author: { '@type': 'Organization', name: 'مبینافناوران', url: SITE_URL },
-            publisher: { '@type': 'Organization', name: 'مبینافناوران', url: SITE_URL },
+            author: { '@type': 'Organization', name: BRAND, url: SITE_URL },
+            publisher: { '@type': 'Organization', name: BRAND, url: SITE_URL },
             keywords: Array.isArray(post.tags) ? post.tags.join(', ') : undefined,
           },
         });
@@ -120,14 +119,13 @@ export default function SeoManager() {
     if (courseMatch) {
       getCourseDetail(decodeURIComponent(courseMatch[1])).then((course) => {
         if (cancelled || !course) return;
-        const courseTitle = `${course.title} | آکادمی مبینافناوران`;
-        const courseDescription = String(course.summary || course.description || description).replace(/\s+/g, ' ').trim().slice(0, 300);
+        const courseTitle = `${course.title} | آموزش برنامه‌نویسی ${BRAND}`;
+        const courseDescription = cleanDescription(course.summary || course.description, description);
         const topics = Array.isArray(course.topics) ? course.topics : [];
         applyMetadata({
           title: courseTitle,
           description: courseDescription,
           path: normalizedPath,
-          type: 'website',
           schema: {
             '@context': 'https://schema.org',
             '@type': 'Course',
@@ -136,7 +134,7 @@ export default function SeoManager() {
             inLanguage: 'fa-IR',
             educationalLevel: course.level || undefined,
             teaches: topics.length ? topics : undefined,
-            provider: { '@type': 'Organization', name: 'مبینافناوران', url: SITE_URL },
+            provider: { '@type': 'Organization', name: BRAND, url: SITE_URL },
             url: `${SITE_URL}${normalizedPath}`,
             isAccessibleForFree: course.courseType === 'free' || Boolean((course.plans || []).some((plan) => plan.free === true && plan.guestAllowed !== false)),
           },
@@ -144,9 +142,7 @@ export default function SeoManager() {
       }).catch(() => {});
     }
 
-    return () => {
-      cancelled = true;
-    };
+    return () => { cancelled = true; };
   }, [pathname]);
 
   return null;
