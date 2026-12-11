@@ -12,7 +12,7 @@ const externalUrl = (value, platform) => {
 };
 
 export default function Contact() {
-  const [settings,setSettings]=React.useState(null); React.useEffect(()=>{getSiteSettings().then(setSettings).catch(()=>{})},[]);
+  const [settings,setSettings]=React.useState(null); React.useEffect(()=>{getSiteSettings().then((value) => setSettings(normalizeSiteSettings(value))).catch(()=>{})},[]);
   const socials = [
     { key: 'telegram', label: 'تلگرام', value: settings?.telegram, href: externalUrl(settings?.telegram, 'telegram') },
     { key: 'instagram', label: 'اینستاگرام', value: settings?.instagram, href: externalUrl(settings?.instagram, 'instagram') },
