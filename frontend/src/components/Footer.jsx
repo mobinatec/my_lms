@@ -34,13 +34,13 @@ export default function Footer() {
           <div className="footer-col">
             <h4>{s?.content?.footer?.contactTitle||'ارتباط'}</h4>
             <ul>
-              <li><Link to="/contact">{s?.content?.footer?.contactLink||'تماس با ما'}</Link></li><li>{s?.phone||'09120000000'}</li><li>{s?.email||'info@codesazan.local'}</li>
+              <li><Link to="/contact">{s?.content?.footer?.contactLink||'تماس با ما'}</Link></li>{s?.phone && <li>{s.phone}</li>}{s?.email && <li>{s.email}</li>}
               <li><Link to="/courses">{s?.content?.footer?.coursesLink||'دوره‌های آموزشی'}</Link></li>
             </ul>
           </div>
         </div>
         <div className="footer-bottom">
-          <span>{s?.content?.footer?.copyright||'© 1403 codesazan.dev — تمامی حقوق محفوظ است'}</span>
+          <span>{s?.content?.footer?.copyright||'© مبینا فناوران — تمامی حقوق محفوظ است'}</span>
           <span>{s?.content?.footer?.tech||'Built with React · Node.js · Docker'}</span>
         </div>
       </div>
