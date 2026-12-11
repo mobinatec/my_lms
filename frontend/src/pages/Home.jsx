@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { normalizeSiteSettings } from '../utils/normalizeSiteSettings.js';
 import { Link } from 'react-router-dom';
 import SectionHead from '../components/SectionHead.jsx';
 import PortfolioCard from '../components/PortfolioCard.jsx';
@@ -11,7 +12,7 @@ export default function Home() {
   const [settings, setSettings] = useState(null);
 
   useEffect(() => {
-    getSiteSettings().then(setSettings).catch(() => {});
+    getSiteSettings().then((value) => setSettings(normalizeSiteSettings(value))).catch(() => {});
     Promise.all([getServices(), getPortfolio()])
       .then(([s, p]) => {
         setServices(s);
@@ -28,7 +29,7 @@ export default function Home() {
         <div className="container">
           <div>
             <div className="eyebrow"><span className="dot" /> {settings?.content?.home?.eyebrow || 'طراحی سایت · توسعه نرم‌افزار اختصاصی · آموزش برنامه‌نویسی'}</div>
-            <h1>{settings?.content?.home?.title || 'شرکت طراحی و توسعه نرم‌افزار'} <span className="accent">{settings?.content?.home?.titleAccent || 'اختصاصی'}</span> تبدیل می‌کنیم</h1>
+            <h1>شرکت طراحی و توسعه نرم‌افزار <span className="accent">اختصاصی</span></h1>
             <p className="lead">{settings?.content?.home?.description || 'مبینا فناوران با تمرکز بر طراحی وب‌سایت و توسعه نرم‌افزارهای اختصاصی، ایده‌های کسب‌وکار شما را به راهکارهای دیجیتال کاربردی و قابل توسعه تبدیل می‌کند. آموزش برنامه‌نویسی نیز در کنار خدمات اصلی ارائه می‌شود.'}</p>
             <div className="btn-row">
               <Link to="/contact" className="btn btn-primary">{settings?.content?.home?.primary || 'شروع همکاری'}</Link>
@@ -131,7 +132,7 @@ export default function Home() {
       <section className="cta-band">
         <div className="container">
           <h2>ایده بعدی خود را با ما شروع کنید</h2>
-          <p>چه یک محصول تازه در ذهن دارید، چه به مشاوره فنی یا آموزش تیم نیاز دارید، یک قدم با شروع فاصله دارید.</p>
+          <p>برای طراحی وب‌سایت یا توسعه نرم‌افزار اختصاصی، نیاز پروژه‌تان را با کارشناسان مبینا فناوران مطرح کنید.</p>
           <Link to="/contact" className="btn btn-primary">رزرو مشاوره رایگان</Link>
         </div>
       </section>
