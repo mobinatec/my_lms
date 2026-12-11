@@ -1,8 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';import {useEffect,useState} from 'react';import {getSiteSettings} from '../api/client.js';
+import {normalizeSiteSettings} from '../utils/normalizeSiteSettings.js';
 
 export default function Footer() {
-  const [s,setS]=useState(null);useEffect(()=>{getSiteSettings().then(setS).catch(()=>{})},[]);
+  const [s,setS]=useState(null);useEffect(()=>{getSiteSettings().then((value) => setS(normalizeSiteSettings(value))).catch(()=>{})},[]);
   return (
     <footer className="site-footer">
       <div className="container">
