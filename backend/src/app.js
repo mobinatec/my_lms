@@ -10,6 +10,7 @@ const env = require('./config/env');
 const notFound = require('./middlewares/notFound');
 const errorHandler = require('./middlewares/errorHandler');
 const { checkInfrastructure } = require('./infra');
+const contentStore = require('./db/contentStore');
 
 const portfolioRoutes = require('./modules/portfolio/portfolio.routes');
 const coursesRoutes = require('./modules/courses/courses.routes');
@@ -83,6 +84,42 @@ app.get('/api/health', async (req, res) => {
     });
   } catch (error) {
     res.status(503).json({ success: false, service: 'codesazan-backend', status: 'degraded', requestId: req.id });
+  }
+});
+
+
+app.get('/api/sitemap.xml', async (req, res, next) => {
+  try {
+    const staticPaths = [
+      '/', '/about', '/services', '/portfolio',
+      '/courses', '/blog', '/subscriptions', '/contact'
+    ];
+    const [posts, courses] = await Promise.all([
+      contentStore.all('blog'),
+      contentStore.all('courses')
+    ]);
+    const dynamicPaths = [
+      ...posts.map((post) => post?.id ? `/blog/${encodeURIComponent(String(post.id))}` : null),
+      ...courses.map((course) => course?.id ? `/courses/${encodeURIComponent(String(course.id))}` : null)
+    ].filter(Boolean);
+    const urls = [...new Set([...staticPaths, ...dynamicPaths])];
+    const escapeXml = (value) => String(value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&apos;');
+    const xml = [
+      '<?xml version="1.0" encoding="UTF-8"?>',
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+      ...urls.map((path) => `  <url><loc>${escapeXml(`https://mobinatec.ir${path}`)}</loc></url>`),
+      '</urlset>'
+    ].join('\n');
+    res.set('Content-Type', 'application/xml; charset=utf-8');
+    res.set('Cache-Control', 'public, max-age=900');
+    res.status(200).send(xml);
+  } catch (error) {
+    next(error);
   }
 });
 
