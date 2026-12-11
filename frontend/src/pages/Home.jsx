@@ -32,7 +32,7 @@ export default function Home() {
             <h1>شرکت طراحی و توسعه نرم‌افزار <span className="accent">اختصاصی</span></h1>
             <p className="lead">{settings?.content?.home?.description || 'مبینا فناوران با تمرکز بر طراحی وب‌سایت و توسعه نرم‌افزارهای اختصاصی، ایده‌های کسب‌وکار شما را به راهکارهای دیجیتال کاربردی و قابل توسعه تبدیل می‌کند. آموزش برنامه‌نویسی نیز در کنار خدمات اصلی ارائه می‌شود.'}</p>
             <div className="btn-row">
-              <Link to="/contact" className="btn btn-primary">{settings?.content?.home?.primary || 'شروع همکاری'}</Link>
+              <Link to="/contact" className="btn btn-primary">{settings?.content?.home?.primary || 'درخواست مشاوره پروژه'}</Link>
               <Link to="/portfolio" className="btn btn-outline">{settings?.content?.home?.secondary || 'مشاهده نمونه‌کارها'}</Link>
             </div>
           </div>
