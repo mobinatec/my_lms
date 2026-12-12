@@ -55,16 +55,17 @@ function setStructuredData(data) {
   script.textContent = JSON.stringify(data);
 }
 
-function applyMetadata({ title, description, path, type = 'website', schema = null, privatePage = false }) {
+function applyMetadata({ title, description, path, type = 'website', schema = null, privatePage = false, image = '' , robots = '' }) {
   document.title = title;
   setMeta('name', 'description', description);
-  setMeta('name', 'robots', privatePage ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
+  setMeta('name', 'robots', privatePage ? 'noindex, nofollow' : (robots || 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'));
   setMeta('property', 'og:locale', 'fa_IR');
   setMeta('property', 'og:type', type);
   setMeta('property', 'og:site_name', BRAND);
   setMeta('property', 'og:title', title);
   setMeta('property', 'og:description', description);
   setMeta('property', 'og:url', `${SITE_URL}${path}`);
+  if (image) { setMeta('property', 'og:image', image); setMeta('name', 'twitter:image', image); }
   setMeta('name', 'twitter:card', 'summary');
   setMeta('name', 'twitter:title', title);
   setMeta('name', 'twitter:description', description);
@@ -131,6 +132,8 @@ export default function SeoManager() {
           title: cmsTitle,
           description: cmsDescription,
           path: cmsPage.canonicalPath || normalizedPath,
+          image: cmsPage.ogImage || '',
+          robots: cmsPage.robots || '',
           schema: {
             '@context': 'https://schema.org',
             '@graph': [
