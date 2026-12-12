@@ -179,6 +179,8 @@ code, .mono{font-family:'JetBrains Mono', monospace;}
 .info-row{display:flex;gap:14px;margin-bottom:24px;}
 .info-row b{display:block;margin-bottom:4px;font-size:.96rem;}
 .info-row span{color:var(--muted);font-size:.88rem;}
+.info-row .contact-action-link{display:inline-block;color:var(--cyan);font-size:.9rem;text-decoration:none;direction:ltr;unicode-bidi:plaintext;}
+.info-row .contact-action-link:hover{text-decoration:underline;}
 .form-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:34px;display:flex;flex-direction:column;gap:16px;}
 .field{display:flex;flex-direction:column;gap:8px;}
 .field label{font-size:.86rem;color:var(--muted);}
