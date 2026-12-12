@@ -20,6 +20,7 @@ async function create({name,phone,email,subject,message,landingPage,utmSource,ut
         [existing.rows[0].id,landing,...utm]);
       await pool.query(`INSERT INTO crm_activities(contact_id,type,subject,body) VALUES($1,'note',$2,$3)`,
         [existing.rows[0].id,'درخواست جدید از وب‌سایت','موضوع: '+String(subject||'درخواست عمومی')+'\\nصفحه ورودی: '+(landing||'نامشخص')+'\\nمتن درخواست: '+String(message||'')]);
+      await pool.query(`INSERT INTO crm_tasks(contact_id,title,description,task_type,priority,due_at) VALUES($1,'پیگیری درخواست جدید',$2,'followup','high',NOW()+INTERVAL '1 day')`,[existing.rows[0].id,String(subject||'درخواست جدید از وب‌سایت')]);
     }else{
       const lead=await pool.query(`INSERT INTO crm_contacts(name,phone,email,type,status,source,notes,landing_page,utm_source,utm_medium,utm_campaign,first_touch_at,last_contacted_at,lead_score)
         VALUES($1,$2,$3,'lead','new',$4,$5,$6,$7,$8,$9,NOW(),NOW(),10) RETURNING id`,
@@ -27,6 +28,7 @@ async function create({name,phone,email,subject,message,landingPage,utmSource,ut
          'موضوع: '+String(subject||'درخواست عمومی')+'\\n'+String(message||''),landing,...utm]);
       await pool.query(`INSERT INTO crm_activities(contact_id,type,subject,body) VALUES($1,'note','سرنخ جدید از وب‌سایت',$2)`,
         [lead.rows[0].id,'درخواست از '+(landing||'فرم تماس سایت')+'\\nموضوع: '+String(subject||'درخواست عمومی')]);
+      await pool.query(`INSERT INTO crm_tasks(contact_id,title,description,task_type,priority,due_at) VALUES($1,'تماس اولیه با سرنخ جدید',$2,'followup','high',NOW()+INTERVAL '1 day')`,[lead.rows[0].id,String(subject||'درخواست جدید از وب‌سایت')]);
     }
   } catch(error) {
     console.error('CRM lead capture failed for contact submission:',error.message);
