@@ -149,3 +149,13 @@ export const getAdminCmsPages=()=>adminRequest('get','/admin/pages');
 export const saveAdminCmsPage=(slug,payload)=>adminRequest('put',`/admin/pages/${encodeURIComponent(slug)}`,payload);
 export const disableAdminCmsPage=slug=>adminRequest('delete',`/admin/pages/${encodeURIComponent(slug)}`);
 export const getPublicCmsPage=slug=>client.get(`/site-settings/pages/${encodeURIComponent(slug)}`).then(r=>r.data.data||null);
+
+export const getCRMSalesDashboard=()=>adminRequest('get','/admin/crm/sales-dashboard');
+export const getCRMDeals=()=>adminRequest('get','/admin/crm/deals');
+export const createCRMDeal=payload=>adminRequest('post','/admin/crm/deals',payload);
+export const updateCRMDeal=(id,payload)=>adminRequest('put',`/admin/crm/deals/${id}`,payload);
+export const deleteCRMDeal=id=>adminRequest('delete',`/admin/crm/deals/${id}`);
+export const getCRMTasks=()=>adminRequest('get','/admin/crm/tasks');
+export const createCRMTask=payload=>adminRequest('post','/admin/crm/tasks',payload);
+export const updateCRMTask=(id,payload)=>adminRequest('put',`/admin/crm/tasks/${id}`,payload);
+export const deleteCRMTask=id=>adminRequest('delete',`/admin/crm/tasks/${id}`);
