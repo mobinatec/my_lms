@@ -60,11 +60,8 @@ async function timeline(contactId){
 }
 async function addActivity(contactId,x,admin){return (await getPool().query(`INSERT INTO crm_activities(contact_id,type,subject,body,due_at,created_by) VALUES($1,$2,$3,$4,$5,$6) RETURNING *`,[contactId,x.type||'note',x.subject||'',x.body||'',x.dueAt||null,admin?.id&&admin.id!=='admin-token'?admin.id:null])).rows[0]}
 
-async function listDeals(filters={}) {
- const values=[]; const where=[];
- if(filters.stage&&filters.stage!=='all'){values.push(filters.stage);where.push('d.stage=
- if(filters.owner&&filters.owner!=='all'){values.push(filters.owner);where.push('d.owner_id::text=
- const r=await getPool().query(`SELECT d.*,c.name AS contact_name,c.company,u.username AS owner_username FROM crm_deals d JOIN crm_contacts c ON c.id=d.contact_id LEFT JOIN users u ON u.id=d.owner_id ${where.length?'WHERE '+where.join(' AND '):''} ORDER BY d.updated_at DESC`,values);
+async function listDeals(){
+ const r=await getPool().query(`SELECT d.*,c.name AS contact_name,c.company,u.username AS owner_username FROM crm_deals d JOIN crm_contacts c ON c.id=d.contact_id LEFT JOIN users u ON u.id=d.owner_id ORDER BY d.updated_at DESC`);
  return r.rows;
 }
 async function createDeal(x,admin){
@@ -90,11 +87,8 @@ async function updateDeal(id,x,admin){
  return r.rows[0];
 }
 async function deleteDeal(id){return (await getPool().query('DELETE FROM crm_deals WHERE id=$1',[id])).rowCount>0}
-async function listTasks(filters={}){
- const values=[];const where=[];
- if(filters.status&&filters.status!=='all'){values.push(filters.status);where.push('t.status=
- if(filters.assignee&&filters.assignee!=='all'){values.push(filters.assignee);where.push('t.assigned_to::text=
- const r=await getPool().query(`SELECT t.*,c.name AS contact_name,d.title AS deal_title,u.username AS assignee_username FROM crm_tasks t LEFT JOIN crm_contacts c ON c.id=t.contact_id LEFT JOIN crm_deals d ON d.id=t.deal_id LEFT JOIN users u ON u.id=t.assigned_to ${where.length?'WHERE '+where.join(' AND '):''} ORDER BY CASE WHEN t.status='open' THEN 0 ELSE 1 END,t.due_at NULLS LAST,t.created_at DESC`,values);
+async function listTasks(){
+ const r=await getPool().query(`SELECT t.*,c.name AS contact_name,d.title AS deal_title,u.username AS assignee_username FROM crm_tasks t LEFT JOIN crm_contacts c ON c.id=t.contact_id LEFT JOIN crm_deals d ON d.id=t.deal_id LEFT JOIN users u ON u.id=t.assigned_to ORDER BY CASE WHEN t.status='open' THEN 0 ELSE 1 END,t.due_at NULLS LAST,t.created_at DESC`);
  return r.rows;
 }
 async function createTask(x,admin){
