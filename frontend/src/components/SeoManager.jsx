@@ -65,7 +65,8 @@ function applyMetadata({ title, description, path, type = 'website', schema = nu
   setMeta('property', 'og:title', title);
   setMeta('property', 'og:description', description);
   setMeta('property', 'og:url', `${SITE_URL}${path}`);
-  if (image) { setMeta('property', 'og:image', image); setMeta('name', 'twitter:image', image); }
+  setMeta('property', 'og:image', image || '');
+  setMeta('name', 'twitter:image', image || '');
   setMeta('name', 'twitter:card', 'summary');
   setMeta('name', 'twitter:title', title);
   setMeta('name', 'twitter:description', description);
@@ -142,6 +143,7 @@ export default function SeoManager() {
                 name: cmsPage.eyebrow || cmsPage.title,
                 description: cmsDescription,
                 serviceType: cmsPage.eyebrow || cmsPage.title,
+                keywords: cmsPage.focusKeyword || undefined,
                 provider: { '@type': 'Organization', name: BRAND, url: SITE_URL },
                 areaServed: { '@type': 'Country', name: 'Iran' },
                 url: `${SITE_URL}${normalizedPath}`,
