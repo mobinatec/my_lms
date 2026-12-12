@@ -92,16 +92,19 @@ app.get('/api/sitemap.xml', async (req, res, next) => {
   try {
     const staticPaths = [
       '/', '/about', '/services', '/portfolio',
-      '/services/website-design', '/services/custom-software',
-      '/services/ecommerce-design', '/services/business-automation',
-      '/courses', '/blog', '/subscriptions', '/contact'
+            '/courses', '/blog', '/subscriptions', '/contact'
     ];
     const [posts, courses, cmsPages] = await Promise.all([
       contentStore.all('blog'),
       contentStore.all('courses'),
       contentStore.all('pages')
     ]);
+    const defaultLandingSlugs = ['website-design','custom-software','ecommerce-design','business-automation'];
+    const landingPaths = defaultLandingSlugs
+      .filter((slug) => { const stored = cmsPages.find((page) => page?.slug === slug); return !stored || (stored.published === true && stored.status !== 'draft'); })
+      .map((slug) => `/services/${slug}`);
     const dynamicPaths = [
+      ...landingPaths,
       ...posts.map((post) => post?.id ? `/blog/${encodeURIComponent(String(post.id))}` : null),
       ...courses.map((course) => course?.id ? `/courses/${encodeURIComponent(String(course.id))}` : null),
       ...cmsPages.filter((page) => page?.published === true && page?.status !== 'draft' && page?.slug).map((page) => `/services/${encodeURIComponent(String(page.slug))}`)
