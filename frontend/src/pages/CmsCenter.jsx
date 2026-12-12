@@ -3,7 +3,7 @@ import { serviceLandingPages } from './serviceLandingData.js';
 import { getAdminCmsPages,saveAdminCmsPage,disableAdminCmsPage } from '../api/client.js';
 
 const defaults=serviceLandingPages.map((p,index)=>({
-  ...p,id:p.slug,status:'draft',published:false,order:index+1,
+  ...p,id:p.slug,status:'published',published:true,order:index+1,
   heroEyebrow:p.eyebrow,introEyebrow:'راهکار مبینا فناوران',introTitle:'از شناخت مسئله تا راهکار قابل استفاده',
   benefitsTitle:'مزیت‌های این راهکار',deliverablesEyebrow:'دامنه خدمات',deliverablesTitle:'در این مسیر چه چیزهایی دریافت می‌کنید؟',deliverablesDescription:'محدوده نهایی کار پس از گفت‌وگو و بررسی نیازهای پروژه مشخص می‌شود.',
   processEyebrow:'فرایند همکاری',processTitle:'چهار گام شفاف برای اجرای پروژه',processDescription:'در هر مرحله، خروجی و گام بعدی با شما هماهنگ می‌شود.',
@@ -22,10 +22,10 @@ const moduleGroups=[
  {title:'مدیریت و امنیت',items:[['کاربران','users','حساب‌ها و وضعیت کاربران'],['نقش‌ها و دسترسی‌ها','roles','کنترل دسترسی مدیران و کارکنان'],['گزارش‌ها','analytics','آمار و گزارش‌های سامانه'],['سوابق فعالیت','audit','ردیابی تغییرات و عملیات مدیریتی']]}
 ];
 const fields=[
- ['محتوا','eyebrow','برچسب بالای صفحه'],['محتوا','title','عنوان اصلی H1'],['محتوا','description','توضیح کوتاه صفحه'],['محتوا','introEyebrow','برچسب بخش معرفی'],['محتوا','introTitle','عنوان بخش معرفی'],['محتوا','intro','متن کامل معرفی'],
+ ['محتوا','eyebrow','برچسب بالای صفحه'],['محتوا','heroEyebrow','برچسب تیتر اصلی'],['محتوا','title','عنوان اصلی H1'],['محتوا','description','توضیح کوتاه صفحه'],['محتوا','introEyebrow','برچسب بخش معرفی'],['محتوا','introTitle','عنوان بخش معرفی'],['محتوا','intro','متن کامل معرفی'],
  ['محتوا','benefitsTitle','عنوان مزیت‌ها'],['محتوا','deliverablesEyebrow','برچسب دامنه خدمات'],['محتوا','deliverablesTitle','عنوان دامنه خدمات'],['محتوا','deliverablesDescription','توضیح دامنه خدمات'],['محتوا','processEyebrow','برچسب فرایند'],['محتوا','processTitle','عنوان فرایند'],['محتوا','processDescription','توضیح فرایند'],['محتوا','faqEyebrow','برچسب پرسش‌ها'],['محتوا','faqTitle','عنوان پرسش‌ها'],['محتوا','relatedEyebrow','برچسب خدمات مرتبط'],['محتوا','relatedTitle','عنوان خدمات مرتبط'],
  ['فراخوان اقدام','ctaEyebrow','برچسب فراخوان'],['فراخوان اقدام','ctaTitle','عنوان فراخوان'],['فراخوان اقدام','ctaDescription','متن فراخوان'],['فراخوان اقدام','ctaButton','متن دکمه'],['فراخوان اقدام','ctaUrl','آدرس مقصد دکمه'],
- ['سئو','seoTitle','عنوان سئو (Title)'],['سئو','seoDescription','توضیحات متا (Meta Description)'],['سئو','focusKeyword','عبارت کلیدی هدف'],['سئو','canonicalPath','مسیر Canonical'],['سئو','robots','دستور Robots'],['سئو','ogImage','تصویر Open Graph'],['تصویر','heroImage','تصویر اصلی صفحه']
+ ['سئو','seoTitle','عنوان سئو (Title)'],['سئو','seoDescription','توضیحات متا (Meta Description)'],['سئو','focusKeyword','عبارت کلیدی هدف'],['سئو','canonicalPath','مسیر Canonical'],['سئو','robots','دستور Robots'],['سئو','ogImage','تصویر Open Graph'],['تصویر','heroImage','تصویر اصلی صفحه'],['سئو','ogImage','تصویر شبکه‌های اجتماعی']
 ];
 const arrayFields=[['مزیت‌ها','benefits','آرایه JSON از عنوان و توضیح هر مزیت'],['موارد تحویلی','deliverables','آرایه JSON از موارد تحویلی'],['مراحل اجرا','process','آرایه JSON از جفت عنوان و توضیح'],['پرسش‌های متداول','faqs','آرایه JSON از جفت پرسش و پاسخ'],['لینک‌های مرتبط','related','آرایه JSON از label و to'],['نقاط اعتماد','trustPoints','آرایه JSON از متن‌ها']];
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -33,7 +33,7 @@ export default function CmsCenter({onOpen}) {
  const [savedPages,setSavedPages]=useState([]),[loading,setLoading]=useState(true),[editing,setEditing]=useState(null),[arrayText,setArrayText]=useState({}),[error,setError]=useState(''),[notice,setNotice]=useState(''),[saving,setSaving]=useState(false);
  const reload=async()=>{setLoading(true);try{const r=await getAdminCmsPages();setSavedPages(Array.isArray(r?.data)?r.data:[]);setError('')}catch(e){setError(e?.response?.data?.message||'دریافت صفحات CMS ناموفق بود')}finally{setLoading(false)}};
  useEffect(()=>{reload()},[]);
- const pages=useMemo(()=>defaults.map(d=>{const s=savedPages.find(x=>x.slug===d.slug||x.id===d.slug);return s?{...d,...s}:d}),[savedPages]);
+ const pages=useMemo(()=>{const base=defaults.map(d=>{const s=savedPages.find(x=>x.slug===d.slug||x.id===d.slug);return s?{...d,...s}:d});const extras=savedPages.filter(x=>!defaults.some(d=>d.slug===x.slug||d.slug===x.id));return [...base,...extras]},[savedPages]);
  const startEdit=p=>{setEditing(clone(p));const a={};for(const [key] of arrayFields)a[key]=JSON.stringify(p[key]||[],null,2);setArrayText(a);setError('');setNotice('')};
  const update=(key,value)=>setEditing(v=>({...v,[key]:value}));
  const save=async e=>{e.preventDefault();if(!editing)return;setSaving(true);setError('');setNotice('');try{
@@ -57,7 +57,7 @@ export default function CmsCenter({onOpen}) {
     <section className="cms-field-section"><h4>بخش‌های تکرارشونده و فهرست‌ها</h4><p>برای حفظ ساختار دقیق، این بخش‌ها با آرایه JSON قابل ویرایش هستند. راهنمای ساختار در توضیح هر فیلد آمده است.</p><div className="cms-json-grid">{arrayFields.map(([key,label,help])=><label className="cms-field" key={key}><span>{label}</span><small>{help}</small><textarea dir="ltr" spellCheck="false" rows="7" value={arrayText[key]||'[]'} onChange={e=>setArrayText(v=>({...v,[key]:e.target.value}))}/></label>)}</div></section>
     <div className="cms-editor-actions"><button className="btn btn-primary" disabled={saving}>{saving?'در حال ذخیره...':'ذخیره تغییرات'}</button><button type="button" className="btn btn-outline" onClick={()=>setEditing(null)}>انصراف</button></div>
   </form>:<>
-   <section className="cms-pages-section"><div className="cms-section-head"><div><h3>لندینگ‌پیج‌ها</h3><p>محتوای هر صفحه، تنظیمات سئو و وضعیت انتشار را مدیریت کنید.</p></div><button className="btn btn-outline" onClick={reload} disabled={loading}>به‌روزرسانی فهرست</button></div>
+   <section className="cms-pages-section"><div className="cms-section-head"><div><h3>لندینگ‌پیج‌ها</h3><p>محتوای هر صفحه، تنظیمات سئو و وضعیت انتشار را مدیریت کنید.</p></div><div style={{display:"flex",gap:8,flexWrap:"wrap"}}><button className="btn btn-primary" onClick={()=>startEdit({...clone(defaults[0]),slug:"new-service",id:"new-service",title:"عنوان خدمت جدید",eyebrow:"خدمت جدید",seoTitle:"",seoDescription:"",published:false,status:"draft"})}>افزودن لندینگ جدید</button><button className="btn btn-outline" onClick={reload} disabled={loading}>به‌روزرسانی فهرست</button></div></div>
     {loading?<p>در حال دریافت صفحات...</p>:<div className="cms-page-grid">{pages.sort((a,b)=>(a.order||0)-(b.order||0)).map(p=><article className="cms-page-card" key={p.slug}><div className="cms-page-card-top"><span className="cms-page-slug">{p.slug}</span><span className={p.published?'cms-status-live':'cms-status-draft'}>{p.published?'منتشرشده':'پیش‌نویس'}</span></div><h4>{p.eyebrow}</h4><p>{p.title}</p><small>{p.seoTitle||p.title}</small><div className="cms-page-actions"><button className="btn btn-primary" onClick={()=>startEdit(p)}>ویرایش کامل</button>{p.published&&<button className="btn btn-outline" onClick={()=>disable(p)}>خروج از انتشار</button>}<a href={'/services/'+p.slug} target="_blank" rel="noreferrer">مشاهده صفحه ↗</a></div></article>)}</div>}
    </section>
    <section className="cms-modules-section"><div className="cms-section-head"><div><h3>مرکز یکپارچه امکانات سایت</h3><p>دسترسی مستقیم به ماژول‌های موجود؛ همه این بخش‌ها از همین پنل مدیریت می‌شوند.</p></div></div>{moduleGroups.map(group=><div className="cms-module-group" key={group.title}><h4>{group.title}</h4><div className="cms-module-grid">{group.items.map(([title,key,description])=><button key={key} className="cms-module-card" onClick={()=>onOpen(key)}><b>{title}</b><span>{description}</span><small>ورود به مدیریت ←</small></button>)}</div></div>)}</section>
