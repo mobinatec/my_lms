@@ -1,5 +1,5 @@
 const {getPool}=require('../../infra/database'); const analytics=require('../analytics/analytics.service');
-async function list(){const r=await getPool().query(`SELECT c.*,u.username AS owner_username,(SELECT COUNT(*) FROM tickets t WHERE t.contact_id=c.id)::int AS ticket_count,(SELECT COUNT(*) FROM crm_activities a WHERE a.contact_id=c.id)::int AS activity_count FROM crm_contacts c LEFT JOIN users u ON u.id=c.owner_id ORDER BY c.updated_at DESC`);return r.rows}
+async function list(){const r=await getPool().query(`SELECT c.*,u.username AS owner_username,cu.username AS username,(SELECT COUNT(*) FROM tickets t WHERE t.contact_id=c.id)::int AS ticket_count,(SELECT COUNT(*) FROM crm_activities a WHERE a.contact_id=c.id)::int AS activity_count FROM crm_contacts c LEFT JOIN users u ON u.id=c.owner_id LEFT JOIN users cu ON cu.id=c.user_id ORDER BY c.updated_at DESC`);return r.rows}
 async function resolveUser(id){if(!id)return null;const r=await getPool().query('SELECT id FROM users WHERE id::text=$1 OR legacy_id=$1 LIMIT 1',[id]);return r.rows[0]?.id||null}
 async function create(x,admin){
  const pool=getPool();const owner=await resolveUser(x.ownerId);let userId=null;
@@ -83,7 +83,7 @@ async function updateDeal(id,x,admin){
  const owner=Object.prototype.hasOwnProperty.call(x,'ownerId')?await resolveUser(x.ownerId):current.owner_id;
  const stage=x.stage||current.stage;
  const r=await getPool().query(`UPDATE crm_deals SET title=$1,amount=$2,currency=$3,stage=$4,probability=$5,expected_close_date=$6,owner_id=$7,source=$8,notes=$9,lost_reason=$10,won_at=CASE WHEN $4='won' THEN COALESCE(won_at,NOW()) WHEN $4<>'won' THEN NULL ELSE won_at END,updated_at=NOW() WHERE id=$11 RETURNING *`,
- [x.title||current.title,amount,x.currency||current.currency,stage,probability,x.expectedCloseDate??current.expected_close_date,owner,x.source??current.source,x.notes??current.notes,x.lostReason??current.lost_reason,id]);
+ [x.title||current.title,amount,x.currency||current.currency,stage,probability,Object.prototype.hasOwnProperty.call(x,'expectedCloseDate')?(x.expectedCloseDate||null):current.expected_close_date,owner,x.source??current.source,x.notes??current.notes,x.lostReason??current.lost_reason,id]);
  await analytics.log({role:'admin',action:'crm_deal_updated',entity:'crm_deal',entityId:id,meta:{stage}});
  return r.rows[0];
 }
@@ -108,7 +108,7 @@ async function updateTask(id,x){
  const assigned=Object.prototype.hasOwnProperty.call(x,'assignedTo')?await resolveUser(x.assignedTo):current.assigned_to;
  const status=x.status||current.status;
  const r=await getPool().query(`UPDATE crm_tasks SET title=$1,description=$2,task_type=$3,priority=$4,due_at=$5,assigned_to=$6,status=$7,completed_at=CASE WHEN $7='completed' THEN COALESCE(completed_at,NOW()) ELSE NULL END,updated_at=NOW() WHERE id=$8 RETURNING *`,
- [x.title||current.title,x.description??current.description,x.taskType||current.task_type,x.priority||current.priority,x.dueAt??current.due_at,assigned,status,id]);
+ [x.title||current.title,x.description??current.description,x.taskType||current.task_type,x.priority||current.priority,Object.prototype.hasOwnProperty.call(x,'dueAt')?(x.dueAt||null):current.due_at,assigned,status,id]);
  return r.rows[0];
 }
 async function deleteTask(id){return (await getPool().query('DELETE FROM crm_tasks WHERE id=$1',[id])).rowCount>0}
