@@ -67,7 +67,7 @@ function applyMetadata({ title, description, path, type = 'website', schema = nu
   setMeta('property', 'og:url', `${SITE_URL}${path}`);
   setMeta('property', 'og:image', image || '');
   setMeta('name', 'twitter:image', image || '');
-  setMeta('name', 'twitter:card', 'summary');
+  setMeta('name', 'twitter:card', image ? 'summary_large_image' : 'summary');
   setMeta('name', 'twitter:title', title);
   setMeta('name', 'twitter:description', description);
   setCanonical(path);
@@ -115,6 +115,14 @@ export default function SeoManager() {
             acceptedAnswer: { '@type': 'Answer', text: answer },
           })),
         },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'خانه', item: SITE_URL },
+            { '@type': 'ListItem', position: 2, name: 'خدمات', item: SITE_URL + '/services' },
+            { '@type': 'ListItem', position: 3, name: landingPage.title, item: SITE_URL + normalizedPath },
+          ],
+        },
       ],
     } : null;
     applyMetadata({ title, description, path: normalizedPath, type: blogMatch ? 'article' : 'website', schema: landingSchema, privatePage: isPrivate || isNotFound });
@@ -147,6 +155,14 @@ export default function SeoManager() {
                 provider: { '@type': 'Organization', name: BRAND, url: SITE_URL },
                 areaServed: { '@type': 'Country', name: 'Iran' },
                 url: `${SITE_URL}${normalizedPath}`,
+              },
+              {
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                  { '@type': 'ListItem', position: 1, name: 'خانه', item: SITE_URL },
+                  { '@type': 'ListItem', position: 2, name: 'خدمات', item: SITE_URL + '/services' },
+                  { '@type': 'ListItem', position: 3, name: cmsPage.title || cmsPage.eyebrow, item: SITE_URL + normalizedPath },
+                ],
               },
               ...(questions.length ? [{
                 '@type': 'FAQPage',
