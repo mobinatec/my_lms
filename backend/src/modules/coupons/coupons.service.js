@@ -6,14 +6,14 @@ function normalize(payload,current={}){
  const type=String(payload.discountType??payload.discount_type??current.discount_type??'percent');
  const value=Number(payload.discountValue??payload.discount_value??current.discount_value);
  const min=Number(payload.minOrderAmount??payload.min_order_amount??current.min_order_amount??0);
- const maxRaw=payload.maxDiscountAmount??payload.max_discount_amount??current.max_discount_amount;
+ const maxRaw=Object.prototype.hasOwnProperty.call(payload,'maxDiscountAmount')?payload.maxDiscountAmount:Object.prototype.hasOwnProperty.call(payload,'max_discount_amount')?payload.max_discount_amount:current.max_discount_amount;
  const max=maxRaw===''||maxRaw==null?null:Number(maxRaw);
- const usageRaw=payload.usageLimit??payload.usage_limit??current.usage_limit;
+ const usageRaw=Object.prototype.hasOwnProperty.call(payload,'usageLimit')?payload.usageLimit:Object.prototype.hasOwnProperty.call(payload,'usage_limit')?payload.usage_limit:current.usage_limit;
  const usage=usageRaw===''||usageRaw==null?null:Number(usageRaw);
  const perUser=Number(payload.perUserLimit??payload.per_user_limit??current.per_user_limit??1);
  const plans=payload.applicablePlanKeys??payload.applicable_plan_keys??current.applicable_plan_keys??[];
- const starts=payload.startsAt??payload.starts_at??current.starts_at??null;
- const ends=payload.endsAt??payload.ends_at??current.ends_at??null;
+ const starts=Object.prototype.hasOwnProperty.call(payload,'startsAt')?payload.startsAt:Object.prototype.hasOwnProperty.call(payload,'starts_at')?payload.starts_at:current.starts_at??null;
+ const ends=Object.prototype.hasOwnProperty.call(payload,'endsAt')?payload.endsAt:Object.prototype.hasOwnProperty.call(payload,'ends_at')?payload.ends_at:current.ends_at??null;
  if(!/^[A-Z0-9_-]{3,64}$/.test(code))throw Error('کد کوپن باید ۳ تا ۶۴ نویسه و شامل حروف لاتین، عدد، خط تیره یا زیرخط باشد');
  if(!title)throw Error('عنوان کوپن الزامی است');
  if(!['percent','fixed'].includes(type))throw Error('نوع تخفیف معتبر نیست');
