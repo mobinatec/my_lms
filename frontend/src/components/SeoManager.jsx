@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { getBlogPost, getCourseDetail } from '../api/client.js';
+import { getBlogPost, getCourseDetail, getPublicCmsPage } from '../api/client.js';
 import { getServiceLandingPage } from '../pages/serviceLandingData.js';
 
 const SITE_URL = 'https://mobinatec.ir';
@@ -116,6 +116,46 @@ export default function SeoManager() {
       ],
     } : null;
     applyMetadata({ title, description, path: normalizedPath, type: blogMatch ? 'article' : 'website', schema: landingSchema, privatePage: isPrivate || isNotFound });
+
+    if (landingMatch) {
+      getPublicCmsPage(decodeURIComponent(landingMatch[1])).then((cmsPage) => {
+        if (cancelled || !cmsPage) return;
+        if (cmsPage.published === false || cmsPage.status === 'draft') {
+          applyMetadata({ title: `صفحه در دسترس نیست | ${BRAND}`, description: 'این صفحه در حال حاضر منتشر نشده است.', path: normalizedPath, privatePage: true });
+          return;
+        }
+        const cmsTitle = cmsPage.seoTitle || cmsPage.title || title;
+        const cmsDescription = cleanDescription(cmsPage.seoDescription || cmsPage.description, description);
+        const questions = Array.isArray(cmsPage.faqs) ? cmsPage.faqs : [];
+        applyMetadata({
+          title: cmsTitle,
+          description: cmsDescription,
+          path: cmsPage.canonicalPath || normalizedPath,
+          schema: {
+            '@context': 'https://schema.org',
+            '@graph': [
+              {
+                '@type': 'Service',
+                name: cmsPage.eyebrow || cmsPage.title,
+                description: cmsDescription,
+                serviceType: cmsPage.eyebrow || cmsPage.title,
+                provider: { '@type': 'Organization', name: BRAND, url: SITE_URL },
+                areaServed: { '@type': 'Country', name: 'Iran' },
+                url: `${SITE_URL}${normalizedPath}`,
+              },
+              ...(questions.length ? [{
+                '@type': 'FAQPage',
+                mainEntity: questions.map(([question, answer]) => ({
+                  '@type': 'Question',
+                  name: question,
+                  acceptedAnswer: { '@type': 'Answer', text: answer },
+                })),
+              }] : []),
+            ],
+          },
+        });
+      }).catch(() => {});
+    }
 
     if (blogMatch) {
       getBlogPost(decodeURIComponent(blogMatch[1])).then((post) => {
