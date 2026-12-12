@@ -18,9 +18,10 @@ export default function Footer() {
           <div className="footer-col">
             <h4>{s?.content?.footer?.servicesTitle||'خدمات'}</h4>
             <ul>
-              <li><Link to="/services">{s?.content?.footer?.services1||'توسعه وب'}</Link></li>
-              <li><Link to="/services">{s?.content?.footer?.services2||'اپلیکیشن موبایل'}</Link></li>
-              <li><Link to="/services">{s?.content?.footer?.services3||'مشاوره فناوری'}</Link></li>
+              <li><Link to="/services/website-design">طراحی سایت حرفه‌ای</Link></li>
+              <li><Link to="/services/custom-software">نرم‌افزار اختصاصی</Link></li>
+              <li><Link to="/services/ecommerce-design">فروشگاه اینترنتی</Link></li>
+              <li><Link to="/services/business-automation">اتوماسیون کسب‌وکار</Link></li>
             </ul>
           </div>
           <div className="footer-col">
