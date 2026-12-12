@@ -5,6 +5,7 @@ import Layout from './components/Layout.jsx';
 const Home = lazy(() => import('./pages/Home.jsx'));
 const About = lazy(() => import('./pages/About.jsx'));
 const Services = lazy(() => import('./pages/Services.jsx'));
+const ServiceLandingPage = lazy(() => import('./pages/ServiceLandingPage.jsx'));
 const Portfolio = lazy(() => import('./pages/Portfolio.jsx'));
 const Courses = lazy(() => import('./pages/Courses.jsx'));
 const Blog = lazy(() => import('./pages/Blog.jsx'));
@@ -29,6 +30,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/services" element={<Services />} />
+          <Route path="/services/:slug" element={<ServiceLandingPage />} />
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/courses" element={<Courses />} />
           <Route path="/courses/:id" element={<CourseDetail />} />
