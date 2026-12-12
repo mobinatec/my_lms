@@ -3,6 +3,13 @@ import ContactForm from '../components/ContactForm.jsx';
 import { getSiteSettings } from '../api/client.js';
 import { normalizeSiteSettings } from '../utils/normalizeSiteSettings.js';
 
+const phoneUrl = value => {
+  const raw = String(value || '').trim();
+  if (!raw) return '';
+  const normalized = raw.replace(/[^\\d+]/g, '').replace(/(?!^)\\+/g, '');
+  return normalized ? `tel:${normalized}` : '';
+};
+
 const externalUrl = (value, platform) => {
   const raw = String(value || '').trim();
   if (!raw) return '';
@@ -62,8 +69,8 @@ export default function Contact() {
 
             <div className="contact-info-list">
               {contact.addressValue && <div className="info-row"><div><b>{contact.addressLabel || 'آدرس دفتر'}</b><span>{contact.addressValue}</span></div></div>}
-              {contact.phoneValue && <div className="info-row"><div><b>{contact.phoneLabel || 'تلفن'}</b><span>{contact.phoneValue}</span></div></div>}
-              {contact.emailValue && <div className="info-row"><div><b>{contact.emailLabel || 'ایمیل'}</b><span>{contact.emailValue}</span></div></div>}
+              {contact.phoneValue && <div className="info-row"><div><b>{contact.phoneLabel || 'تلفن'}</b><a className="contact-action-link" href={phoneUrl(contact.phoneValue)} dir="ltr">{contact.phoneValue}</a></div></div>}
+              {contact.emailValue && <div className="info-row"><div><b>{contact.emailLabel || 'ایمیل'}</b><a className="contact-action-link" href={`mailto:${contact.emailValue}`}>{contact.emailValue}</a></div></div>}
               {contact.hoursValue && <div className="info-row"><div><b>{contact.hoursLabel || 'ساعات پاسخگویی'}</b><span>{contact.hoursValue}</span></div></div>}
             </div>
 
