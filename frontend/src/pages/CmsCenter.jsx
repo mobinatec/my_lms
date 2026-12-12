@@ -36,7 +36,7 @@ export default function CmsCenter({onOpen}) {
  const pages=useMemo(()=>{const base=defaults.map(d=>{const s=savedPages.find(x=>x.slug===d.slug||x.id===d.slug);return s?{...d,...s}:d});const extras=savedPages.filter(x=>!defaults.some(d=>d.slug===x.slug||d.slug===x.id));return [...base,...extras]},[savedPages]);
  const startEdit=p=>{setEditing({...clone(p),originalSlug:p.slug});setError('');setNotice('')};
  const update=(key,value)=>setEditing(v=>({...v,[key]:value}));
- const updateList=(key,index,field,value)=>setEditing(v=>({...v,[key]:(v[key]||[]).map((item,i)=>i===index?(typeof item==='string'?value:{...item,[field]:value}):item)}));
+ const updateList=(key,index,field,value)=>setEditing(v=>({...v,[key]:(v[key]||[]).map((item,i)=>i===index?(typeof item==='string'?value:Array.isArray(item)?item.map((part,j)=>j===field?value:part):{...item,[field]:value}):item)}));
  const addList=key=>setEditing(v=>({...v,[key]:[...(v[key]||[]),key==='deliverables'||key==='trustPoints'?'':key==='related'?{label:'',to:'/contact'}:['','']]}));
  const removeList=(key,index)=>setEditing(v=>({...v,[key]:(v[key]||[]).filter((_,i)=>i!==index)}));
  const save=async e=>{e.preventDefault();if(!editing)return;setSaving(true);setError('');setNotice('');try{
