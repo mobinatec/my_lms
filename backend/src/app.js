@@ -92,6 +92,8 @@ app.get('/api/sitemap.xml', async (req, res, next) => {
   try {
     const staticPaths = [
       '/', '/about', '/services', '/portfolio',
+      '/services/website-design', '/services/custom-software',
+      '/services/ecommerce-design', '/services/business-automation',
       '/courses', '/blog', '/subscriptions', '/contact'
     ];
     const [posts, courses] = await Promise.all([
