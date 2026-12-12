@@ -9,9 +9,9 @@ export default function ServiceLandingPage() {
   const [cmsPage,setCmsPage] = useState(null);
   const [loaded,setLoaded] = useState(false);
   useEffect(()=>{let active=true;setLoaded(false);getPublicCmsPage(slug).then(value=>{if(active)setCmsPage(value)}).catch(()=>{if(active)setCmsPage(null)}).finally(()=>{if(active)setLoaded(true)});return()=>{active=false}},[slug]);
-  const page = cmsPage || fallbackPage;
-  if (!page) return <Navigate to="/404" replace />;
-  if (loaded && cmsPage && (cmsPage.published===false || cmsPage.status==='draft')) return <Navigate to="/404" replace />;
+  const page = cmsPage && cmsPage.published!==false ? cmsPage : fallbackPage;
+  if (!page && !loaded) return <section className="section"><div className="container">در حال بارگذاری صفحه...</div></section>;
+  if (!page || (loaded && cmsPage && (cmsPage.published===false || cmsPage.status==='draft'))) return <Navigate to="/404" replace />;
 
   return (
     <>
