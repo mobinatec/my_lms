@@ -7,6 +7,7 @@ export default function Cart() {
   const [items, setItems] = useState([]);
   const [busy, setBusy] = useState(false);
   const [points, setPoints] = useState(0);
+  const [couponCode, setCouponCode] = useState('');
   const [benefit, setBenefit] = useState(null);
   const user = JSON.parse(localStorage.getItem('codesazan-user') || 'null');
   const nav = useNavigate();
@@ -32,7 +33,7 @@ export default function Cart() {
 
   const calc = async () => {
     try {
-      const response = await previewCheckout(points);
+      const response = await previewCheckout(points, couponCode);
       setBenefit(response.data);
     } catch {
       setBenefit(null);
@@ -48,7 +49,7 @@ export default function Cart() {
     sessionStorage.setItem('codesazan-checkout-key', checkoutKey);
 
     try {
-      const response = await checkoutCart('online', checkoutKey, points);
+      const response = await checkoutCart('online', checkoutKey, points, couponCode);
       notify(`پرداخت با موفقیت ثبت شد. شماره سفارش: ${response.data?.orders?.[0]?.id || '-'}`);
       sessionStorage.removeItem('codesazan-checkout-key');
       nav('/account#orders');
@@ -107,6 +108,11 @@ export default function Cart() {
               </div>
 
               <div className="field">
+                <span>کد تخفیف</span>
+                <input type="text" value={couponCode} onChange={(event) => setCouponCode(event.target.value.toUpperCase())} onBlur={calc} placeholder="مثلاً NOWRUZ20" autoComplete="off" />
+              </div>
+
+              <div className="field">
                 <span>استفاده از امتیاز باشگاه</span>
                 <input
                   type="number"
@@ -123,6 +129,7 @@ export default function Cart() {
                     تخفیف سطح: {benefit.tierDiscountPercent}% · ارزش امتیاز:{' '}
                     {Number(benefit.pointsValue || 0).toLocaleString('fa-IR')} تومان
                   </small>
+                  {benefit.coupon && <small>کوپن {benefit.coupon.code}: {Number(benefit.couponDiscountAmount || 0).toLocaleString('fa-IR')} تومان</small>}
                   <div className="checkout-total">
                     <span>تخفیف نهایی</span>
                     <strong>{Number(benefit.discountAmount || 0).toLocaleString('fa-IR')} تومان</strong>
