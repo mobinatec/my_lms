@@ -96,13 +96,15 @@ app.get('/api/sitemap.xml', async (req, res, next) => {
       '/services/ecommerce-design', '/services/business-automation',
       '/courses', '/blog', '/subscriptions', '/contact'
     ];
-    const [posts, courses] = await Promise.all([
+    const [posts, courses, cmsPages] = await Promise.all([
       contentStore.all('blog'),
-      contentStore.all('courses')
+      contentStore.all('courses'),
+      contentStore.all('pages')
     ]);
     const dynamicPaths = [
       ...posts.map((post) => post?.id ? `/blog/${encodeURIComponent(String(post.id))}` : null),
-      ...courses.map((course) => course?.id ? `/courses/${encodeURIComponent(String(course.id))}` : null)
+      ...courses.map((course) => course?.id ? `/courses/${encodeURIComponent(String(course.id))}` : null),
+      ...cmsPages.filter((page) => page?.published === true && page?.status !== 'draft' && page?.slug).map((page) => `/services/${encodeURIComponent(String(page.slug))}`)
     ].filter(Boolean);
     const urls = [...new Set([...staticPaths, ...dynamicPaths])];
     const escapeXml = (value) => String(value)
