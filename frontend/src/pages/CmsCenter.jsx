@@ -28,7 +28,7 @@ const fields=[
  ['فراخوان اقدام','ctaEyebrow','برچسب فراخوان'],['فراخوان اقدام','ctaTitle','عنوان فراخوان'],['فراخوان اقدام','ctaDescription','متن فراخوان'],['فراخوان اقدام','ctaButton','متن دکمه'],['فراخوان اقدام','ctaUrl','آدرس مقصد دکمه'],
  ['سئو','seoTitle','عنوان سئو (Title)'],['سئو','seoDescription','توضیحات متا (Meta Description)'],['سئو','focusKeyword','عبارت کلیدی هدف'],['سئو','canonicalPath','مسیر Canonical'],['سئو','robots','دستور Robots'],['تصویر','heroImage','تصویر اصلی صفحه'],['تصویر','ogImage','تصویر شبکه‌های اجتماعی']
 ];
-const arrayFields=[['مزیت‌ها','benefits','آرایه JSON از عنوان و توضیح هر مزیت'],['موارد تحویلی','deliverables','آرایه JSON از موارد تحویلی'],['مراحل اجرا','process','آرایه JSON از جفت عنوان و توضیح'],['پرسش‌های متداول','faqs','آرایه JSON از جفت پرسش و پاسخ'],['لینک‌های مرتبط','related','آرایه JSON از label و to'],['نقاط اعتماد','trustPoints','آرایه JSON از متن‌ها']];
+const arrayFields=[['مزیت‌ها','benefits','برای هر مورد عنوان و توضیح وارد کنید'],['موارد تحویلی','deliverables','هر مورد را جداگانه اضافه کنید'],['مراحل اجرا','process','برای هر مرحله عنوان و توضیح وارد کنید'],['پرسش‌های متداول','faqs','برای هر پرسش، پاسخ کامل بنویسید'],['لینک‌های مرتبط','related','عنوان لینک و مسیر داخلی یا نشانی HTTPS را وارد کنید'],['نقاط اعتماد','trustPoints','متن‌های کوتاه برای نمایش در بالای صفحه']];
 const clone=x=>JSON.parse(JSON.stringify(x));
 export default function CmsCenter({onOpen}) {
  const [savedPages,setSavedPages]=useState([]),[loading,setLoading]=useState(true),[editing,setEditing]=useState(null),[error,setError]=useState(''),[notice,setNotice]=useState(''),[saving,setSaving]=useState(false);
