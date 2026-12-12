@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { getBlogPost, getCourseDetail } from '../api/client.js';
+import { getServiceLandingPage } from '../pages/serviceLandingData.js';
 
 const SITE_URL = 'https://mobinatec.ir';
 const BRAND = 'مبینا فناوران';
@@ -84,13 +85,37 @@ export default function SeoManager() {
     const normalizedPath = pathname.length > 1 ? pathname.replace(/\/$/, '') : '/';
     const page = pages.find((item) => item.path === normalizedPath);
     const isPrivate = /^\/(admin|auth|account|teacher|employee|cart|contract-sign)(\/|$)/.test(normalizedPath);
+    const landingMatch = normalizedPath.match(/^\/services\/([^/]+)$/);
+    const landingPage = landingMatch ? getServiceLandingPage(decodeURIComponent(landingMatch[1])) : null;
     const blogMatch = normalizedPath.match(/^\/blog\/([^/]+)$/);
     const courseMatch = normalizedPath.match(/^\/courses\/([^/]+)$/);
-    const isNotFound = !page && !blogMatch && !courseMatch && !isPrivate;
-    const title = page?.title || (blogMatch ? `مقاله | وبلاگ ${BRAND}` : courseMatch ? `دوره آموزشی | ${BRAND}` : isNotFound ? `صفحه پیدا نشد | ${BRAND}` : DEFAULT_TITLE);
-    const description = page?.description || (blogMatch ? `مطالب تخصصی ${BRAND} درباره فناوری و توسعه نرم‌افزار.` : courseMatch ? `جزئیات دوره، سرفصل‌ها و آموزش برنامه‌نویسی در ${BRAND}.` : DEFAULT_DESCRIPTION);
+    const isNotFound = !page && !landingPage && !blogMatch && !courseMatch && !isPrivate;
+    const title = page?.title || landingPage?.seoTitle || (blogMatch ? `مقاله | وبلاگ ${BRAND}` : courseMatch ? `دوره آموزشی | ${BRAND}` : isNotFound ? `صفحه پیدا نشد | ${BRAND}` : DEFAULT_TITLE);
+    const description = page?.description || landingPage?.seoDescription || (blogMatch ? `مطالب تخصصی ${BRAND} درباره فناوری و توسعه نرم‌افزار.` : courseMatch ? `جزئیات دوره، سرفصل‌ها و آموزش برنامه‌نویسی در ${BRAND}.` : DEFAULT_DESCRIPTION);
 
-    applyMetadata({ title, description, path: normalizedPath, type: blogMatch ? 'article' : 'website', privatePage: isPrivate || isNotFound });
+    const landingSchema = landingPage ? {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Service',
+          name: landingPage.eyebrow,
+          description: landingPage.seoDescription,
+          serviceType: landingPage.eyebrow,
+          provider: { '@type': 'Organization', name: BRAND, url: SITE_URL },
+          areaServed: { '@type': 'Country', name: 'Iran' },
+          url: `${SITE_URL}${normalizedPath}`,
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: landingPage.faqs.map(([question, answer]) => ({
+            '@type': 'Question',
+            name: question,
+            acceptedAnswer: { '@type': 'Answer', text: answer },
+          })),
+        },
+      ],
+    } : null;
+    applyMetadata({ title, description, path: normalizedPath, type: blogMatch ? 'article' : 'website', schema: landingSchema, privatePage: isPrivate || isNotFound });
 
     if (blogMatch) {
       getBlogPost(decodeURIComponent(blogMatch[1])).then((post) => {
