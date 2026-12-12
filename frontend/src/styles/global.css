@@ -617,3 +617,24 @@ html{scroll-padding-top:92px}.section,.page-header,.course-hero{scroll-margin-to
   cursor: pointer;
 }
 .mobile-nav .mobile-nav-logout:hover { color: var(--cyan); }
+
+
+/* Contact page: informative company panel beside the inquiry form */
+.contact-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:clamp(28px,5vw,64px)}
+.contact-intro{min-width:0;padding:8px 0}
+.contact-intro h2,.contact-form-heading h2{font-size:clamp(1.35rem,2.4vw,1.8rem);line-height:1.7;margin:8px 0 14px}
+.contact-intro-lead,.contact-form-heading p{color:var(--muted);font-size:.94rem;line-height:2.1}
+.contact-focus-list{display:grid;gap:18px;margin:30px 0}
+.contact-focus-item{display:flex;align-items:flex-start;gap:14px}
+.contact-focus-number{display:grid;place-items:center;flex:0 0 42px;height:42px;border:1px solid var(--line);border-radius:12px;color:var(--cyan);font-family:'JetBrains Mono',monospace;font-size:.8rem}
+.contact-focus-item b{display:block;margin-bottom:3px;font-size:.94rem}
+.contact-focus-item p{color:var(--muted);font-size:.84rem;line-height:1.9}
+.contact-info-list{margin-top:24px}
+.contact-socials{margin-top:24px}
+.contact-social-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.contact-social-links a{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid var(--line);border-radius:10px;color:var(--text);font-size:.86rem}
+.contact-social-links a span{color:var(--cyan)}
+.contact-form-column{min-width:0}
+.contact-form-heading{margin-bottom:18px}
+.contact-form-heading h2{margin-top:0}
+@media(max-width:760px){.contact-grid{grid-template-columns:1fr;gap:36px}.contact-intro{order:1}.contact-form-column{order:2}.contact-intro h2,.contact-form-heading h2{font-size:1.35rem}}
