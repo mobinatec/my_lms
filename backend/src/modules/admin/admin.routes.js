@@ -41,6 +41,11 @@ for(const [n,perm] of [['portfolio','portfolio.manage'],['team','team.manage'],[
   r.get(`/${n}`,p(perm),c[n].list);r.post(`/${n}`,p(perm),c[n].create);r.put(`/${n}/:id`,p(perm),c[n].update);r.delete(`/${n}/:id`,p(perm),c[n].remove);
 }
 r.get('/media',p('lessons.manage'),c.media.list);
+r.get('/coupons',p('coupons.manage'),c.coupons.list);
+r.post('/coupons',p('coupons.manage'),c.coupons.create);
+r.put('/coupons/:id',p('coupons.manage'),c.coupons.update);
+r.delete('/coupons/:id',p('coupons.manage'),c.coupons.deactivate);
+r.get('/coupons/report',p('coupons.manage'),c.coupons.report);
 r.get('/loyalty',p('users.view'),c.loyalty);
 r.put('/loyalty/:userId',p('users.manage'),c.loyaltyAdjust);
 r.get('/notifications',p('messages.manage'),c.notifications);

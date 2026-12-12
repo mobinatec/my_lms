@@ -75,8 +75,8 @@ export const getMembership=()=>userRequest('get','/subscriptions/membership').th
 export const getCart=()=>userRequest('get','/subscriptions/cart').then(r=>r.data);
 export const addCartItem=planKey=>userRequest('post','/subscriptions/cart',{planKey}).then(r=>r.data);
 export const removeCartItem=id=>userRequest('delete',`/subscriptions/cart/${id}`).then(r=>r.data);
-export const previewCheckout=(points)=>userRequest('post','/subscriptions/checkout/preview',{points}).then(r=>r.data);
-export const checkoutCart=(paymentMethod,checkoutKey,points=0)=>userRequest('post','/subscriptions/checkout',{paymentMethod,checkoutKey,points}).then(r=>r.data);
+export const previewCheckout=(points,couponCode='')=>userRequest('post','/subscriptions/checkout/preview',{points,couponCode}).then(r=>r.data);
+export const checkoutCart=(paymentMethod,checkoutKey,points=0,couponCode='')=>userRequest('post','/subscriptions/checkout',{paymentMethod,checkoutKey,points,couponCode}).then(r=>r.data);
 export const getMyOrders=()=>userRequest('get','/subscriptions/orders').then(r=>r.data);
 export const getAdminOrders=()=>adminRequest('get','/admin/orders');
 
@@ -149,3 +149,9 @@ export const getAdminCmsPages=()=>adminRequest('get','/admin/pages');
 export const saveAdminCmsPage=(slug,payload)=>adminRequest('put',`/admin/pages/${encodeURIComponent(slug)}`,payload);
 export const disableAdminCmsPage=slug=>adminRequest('delete',`/admin/pages/${encodeURIComponent(slug)}`);
 export const getPublicCmsPage=slug=>client.get(`/site-settings/pages/${encodeURIComponent(slug)}`).then(r=>r.data.data||null);
+
+export const getAdminCoupons=()=>adminRequest('get','/admin/coupons');
+export const getAdminCouponReport=()=>adminRequest('get','/admin/coupons/report');
+export const createAdminCoupon=payload=>adminRequest('post','/admin/coupons',payload);
+export const updateAdminCoupon=(id,payload)=>adminRequest('put',`/admin/coupons/${id}`,payload);
+export const deactivateAdminCoupon=id=>adminRequest('delete',`/admin/coupons/${id}`);
