@@ -11,7 +11,7 @@ const links = [
   { to: '/courses', key: 'courses', label: 'دوره‌ها' },
   { to: '/subscriptions', key: 'subscriptions', label: 'اشتراک‌ها' },
   { to: '/blog', key: 'blog', label: 'وبلاگ' },
-  { to: '/about', key: 'about', label: 'درباره ما' },
+  { to: '/about', key: 'about', label: 'تیم ما' },
   { to: '/contact', key: 'contact', label: 'تماس' },
 ];
 
@@ -75,7 +75,7 @@ export default function Header() {
               onClick={() => scrollTopIfCurrentRoute(link.to)}
               className={({ isActive }) => (isActive ? 'active' : '')}
             >
-              {link.key === 'courses' ? 'دوره‌ها' : (settings?.content?.global?.[link.key] || link.label)}
+              {link.key === 'about' ? 'تیم ما' : (link.key === 'courses' ? 'دوره‌ها' : (settings?.content?.global?.[link.key] || link.label))}
             </NavLink>
           ))}
         </nav>
@@ -111,7 +111,7 @@ export default function Header() {
               onClick={() => scrollTopIfCurrentRoute(link.to)}
               className={({ isActive }) => (isActive ? 'active' : '')}
             >
-              {settings?.content?.global?.[link.key] || link.label}
+              {link.key === 'about' ? 'تیم ما' : (settings?.content?.global?.[link.key] || link.label)}
             </NavLink>
           ))}
           {activeUser && <Link to="/cart" onClick={() => setOpen(false)}>{settings?.content?.global?.cart || 'سبد خرید'}</Link>}
