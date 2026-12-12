@@ -4,7 +4,7 @@ import { getServiceLandingPage, serviceLandingPages } from './serviceLandingData
 import { getPublicCmsPage } from '../api/client.js';
 
 function ActionLink({to,className,children}) { const external=/^https:\/\//i.test(String(to||'')); return external ? <a href={to} className={className} target="_blank" rel="noopener noreferrer">{children}</a> : <Link to={to||'/contact'} className={className}>{children}</Link>; }
-function leadUrl(to,page){const target=String(to||'/contact');if(/^https:\/\//i.test(target))return target;const join=target.includes('?')?'&':'?';return target+join+'source=service_landing&landing_page='+encodeURIComponent('/services/'+page.slug)+'&service='+encodeURIComponent(page.eyebrow||page.title||'درخواست مشاوره');}
+function leadUrl(to,page){const target=String(to||'/contact');if(/^https:\/\//i.test(target))return target;const current=new URLSearchParams(window.location.search);const params=new URLSearchParams({source:'service_landing',landing_page:'/services/'+page.slug,service:page.eyebrow||page.title||'درخواست مشاوره'});['utm_source','utm_medium','utm_campaign'].forEach(key=>{const value=current.get(key);if(value)params.set(key,value)});return target+(target.includes('?')?'&':'?')+params.toString();}
 
 export default function ServiceLandingPage() {
   const { slug } = useParams();
