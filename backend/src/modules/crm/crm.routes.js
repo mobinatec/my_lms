@@ -1,4 +1,13 @@
 const express=require('express');const auth=require('../../middlewares/adminAuth');const p=auth.requirePermission;const s=require('./crm.service');const r=express.Router();r.use(auth);
+r.get('/sales-dashboard',p('crm.reports'),async(req,res,next)=>{try{res.json({success:true,data:await s.salesDashboard()})}catch(e){next(e)}});
+r.get('/deals',p('crm.deals'),async(req,res,next)=>{try{res.json({success:true,data:await s.listDeals(req.query||{})})}catch(e){next(e)}});
+r.post('/deals',p('crm.deals'),async(req,res,next)=>{try{res.status(201).json({success:true,data:await s.createDeal(req.body||{},req.adminUser)})}catch(e){next(e)}});
+r.put('/deals/:id',p('crm.deals'),async(req,res,next)=>{try{const x=await s.updateDeal(req.params.id,req.body||{},req.adminUser);if(!x)return res.status(404).json({success:false});res.json({success:true,data:x})}catch(e){next(e)}});
+r.delete('/deals/:id',p('crm.deals'),async(req,res,next)=>{try{res.json({success:await s.deleteDeal(req.params.id)})}catch(e){next(e)}});
+r.get('/tasks',p('crm.tasks'),async(req,res,next)=>{try{res.json({success:true,data:await s.listTasks(req.query||{})})}catch(e){next(e)}});
+r.post('/tasks',p('crm.tasks'),async(req,res,next)=>{try{res.status(201).json({success:true,data:await s.createTask(req.body||{},req.adminUser)})}catch(e){next(e)}});
+r.put('/tasks/:id',p('crm.tasks'),async(req,res,next)=>{try{const x=await s.updateTask(req.params.id,req.body||{});if(!x)return res.status(404).json({success:false});res.json({success:true,data:x})}catch(e){next(e)}});
+r.delete('/tasks/:id',p('crm.tasks'),async(req,res,next)=>{try{res.json({success:await s.deleteTask(req.params.id)})}catch(e){next(e)}});
 r.get('/dashboard',p('crm.reports'),async(req,res,next)=>{try{res.json({success:true,data:await s.dashboard()})}catch(e){next(e)}});
 r.get('/:id/timeline',p('crm.view'),async(req,res,next)=>{try{res.json({success:true,data:await s.timeline(req.params.id)})}catch(e){next(e)}});
 r.get('/',p('crm.view'),async(req,res,next)=>{try{res.json({success:true,data:await s.list()})}catch(e){next(e)}});
