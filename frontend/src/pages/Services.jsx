@@ -42,6 +42,26 @@ export default function Services() {
         </div>
       </section>
 
+      <section className="section section-alt">
+        <div className="container">
+          <SectionHead eyebrow="صفحات تخصصی خدمات" title="راهکار مناسب نیاز کسب‌وکار شما" description="برای آشنایی دقیق‌تر با هر خدمت، جزئیات صفحات تخصصی را ببینید." />
+          <div className="grid grid-2">
+            {[
+              { to: '/services/website-design', title: 'طراحی سایت حرفه‌ای', text: 'وب‌سایت شرکتی و خدماتی با طراحی اختصاصی و تجربه کاربری واکنش‌گرا.' },
+              { to: '/services/custom-software', title: 'توسعه نرم‌افزار اختصاصی', text: 'وب‌اپلیکیشن و سامانه‌های نرم‌افزاری متناسب با فرایندهای کسب‌وکار.' },
+              { to: '/services/ecommerce-design', title: 'طراحی فروشگاه اینترنتی', text: 'فروشگاه آنلاین با مدیریت محصول، سفارش و مسیر خرید ساده.' },
+              { to: '/services/business-automation', title: 'اتوماسیون و سامانه مدیریتی', text: 'سامان‌دهی گردش کار، درخواست‌ها، نقش‌ها و گزارش‌های سازمانی.' },
+            ].map((item) => (
+              <article className="card service-card" key={item.to}>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+                <Link to={item.to} className="btn btn-ghost" style={{ marginTop: 18 }}>جزئیات این خدمت ←</Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="cta-band">
         <div className="container">
           <SectionHead title="نمی‌دانید کدام خدمت را نیاز دارید؟" description="در یک جلسه مشاوره کوتاه، مسیر مناسب پروژه شما را با هم مشخص می‌کنیم." center />
