@@ -13,8 +13,9 @@ const pages={
   if(!String(x.title||'').trim())throw new Error('عنوان صفحه الزامی است');
   const existing=await contentStore.get('pages',slug);
   if(existing&&oldSlug&&oldSlug!==slug)throw new Error('این نشانی قبلاً برای صفحه دیگری ثبت شده است');
-  const safePath=value=>!value||String(value).startsWith('/')||/^https:\/\//i.test(String(value));
+  const safePath=value=>!value||(String(value).startsWith('/')&&!String(value).startsWith('//'))||/^https:\/\//i.test(String(value));
   if(!safePath(x.ctaUrl))throw new Error('آدرس دکمه باید مسیر داخلی یا نشانی HTTPS باشد');
+  if(x.canonicalPath&&(!String(x.canonicalPath).startsWith('/')||String(x.canonicalPath).startsWith('//')))throw new Error('مسیر Canonical باید یک مسیر داخلی سایت باشد');
   for(const key of ['heroImage','ogImage'])if(!safePath(x[key]))throw new Error('نشانی تصویر باید مسیر داخلی یا HTTPS باشد');
   if(Array.isArray(x.related)&&x.related.some(item=>!safePath(item?.to)))throw new Error('لینک مرتبط باید مسیر داخلی یا HTTPS باشد');
   for(const key of ['benefits','deliverables','process','faqs','related','trustPoints'])if(Array.isArray(x[key])&&x[key].length>40)throw new Error('تعداد موارد هر بخش نمی‌تواند بیشتر از ۴۰ باشد');
