@@ -144,3 +144,8 @@ export const getAdminNotificationRules=()=>adminRequest('get','/admin/notificati
 export const updateAdminNotificationRule=(key,payload)=>adminRequest('put',`/admin/notification-rules/${encodeURIComponent(key)}`,payload);
 export const getAdminNotificationProviders=()=>adminRequest('get','/admin/notification-providers');
 export const updateAdminNotificationProvider=(key,payload)=>adminRequest('put',`/admin/notification-providers/${encodeURIComponent(key)}`,payload);
+
+export const getAdminCmsPages=()=>adminRequest('get','/admin/pages');
+export const saveAdminCmsPage=(slug,payload)=>adminRequest('put',`/admin/pages/${encodeURIComponent(slug)}`,payload);
+export const disableAdminCmsPage=slug=>adminRequest('delete',`/admin/pages/${encodeURIComponent(slug)}`);
+export const getPublicCmsPage=slug=>client.get(`/site-settings/pages/${encodeURIComponent(slug)}`).then(r=>r.data.data||null);

@@ -7,6 +7,9 @@ r.use(auth);
 
 r.get('/dashboard',p('dashboard.view'),c.dashboard);
 r.get('/site-settings',p('site-settings.manage'),c.siteSettings);
+r.get('/pages',p('site-settings.manage'),c.pages.list);
+r.put('/pages/:slug',p('site-settings.manage'),c.pages.save);
+r.delete('/pages/:slug',p('site-settings.manage'),c.pages.remove);
 r.put('/site-settings',p('site-settings.manage'),c.updateSiteSettings);
 r.get('/analytics',p('analytics.view'),c.analyticsStats);
 r.get('/audit-log',p('audit.view'),c.auditLogs);
