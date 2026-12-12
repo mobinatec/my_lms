@@ -3,6 +3,8 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import { getServiceLandingPage, serviceLandingPages } from './serviceLandingData.js';
 import { getPublicCmsPage } from '../api/client.js';
 
+function ActionLink({to,className,children}) { const external=/^https:\/\//i.test(String(to||'')); return external ? <a href={to} className={className} target="_blank" rel="noopener noreferrer">{children}</a> : <Link to={to||'/contact'} className={className}>{children}</Link>; }
+
 export default function ServiceLandingPage() {
   const { slug } = useParams();
   const fallbackPage = getServiceLandingPage(slug);
@@ -78,10 +80,10 @@ export default function ServiceLandingPage() {
       </section>
 
       <section className="section">
-        <div className="container service-related-wrap"><div><span className="page-kicker">{page.relatedEyebrow||"خدمات مرتبط"}</span><h2>{page.relatedTitle||"راهکارهای دیگر مبینا فناوران"}</h2></div><div className="service-related-links">{page.related.map((item) => <Link key={item.to} to={item.to}>{item.label}<span aria-hidden="true">←</span></Link>)}</div></div>
+        <div className="container service-related-wrap"><div><span className="page-kicker">{page.relatedEyebrow||"خدمات مرتبط"}</span><h2>{page.relatedTitle||"راهکارهای دیگر مبینا فناوران"}</h2></div><div className="service-related-links">{page.related.map((item) => <ActionLink key={item.to} to={item.to}>{item.label}<span aria-hidden="true">←</span></ActionLink>)}</div></div>
       </section>
 
-      <section className="service-landing-cta"><div className="container"><span className="page-kicker">{page.ctaEyebrow||"شروع یک همکاری"}</span><h2>{page.ctaTitle||"برای پروژه‌تان راهکار مناسب را پیدا کنیم"}</h2><p>{page.ctaDescription||"نیاز و هدف کسب‌وکارتان را با ما مطرح کنید تا پس از بررسی اولیه، مسیر اجرا و برآورد متناسب با پروژه پیشنهاد شود."}</p><Link to={page.ctaUrl||"/contact"} className="btn btn-primary">{page.ctaButton||"گفت‌وگو درباره پروژه"}</Link></div></section>
+      <section className="service-landing-cta"><div className="container"><span className="page-kicker">{page.ctaEyebrow||"شروع یک همکاری"}</span><h2>{page.ctaTitle||"برای پروژه‌تان راهکار مناسب را پیدا کنیم"}</h2><p>{page.ctaDescription||"نیاز و هدف کسب‌وکارتان را با ما مطرح کنید تا پس از بررسی اولیه، مسیر اجرا و برآورد متناسب با پروژه پیشنهاد شود."}</p><ActionLink to={page.ctaUrl||"/contact"} className="btn btn-primary">{page.ctaButton||"گفت‌وگو درباره پروژه"}</ActionLink></div></section>
 
       <section className="service-all-links"><div className="container"><h2>خدمات تخصصی</h2><div>{serviceLandingPages.filter((item) => item.slug !== page.slug).map((item) => <Link key={item.slug} to={`/services/${item.slug}`}>{item.eyebrow}</Link>)}</div></div></section>
     </>
