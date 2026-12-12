@@ -4,7 +4,7 @@ import { getAdminCmsPages,saveAdminCmsPage,disableAdminCmsPage,uploadAdminFile }
 
 const defaults=serviceLandingPages.map((p,index)=>({
   ...p,id:p.slug,status:'published',published:true,order:index+1,
-  heroEyebrow:p.eyebrow,introEyebrow:'راهکار مبینا فناوران',introTitle:'از شناخت مسئله تا راهکار قابل استفاده',
+  heroEyebrow:p.eyebrow,heroPrimaryLabel:'درخواست مشاوره پروژه',heroPrimaryUrl:'/contact',heroSecondaryLabel:'مشاهده نمونه‌کارها',heroSecondaryUrl:'/portfolio',heroChipOne:'تحلیل نیاز',heroChipTwo:'طراحی و توسعه',heroChipThree:'تحویل و پشتیبانی',introEyebrow:'راهکار مبینا فناوران',introTitle:'از شناخت مسئله تا راهکار قابل استفاده',
   benefitsTitle:'مزیت‌های این راهکار',deliverablesEyebrow:'دامنه خدمات',deliverablesTitle:'در این مسیر چه چیزهایی دریافت می‌کنید؟',deliverablesDescription:'محدوده نهایی کار پس از گفت‌وگو و بررسی نیازهای پروژه مشخص می‌شود.',
   processEyebrow:'فرایند همکاری',processTitle:'چهار گام شفاف برای اجرای پروژه',processDescription:'در هر مرحله، خروجی و گام بعدی با شما هماهنگ می‌شود.',
   faqEyebrow:'پرسش‌های متداول',faqTitle:'پیش از شروع چه چیزهایی بدانید؟',
@@ -23,7 +23,7 @@ const moduleGroups=[
  {title:'امنیت، اعلان و گزارش',items:[['نقش‌ها و دسترسی‌ها','roles','کنترل دسترسی مدیران و کارکنان'],['سامانه اعلان‌ها','notifications','قواعد و وضعیت اعلان‌ها'],['آمار و گزارش‌ها','analytics','آمار و گزارش‌های سامانه'],['سوابق فعالیت','audit','ردیابی تغییرات و عملیات مدیریتی'],['داشبورد','dashboard','نمای کلی وضعیت سایت']]}
 ];
 const fields=[
- ['محتوا','slug','نشانی انگلیسی صفحه'],['محتوا','eyebrow','برچسب بالای صفحه'],['محتوا','heroEyebrow','برچسب تیتر اصلی'],['محتوا','title','عنوان اصلی H1'],['محتوا','description','توضیح کوتاه صفحه'],['محتوا','introEyebrow','برچسب بخش معرفی'],['محتوا','introTitle','عنوان بخش معرفی'],['محتوا','intro','متن کامل معرفی'],
+ ['محتوا','slug','نشانی انگلیسی صفحه'],['محتوا','eyebrow','برچسب بالای صفحه'],['محتوا','heroEyebrow','برچسب تیتر اصلی'],['محتوا','heroPrimaryLabel','متن دکمه اصلی'],['محتوا','heroPrimaryUrl','مسیر دکمه اصلی'],['محتوا','heroSecondaryLabel','متن دکمه دوم'],['محتوا','heroSecondaryUrl','مسیر دکمه دوم'],['محتوا','heroChipOne','برچسب تصویری اول'],['محتوا','heroChipTwo','برچسب تصویری دوم'],['محتوا','heroChipThree','برچسب تصویری سوم'],['محتوا','title','عنوان اصلی H1'],['محتوا','description','توضیح کوتاه صفحه'],['محتوا','introEyebrow','برچسب بخش معرفی'],['محتوا','introTitle','عنوان بخش معرفی'],['محتوا','intro','متن کامل معرفی'],
  ['محتوا','benefitsTitle','عنوان مزیت‌ها'],['محتوا','deliverablesEyebrow','برچسب دامنه خدمات'],['محتوا','deliverablesTitle','عنوان دامنه خدمات'],['محتوا','deliverablesDescription','توضیح دامنه خدمات'],['محتوا','processEyebrow','برچسب فرایند'],['محتوا','processTitle','عنوان فرایند'],['محتوا','processDescription','توضیح فرایند'],['محتوا','faqEyebrow','برچسب پرسش‌ها'],['محتوا','faqTitle','عنوان پرسش‌ها'],['محتوا','relatedEyebrow','برچسب خدمات مرتبط'],['محتوا','relatedTitle','عنوان خدمات مرتبط'],
  ['فراخوان اقدام','ctaEyebrow','برچسب فراخوان'],['فراخوان اقدام','ctaTitle','عنوان فراخوان'],['فراخوان اقدام','ctaDescription','متن فراخوان'],['فراخوان اقدام','ctaButton','متن دکمه'],['فراخوان اقدام','ctaUrl','آدرس مقصد دکمه'],
  ['سئو','seoTitle','عنوان سئو (Title)'],['سئو','seoDescription','توضیحات متا (Meta Description)'],['سئو','focusKeyword','عبارت کلیدی هدف'],['سئو','canonicalPath','مسیر Canonical'],['سئو','robots','دستور Robots'],['تصویر','heroImage','تصویر اصلی صفحه'],['تصویر','ogImage','تصویر شبکه‌های اجتماعی']
@@ -43,7 +43,7 @@ export default function CmsCenter({onOpen}) {
  const removeList=(key,index)=>setEditing(v=>({...v,[key]:(v[key]||[]).filter((_,i)=>i!==index)}));
  const save=async e=>{e.preventDefault();if(!editing)return;setSaving(true);setError('');setNotice('');try{
    const slug=String(editing.slug||'').trim().toLowerCase();if(!/^[a-z0-9-]{2,100}$/.test(slug))throw new Error('شناسه انگلیسی صفحه باید فقط شامل حروف کوچک، عدد و خط تیره باشد.');
-   const {originalSlug,...editable}=editing;const payload={...editable,slug,id:slug,published:!!editing.published,status:editing.published?'published':'draft',updatedAt:new Date().toISOString()};
+   const {originalSlug,...editable}=editing;const payload={...editable,slug,id:slug,canonicalPath:editing.canonicalPath==='/services/'+originalSlug?'/services/'+slug:editing.canonicalPath,published:!!editing.published,status:editing.published?'published':'draft',updatedAt:new Date().toISOString()};
    const r=await saveAdminCmsPage(originalSlug||slug,payload);if(r?.data?.success===false)throw new Error(r.data.message||'ذخیره انجام نشد');
    setNotice('تغییرات ذخیره شد. وضعیت صفحه: '+(payload.published?'منتشرشده':'پیش‌نویس')+'.');setEditing(null);await reload();
  }catch(e){setError(e.message||e?.response?.data?.message||'ذخیره صفحه ناموفق بود')}finally{setSaving(false)}};
