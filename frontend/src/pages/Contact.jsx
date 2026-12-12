@@ -39,26 +39,24 @@ export default function Contact() {
       <section className="section">
         <div className="container contact-grid">
           <aside className="contact-intro">
-            <span className="eyebrow"><span className="dot" /> مبینا فناوران</span>
-            <h2>از ایده تا راهکار دیجیتال، همراه کسب‌وکار شما هستیم.</h2>
+            <span className="eyebrow"><span className="dot" /> {contact.introEyebrow || 'مبینا فناوران'}</span>
+            <h2>{contact.introTitle || 'از ایده تا راهکار دیجیتال، همراه کسب‌وکار شما هستیم.'}</h2>
             <p className="contact-intro-lead">
-              مبینا فناوران در زمینه طراحی وب‌سایت و توسعه نرم‌افزارهای اختصاصی فعالیت می‌کند.
-              نیاز کسب‌وکار شما را بررسی می‌کنیم و متناسب با آن، راهکاری کاربردی، قابل توسعه و
-              متناسب با اهداف پروژه پیشنهاد می‌دهیم.
+              {contact.introDescription || 'مبینا فناوران در زمینه طراحی وب‌سایت و توسعه نرم‌افزارهای اختصاصی فعالیت می‌کند. نیاز کسب‌وکار شما را بررسی می‌کنیم و متناسب با آن، راهکاری کاربردی، قابل توسعه و متناسب با اهداف پروژه پیشنهاد می‌دهیم.'}
             </p>
 
             <div className="contact-focus-list">
               <div className="contact-focus-item">
                 <span className="contact-focus-number">۰۱</span>
-                <div><b>طراحی وب‌سایت حرفه‌ای</b><p>طراحی تجربه کاربری و پیاده‌سازی وب‌سایت متناسب با هویت و نیاز کسب‌وکار.</p></div>
+                <div><b>{contact.service1Title || 'طراحی وب‌سایت حرفه‌ای'}</b><p>{contact.service1Description || 'طراحی تجربه کاربری و پیاده‌سازی وب‌سایت متناسب با هویت و نیاز کسب‌وکار.'}</p></div>
               </div>
               <div className="contact-focus-item">
                 <span className="contact-focus-number">۰۲</span>
-                <div><b>توسعه نرم‌افزار اختصاصی</b><p>تحلیل، طراحی و ساخت سامانه‌ها و وب‌اپلیکیشن‌های متناسب با فرایندهای شما.</p></div>
+                <div><b>{contact.service2Title || 'توسعه نرم‌افزار اختصاصی'}</b><p>{contact.service2Description || 'تحلیل، طراحی و ساخت سامانه‌ها و وب‌اپلیکیشن‌های متناسب با فرایندهای شما.'}</p></div>
               </div>
               <div className="contact-focus-item">
                 <span className="contact-focus-number">۰۳</span>
-                <div><b>آموزش برنامه‌نویسی</b><p>آموزش مهارت‌های برنامه‌نویسی به‌عنوان یکی از خدمات مکمل مجموعه.</p></div>
+                <div><b>{contact.service3Title || 'آموزش برنامه‌نویسی'}</b><p>{contact.service3Description || 'آموزش مهارت‌های برنامه‌نویسی به‌عنوان یکی از خدمات مکمل مجموعه.'}</p></div>
               </div>
             </div>
 
@@ -85,8 +83,8 @@ export default function Contact() {
 
           <div className="contact-form-column">
             <div className="contact-form-heading">
-              <h2>درباره پروژه‌تان با ما صحبت کنید</h2>
-              <p>فرم زیر را تکمیل کنید تا درخواست شما بررسی شود.</p>
+              <h2>{contact.formTitle || 'درباره پروژه‌تان با ما صحبت کنید'}</h2>
+              <p>{contact.formDescription || 'فرم زیر را تکمیل کنید تا درخواست شما بررسی شود.'}</p>
             </div>
             <ContactForm />
           </div>
