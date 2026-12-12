@@ -51,10 +51,10 @@ async function dashboard(){
 async function timeline(contactId){
  const db=getPool();
  const [a,t,d,k]=await Promise.all([
-  db.query(\`SELECT a.id,a.type,a.subject,a.body,a.due_at,a.completed_at,a.created_at,u.username AS author,'activity' AS source FROM crm_activities a LEFT JOIN users u ON u.id=a.created_by WHERE a.contact_id=$1\`,[contactId]),
-  db.query(\`SELECT t.id,'ticket' AS source,t.subject,t.description AS body,t.status,t.priority,t.created_at,NULL::timestamptz AS due_at,NULL::timestamptz AS completed_at,u.username AS author FROM tickets t LEFT JOIN users u ON u.id=t.assignee_id WHERE t.contact_id=$1\`,[contactId]),
-  db.query(\`SELECT id,'deal' AS source,title AS subject,('مبلغ: '||amount::text||' '||currency||' · مرحله: '||stage) AS body,stage AS status,created_at,NULL::timestamptz AS due_at,NULL::timestamptz AS completed_at,NULL::text AS author FROM crm_deals WHERE contact_id=$1\`,[contactId]),
-  db.query(\`SELECT id,'contract' AS source,title AS subject,('مبلغ: '||amount::text||' '||currency||' · وضعیت: '||status) AS body,status,created_at,NULL::timestamptz AS due_at,NULL::timestamptz AS completed_at,NULL::text AS author FROM contracts WHERE contact_id=$1\`,[contactId])
+  db.query(`SELECT a.id,a.type,a.subject,a.body,a.due_at,a.completed_at,a.created_at,u.username AS author,'activity' AS source FROM crm_activities a LEFT JOIN users u ON u.id=a.created_by WHERE a.contact_id=$1`,[contactId]),
+  db.query(`SELECT t.id,'ticket' AS source,t.subject,t.description AS body,t.status,t.priority,t.created_at,NULL::timestamptz AS due_at,NULL::timestamptz AS completed_at,u.username AS author FROM tickets t LEFT JOIN users u ON u.id=t.assignee_id WHERE t.contact_id=$1`,[contactId]),
+  db.query(`SELECT id,'deal' AS source,title AS subject,('مبلغ: '||amount::text||' '||currency||' · مرحله: '||stage) AS body,stage AS status,created_at,NULL::timestamptz AS due_at,NULL::timestamptz AS completed_at,NULL::text AS author FROM crm_deals WHERE contact_id=$1`,[contactId]),
+  db.query(`SELECT id,'contract' AS source,title AS subject,('مبلغ: '||amount::text||' '||currency||' · وضعیت: '||status) AS body,status,created_at,NULL::timestamptz AS due_at,NULL::timestamptz AS completed_at,NULL::text AS author FROM contracts WHERE contact_id=$1`,[contactId])
  ]);
  return [...a.rows,...t.rows,...d.rows,...k.rows].sort((x,y)=>new Date(y.created_at)-new Date(x.created_at));
 }
