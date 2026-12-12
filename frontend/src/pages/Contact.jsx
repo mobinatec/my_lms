@@ -6,7 +6,7 @@ import { normalizeSiteSettings } from '../utils/normalizeSiteSettings.js';
 const phoneUrl = value => {
   const raw = String(value || '').trim();
   if (!raw) return '';
-  const normalized = raw.replace(/[^\\d+]/g, '').replace(/(?!^)\\+/g, '');
+  const normalized = raw.replace(/[^\d+]/g, '').replace(/(?!^)\+/g, '');
   return normalized ? `tel:${normalized}` : '';
 };
 
