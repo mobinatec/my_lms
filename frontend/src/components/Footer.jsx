@@ -32,17 +32,19 @@ export default function Footer() {
               <li><Link to="/blog">{s?.content?.footer?.companyBlog||'وبلاگ'}</Link></li>
             </ul>
           </div>
-          <div className="footer-col">
-            <h4>{s?.content?.footer?.contactTitle||'ارتباط'}</h4>
-            <ul>
-              <li><Link to="/contact">{s?.content?.footer?.contactLink||'تماس با ما'}</Link></li>{s?.phone && <li>{s.phone}</li>}{s?.email && <li>{s.email}</li>}
-              <li><Link to="/courses">{s?.content?.footer?.coursesLink||'دوره‌های آموزشی'}</Link></li>
-            </ul>
-          </div>
-          <div className="footer-trust-seal">
-            <a referrerPolicy="origin" target="_blank" href="https://trustseal.enamad.ir/?id=9241640&Code=pCfJBphTb1sNviqcH1uRzYpHBGID36fl">
-              <img referrerPolicy="origin" src="https://trustseal.enamad.ir/logo.aspx?id=9241640&Code=pCfJBphTb1sNviqcH1uRzYpHBGID36fl" alt="" style={{cursor:"pointer"}} code="pCfJBphTb1sNviqcH1uRzYpHBGID36fl" />
-            </a>
+          <div className="footer-contact-layout">
+            <div className="footer-col">
+              <h4>{s?.content?.footer?.contactTitle||'ارتباط'}</h4>
+              <ul>
+                <li><Link to="/contact">{s?.content?.footer?.contactLink||'تماس با ما'}</Link></li>{s?.phone && <li>{s.phone}</li>}{s?.email && <li>{s.email}</li>}
+                <li><Link to="/courses">{s?.content?.footer?.coursesLink||'دوره‌های آموزشی'}</Link></li>
+              </ul>
+            </div>
+            <div className="footer-trust-seal">
+              <a referrerPolicy="origin" target="_blank" href="https://trustseal.enamad.ir/?id=9241640&Code=pCfJBphTb1sNviqcH1uRzYpHBGID36fl">
+                <img referrerPolicy="origin" src="https://trustseal.enamad.ir/logo.aspx?id=9241640&Code=pCfJBphTb1sNviqcH1uRzYpHBGID36fl" alt="" style={{cursor:"pointer"}} code="pCfJBphTb1sNviqcH1uRzYpHBGID36fl" onError={(event) => { event.currentTarget.parentElement.dataset.imageFailed = "true"; }} />
+              </a>
+            </div>
           </div>
         </div>
         <div className="footer-bottom">
