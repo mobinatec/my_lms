@@ -3,9 +3,7 @@ import React, { useMemo, useState } from 'react';
 const money = value => new Intl.NumberFormat('fa-IR').format(Number(value) || 0) + ' تومان';
 
 export default function PartsPortfolioCard({ item }) {
-  const gallery = item.demoGallery?.length
-    ? item.demoGallery
-    : (item.images || []).map(src => ({ src, title: item.title }));
+  const gallery = item.demoGallery?.length ? item.demoGallery : (item.images || []).map(src => ({ src, title: item.title }));
   const products = Array.isArray(item.demoProducts) ? item.demoProducts : [];
   const vehicles = [...new Set(products.map(product => product.vehicle).filter(Boolean))];
   const categories = [...new Set(products.map(product => product.category).filter(Boolean))];
