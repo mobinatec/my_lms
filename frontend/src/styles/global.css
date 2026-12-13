@@ -214,7 +214,9 @@ code, .mono{font-family:'JetBrains Mono', monospace;}
 
 /* ---- Footer ---- */
 .site-footer{border-top:1px solid var(--line);background:var(--bg-alt);padding:60px 0 30px;}
-.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:44px;}
+ .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr auto;gap:40px;margin-bottom:44px;}
+.footer-trust-seal{display:flex;align-items:center;justify-content:center;min-width:110px;}
+.footer-trust-seal img{display:block;max-width:110px;width:100%;height:auto;cursor:pointer;}
 .footer-grid p{color:var(--muted);font-size:.9rem;max-width:280px;margin-top:14px;}
 .footer-col h4{font-size:.9rem;margin-bottom:16px;font-weight:600;}
 .footer-col ul{display:flex;flex-direction:column;gap:10px;}
