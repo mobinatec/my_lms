@@ -91,5 +91,79 @@
     ],
     "year": 1403,
     "accent": "#60a5fa"
+  },
+  {
+    "id": "parts-procurement",
+    "title": "سامانه هوشمند تأمین و استعلام قطعات خودرو",
+    "category": "web",
+    "client": "مبینا فناوران",
+    "summary": "کاتالوگ قطعات، جست‌وجوی OEM، انتخاب خودرو، مقایسه قطعات و ثبت درخواست استعلام قیمت در یک سامانه یکپارچه B2B.",
+    "stack": [
+      "React",
+      "FastAPI",
+      "PostgreSQL"
+    ],
+    "year": 1405,
+    "accent": "#e0a23b",
+    "liveUrl": "https://parts.mobinatec.ir",
+    "liveLabel": "ورود به سایت اصلی",
+    "demoType": "parts-procurement",
+    "demoGallery": [
+      {
+        "src": "https://raw.githubusercontent.com/mobinatec/parts/main/frontend/public/images/vehicles/hero-car.jpg",
+        "title": "تصویر اصلی سامانه قطعات خودرو"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/mobinatec/parts/main/frontend/public/images/vehicles/part-placeholder.svg",
+        "title": "نمای قطعه"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/mobinatec/parts/main/frontend/public/images/vehicles/car-placeholder.svg",
+        "title": "انتخاب خودرو"
+      }
+    ],
+    "demoProducts": [
+      {
+        "id": 1,
+        "name": "لنت ترمز جلو",
+        "brand": "تکستار",
+        "oem": "04465-####",
+        "category": "ترمز",
+        "vehicle": "تویوتا کمری",
+        "price": 1850000,
+        "stock": 12
+      },
+      {
+        "id": 2,
+        "name": "فیلتر روغن",
+        "brand": "مان",
+        "oem": "W 67/1",
+        "category": "فیلترها",
+        "vehicle": "تویوتا کمری",
+        "price": 420000,
+        "stock": 28
+      },
+      {
+        "id": 3,
+        "name": "شمع موتور",
+        "brand": "NGK",
+        "oem": "BKR6E",
+        "category": "موتور",
+        "vehicle": "پژو ۲۰۷",
+        "price": 310000,
+        "stock": 0
+      },
+      {
+        "id": 4,
+        "name": "دیسک ترمز جلو",
+        "brand": "بوش",
+        "oem": "0986479###",
+        "category": "ترمز",
+        "vehicle": "پژو ۲۰۷",
+        "price": 2350000,
+        "stock": 5
+      }
+    ],
+    "demoDescription": "محیط نمایشی مستقل با داده نمونه"
   }
 ]

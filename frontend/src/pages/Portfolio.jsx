@@ -26,7 +26,6 @@ export default function Portfolio() {
       .finally(() => setLoading(false));
   }, [active]);
 
-  const showParts = active === 'all' || active === 'web';
 
   return <>
     <div className="page-header">
@@ -41,10 +40,9 @@ export default function Portfolio() {
           {categories(settings).map(c => <button key={c.key} className={`filter-btn${active === c.key ? ' active' : ''}`} onClick={() => setActive(c.key)}>{c.label}</button>)}
         </div>
         {loading ? <p className="state-msg">{settings?.content?.portfolio?.loading || 'در حال بارگذاری نمونه‌کارها...'}</p> :
-          (items.length === 0 && !showParts) ? <p className="state-msg">{settings?.content?.portfolio?.empty || 'نمونه‌کاری در این دسته یافت نشد.'}</p> :
+          (items.length === 0) ? <p className="state-msg">{settings?.content?.portfolio?.empty || 'نمونه‌کاری در این دسته یافت نشد.'}</p> :
           <div className="grid grid-3">
-            {showParts && <PartsPortfolioCard />}
-            {items.map(item => <PortfolioCard key={item.id} item={item} />)}
+            {items.map(item => item.demoType === 'parts-procurement' ? <PartsPortfolioCard item={item} key={item.id} /> : <PortfolioCard key={item.id} item={item} />)}
           </div>}
       </div>
     </section>
