@@ -42,7 +42,7 @@ export default function Portfolio() {
         {loading ? <p className="state-msg">{settings?.content?.portfolio?.loading || 'در حال بارگذاری نمونه‌کارها...'}</p> :
           (items.length === 0) ? <p className="state-msg">{settings?.content?.portfolio?.empty || 'نمونه‌کاری در این دسته یافت نشد.'}</p> :
           <div className="grid grid-3">
-            {items.map(item => item.demoType === 'parts-procurement' ? <PartsPortfolioCard item={item} key={item.id} /> : <PortfolioCard key={item.id} item={item} />)}            {items.map(item => <PortfolioCard key={item.id} item={item} />)}
+            {items.map(item => item.demoType === 'parts-procurement' ? <PartsPortfolioCard item={item} key={item.id} /> : <PortfolioCard key={item.id} item={item} />)}
           </div>}
       </div>
     </section>
