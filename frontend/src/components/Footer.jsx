@@ -41,7 +41,7 @@ export default function Footer() {
           </div>
           <div className="footer-trust-seal">
             <a referrerPolicy="origin" target="_blank" rel="noopener noreferrer" href="https://trustseal.enamad.ir/?id=9241640&Code=pCfJBphTb1sNviqcH1uRzYpHBGID36fl" aria-label="مشاهده نماد اعتماد الکترونیکی مبینا فناوران">
-              <img referrerPolicy="origin" src="https://trustseal.enamad.ir/logo.aspx?id=9241640&Code=pCfJBphTb1sNviqcH1uRzYpHBGID36fl" alt="نماد اعتماد الکترونیکی" />
+              <img referrerPolicy="origin" src="https://trustseal.enamad.ir/logo.aspx?id=9241640&Code=pCfJBphTb1sNviqcH1uRzYpHBGID36fl" alt="نماد اعتماد الکترونیکی" code="pCfJBphTb1sNviqcH1uRzYpHBGID36fl" style={{cursor:"pointer",maxWidth:"100%",height:"auto"}} />
             </a>
           </div>
         </div>
