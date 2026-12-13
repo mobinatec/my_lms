@@ -40,6 +40,11 @@ export default function Footer() {
             </ul>
           </div>
         </div>
+        <div className="footer-trust-seal" style={{display:'flex',justifyContent:'center',alignItems:'center',padding:'1.25rem 0'}}>
+          <a referrerPolicy="origin" target="_blank" rel="noopener noreferrer" href="https://trustseal.enamad.ir/?id=9241640&Code=pCfJBphTb1sNviqcH1uRzYpHBGID36fl" aria-label="مشاهده نماد اعتماد الکترونیکی مبینا فناوران">
+            <img referrerPolicy="origin" src="https://trustseal.enamad.ir/logo.aspx?id=9241640&Code=pCfJBphTb1sNviqcH1uRzYpHBGID36fl" alt="نماد اعتماد الکترونیکی" style={{cursor:'pointer',maxWidth:'100%',height:'auto'}} />
+          </a>
+        </div>
         <div className="footer-bottom">
           <span>{s?.content?.footer?.copyright||'© مبینا فناوران — تمامی حقوق محفوظ است'}</span>
           <span>{s?.content?.footer?.tech||'Built with React · Node.js · Docker'}</span>
