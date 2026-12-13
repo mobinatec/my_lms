@@ -689,3 +689,25 @@ html{scroll-padding-top:92px}.section,.page-header,.course-hero{scroll-margin-to
 
 /* Keep the Enamad seal beside the contact details on narrow screens */
 @media(max-width:600px){.footer-contact-layout{grid-template-columns:minmax(0,1fr) 96px;gap:8px}.footer-trust-seal{width:96px}.footer-trust-seal img{max-width:96px}}
+
+
+/* Enamad seal contrast: a compact light surface only behind the seal */
+.footer-trust-seal a{
+  min-height:0;
+  padding:8px;
+  border:1px solid rgba(255,255,255,.72);
+  border-radius:12px;
+  background:#fff;
+  box-shadow:0 4px 14px rgba(0,0,0,.16);
+  text-decoration:none;
+}
+.footer-trust-seal img{
+  width:100%;
+  max-width:94px;
+  max-height:84px;
+  object-fit:contain;
+}
+@media(max-width:600px){
+  .footer-trust-seal a{padding:6px;border-radius:10px}
+  .footer-trust-seal img{max-width:82px;max-height:76px}
+}
