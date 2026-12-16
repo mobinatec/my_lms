@@ -46,3 +46,5 @@ export default function Pagination({ page, pageSize, totalItems, onPageChange, o
     </nav>
   );
 }
+
+// Keep pagination controls accessible and responsive across viewport sizes.
