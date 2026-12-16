@@ -16,35 +16,68 @@ export default function Pagination({ page, pageSize, totalItems, onPageChange, o
   const fa = value => value.toLocaleString('fa-IR');
 
   return (
-    <nav className="pagination-pro" aria-label="صفحه‌بندی فهرست">
-      <div className="pagination-pro-meta">
-        <span className="pagination-pro-count"><i aria-hidden="true">▦</i><span>نمایش <b>{fa(start)} تا {fa(end)}</b> از {fa(totalItems)} مورد</span></span>
-        <label className="pagination-pro-size">
-          <span>تعداد نمایش</span>
-          <select value={pageSize} onChange={event => onPageSizeChange(Number(event.target.value))} aria-label="تعداد موارد در هر صفحه">
-            {[9, 18, 27, 36, 45].map(size => <option key={size} value={size}>{fa(size)} مورد</option>)}
-          </select>
-        </label>
+    <nav className="pagination-editorial" aria-label="صفحه‌بندی فهرست">
+      <div className="pagination-editorial-summary" aria-live="polite">
+        <span className="pagination-editorial-caption">نمایش</span>
+        <strong>{fa(start)}–{fa(end)}</strong>
+        <span className="pagination-editorial-caption">از</span>
+        <strong>{fa(totalItems)}</strong>
+        <span className="pagination-editorial-caption">مورد</span>
       </div>
 
-      <div className="pagination-pro-navigation">
-        <span className="pagination-pro-status">صفحه <b>{fa(page)}</b><span>/</span>{fa(pageCount)}</span>
-        <div className="pagination-pro-controls" dir="rtl">
-          <button className="pagination-pro-step" type="button" disabled={page >= pageCount} onClick={() => onPageChange(page + 1)} aria-label="صفحه بعدی">
-            <span aria-hidden="true">‹</span><small>بعدی</small>
-          </button>
-          <div className="pagination-pro-numbers">
-            {items.map(item => item.type === 'gap'
-              ? <span className="pagination-pro-gap" key={item.key} aria-hidden="true">···</span>
-              : <button type="button" key={item.key} className={page === item.value ? 'is-current' : ''} aria-current={page === item.value ? 'page' : undefined} onClick={() => onPageChange(item.value)}>{fa(item.value)}</button>)}
-          </div>
-          <button className="pagination-pro-step" type="button" disabled={page <= 1} onClick={() => onPageChange(page - 1)} aria-label="صفحه قبلی">
-            <small>قبلی</small><span aria-hidden="true">›</span>
-          </button>
+      <div className="pagination-editorial-pages" dir="rtl">
+        <button
+          className="pagination-editorial-arrow"
+          type="button"
+          disabled={page <= 1}
+          onClick={() => onPageChange(page - 1)}
+          aria-label="صفحه قبلی"
+        >
+          <span aria-hidden="true">›</span>
+          <span className="pagination-editorial-arrow-label">قبلی</span>
+        </button>
+
+        <div className="pagination-editorial-numbers" aria-label="انتخاب شماره صفحه">
+          {items.map(item => item.type === 'gap'
+            ? <span className="pagination-editorial-ellipsis" key={item.key} aria-hidden="true">…</span>
+            : (
+              <button
+                type="button"
+                key={item.key}
+                className={page === item.value ? 'is-active' : ''}
+                aria-current={page === item.value ? 'page' : undefined}
+                aria-label={`صفحه ${fa(item.value)}`}
+                onClick={() => onPageChange(item.value)}
+              >
+                {fa(item.value)}
+              </button>
+            ))}
         </div>
+
+        <button
+          className="pagination-editorial-arrow"
+          type="button"
+          disabled={page >= pageCount}
+          onClick={() => onPageChange(page + 1)}
+          aria-label="صفحه بعدی"
+        >
+          <span className="pagination-editorial-arrow-label">بعدی</span>
+          <span aria-hidden="true">‹</span>
+        </button>
       </div>
+
+      <label className="pagination-editorial-size">
+        <span>تعداد در صفحه</span>
+        <select
+          value={pageSize}
+          onChange={event => onPageSizeChange(Number(event.target.value))}
+          aria-label="تعداد موارد در هر صفحه"
+        >
+          {[9, 18, 27, 36, 45].map(size => (
+            <option key={size} value={size}>{fa(size)} مورد</option>
+          ))}
+        </select>
+      </label>
     </nav>
   );
 }
-
-// Keep pagination controls accessible and responsive across viewport sizes.
