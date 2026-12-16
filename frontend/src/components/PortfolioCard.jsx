@@ -5,7 +5,27 @@ const catalog={
  p1:[{name:'هدفون بی‌سیم',price:1250000,icon:'🎧',group:'صوتی'},{name:'ساعت هوشمند',price:2890000,icon:'⌚',group:'پوشیدنی'},{name:'کفش ورزشی',price:1750000,icon:'👟',group:'پوشاک'},{name:'اسپیکر همراه',price:980000,icon:'🔊',group:'صوتی'}],
  p6:[{name:'پیتزای مخصوص',price:285000,icon:'🍕',group:'پیتزا'},{name:'برگر کلاسیک',price:195000,icon:'🍔',group:'برگر'},{name:'سالاد تازه',price:145000,icon:'🥗',group:'پیش‌غذا'},{name:'نوشیدنی خنک',price:65000,icon:'🥤',group:'نوشیدنی'}]
 };
+
+function ShowcaseDemo({item}){
+ const demo=item.demoData; const [active,setActive]=useState(0); const [notice,setNotice]=useState(''); const [query,setQuery]=useState('');
+ const examples=demo.modules.filter(x=>x.includes(query));
+ return <div className="demo-screen demo-app" dir="rtl">
+  <div className="demo-browser"><span/><span/><span/><b>{demo.title}</b><small>محیط نمایشی</small></div>
+  <div className="demo-app-nav">{demo.modules.map((x,i)=><button key={x} className={active===i?'active':''} onClick={()=>{setActive(i);setNotice('')}}>{x}</button>)}</div>
+  <div className="demo-welcome"><div><small>داشبورد سامانه</small><h3>{demo.modules[active]}</h3><p>{demo.description}</p></div><b className="demo-icon">{demo.icon}</b></div>
+  <div className="demo-stat-row">{demo.stats.map(([label,value])=><div key={label}><small>{label}</small><b>{value}</b></div>)}</div>
+  <div className="demo-panel"><h4>{demo.modules[active]}</h4><div className="demo-shop-tools"><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="جست‌وجو در بخش‌های نمونه..."/></div>
+   {examples.map((x,i)=><div className="demo-list-row" key={x}><span><b>{String(i+1).padStart(2,'0')}</b> · {x}</span><button onClick={()=>setNotice('بخش «'+x+'» در پیش‌نمایش انتخاب شد.')}>مشاهده</button></div>)}
+   {!examples.length&&<p>موردی مطابق جست‌وجو پیدا نشد.</p>}
+   <button className="demo-primary-action" onClick={()=>setNotice(demo.action+' · عملیات نمایشی انجام شد؛ داده‌ای ذخیره یا ارسال نمی‌شود.')}>{demo.action}</button>
+  </div>
+  {notice&&<div className="demo-notice" role="status">{notice}<button onClick={()=>setNotice('')}>×</button></div>}
+  <div className="demo-footnote">نسخه نمایشی · داده‌ها ساختگی هستند و عملیات به سامانه واقعی متصل نیستند</div>
+ </div>;
+}
+
 function DemoScreen({item}){
+ if(item.demoData) return <ShowcaseDemo item={item}/>;
  const [section,setSection]=useState('خانه'); const [notice,setNotice]=useState(''); const [search,setSearch]=useState('');
  const [cart,setCart]=useState({}); const [category,setCategory]=useState('همه');
  const [selected,setSelected]=useState(0); const [balance,setBalance]=useState(12480000);
