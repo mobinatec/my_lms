@@ -150,7 +150,7 @@ async function all(type, { category, level } = {}) {
   const params = [type];
   if (category && type === 'portfolio') { sql += ` AND payload->>'category'=$2`; params.push(category); }
   if (level && type === 'courses') { sql += ` AND payload->>'level'=$2`; params.push(level); }
-  sql += ` ORDER BY CASE WHEN payload->>'sortOrder' ~ '^[0-9]+
+  sql += " ORDER BY CASE WHEN jsonb_typeof(payload->'sortOrder') = 'number' THEN (payload->>'sortOrder')::INTEGER ELSE NULL END ASC NULLS LAST, created_at ASC";
   const r = await pool.query(sql, params);
   return r.rows.map(x => x.payload);
 }
@@ -215,10 +215,6 @@ async function remove(type, id) {
 }
 
 module.exports = { seedLegacyContent, all, get, save, remove, legacy };
- THEN (payload->>'sortOrder')::INTEGER ELSE NULL END ASC NULLS LAST, created_at ASC`;
-  const r = await pool.query(sql, params);
-  return r.rows.map(x => x.payload);
-}
 
 async function get(type, id) {
   const r = await getPool().query('SELECT payload FROM content_items WHERE content_type=$1 AND id=$2', [type, String(id)]);
