@@ -55,7 +55,15 @@ jobs:
       - name: Compose validation
         run: docker compose -f docker-compose.yml -f docker-compose.production.yml config
       - name: Docker production build
-        run: docker compose -f docker-compose.yml -f docker-compose.production.yml build
+        # Use an isolated, empty Docker credential store. A stale/injected
+        # Docker Hub login on the runner was causing 401s for public base images.
+        env:
+          DOCKER_CONFIG: ${{ runner.temp }}/docker-config
+        run: |
+          set -euo pipefail
+          mkdir -p "$DOCKER_CONFIG"
+          printf '{"auths":{}}\n' > "$DOCKER_CONFIG/config.json"
+          docker compose -f docker-compose.yml -f docker-compose.production.yml build
       - name: Remove CI environment
         if: always()
         run: rm -f .env
