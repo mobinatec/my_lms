@@ -2,15 +2,19 @@ import React, { useEffect, useState } from 'react';
 import { normalizeSiteSettings } from '../utils/normalizeSiteSettings.js';
 import { Link } from 'react-router-dom';
 import SectionHead from '../components/SectionHead.jsx';
+import Pagination from '../components/Pagination.jsx';
 import { getServices,getSiteSettings } from '../api/client.js';
 
 export default function Services() {
   const [services, setServices] = useState([]);
   const [loading, setLoading] = useState(true); const [settings,setSettings]=useState(null);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(9);
+  const pageItems = services.slice((page - 1) * pageSize, page * pageSize);
 
   useEffect(() => {
     getSiteSettings().then((value) => setSettings(normalizeSiteSettings(value))).catch(()=>{});
-    getServices().then(setServices).catch(() => {}).finally(() => setLoading(false));
+    getServices().then((data) => { setServices(data); setPage(1); }).catch(() => {}).finally(() => setLoading(false));
   }, []);
 
   return (
@@ -28,7 +32,7 @@ export default function Services() {
             <p className="state-msg">در حال بارگذاری خدمات...</p>
           ) : (
             <div className="grid grid-3">
-              {services.map((s) => (
+              {pageItems.map((s) => (
                 <div key={s.id} className="card service-card">
                   <div className="icon-wrap">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M8 9l-4 4 4 4M16 9l4 4-4 4M13 5l-2 16" /></svg>
