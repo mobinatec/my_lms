@@ -1,15 +1,19 @@
 import React, { useEffect, useState } from 'react';
 import { normalizeSiteSettings } from '../utils/normalizeSiteSettings.js';
 import CourseCard from '../components/CourseCard.jsx';
+import Pagination from '../components/Pagination.jsx';
 import { getCourses,getSiteSettings } from '../api/client.js';
 
 export default function Courses() {
   const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true); const [settings,setSettings]=useState(null);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(9);
+  const pageItems = courses.slice((page - 1) * pageSize, page * pageSize);
 
   useEffect(() => {
     getSiteSettings().then((value) => setSettings(normalizeSiteSettings(value))).catch(()=>{});
-    getCourses().then(setCourses).catch(() => {}).finally(() => setLoading(false));
+    getCourses().then((data) => { setCourses(data); setPage(1); }).catch(() => {}).finally(() => setLoading(false));
   }, []);
 
   return (
@@ -36,11 +40,12 @@ export default function Courses() {
             <p className="state-msg">{settings?.content?.courses?.loading || 'در حال بارگذاری دوره‌ها...'}</p>
           ) : (
             <div className="grid grid-3">
-              {courses.map((c) => (
+              {pageItems.map((c) => (
                 <CourseCard key={c.id} course={c} />
               ))}
             </div>
           )}
+          {!loading && <Pagination page={page} pageSize={pageSize} totalItems={courses.length} onPageChange={setPage} onPageSizeChange={(size) => { setPageSize(size); setPage(1); }} />}
         </div>
       </section>
     </>

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { normalizeSiteSettings } from '../utils/normalizeSiteSettings.js';
 import PortfolioCard from '../components/PortfolioCard.jsx';
 import PartsPortfolioCard from '../components/PartsPortfolioCard.jsx';
+import Pagination from '../components/Pagination.jsx';
 import { getPortfolio, getSiteSettings } from '../api/client.js';
 
 const categories = (settings) => [
@@ -16,6 +17,9 @@ export default function Portfolio() {
   const [active, setActive] = useState('all');
   const [loading, setLoading] = useState(true);
   const [settings, setSettings] = useState(null);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(9);
+  const pageItems = items.slice((page - 1) * pageSize, page * pageSize);
 
   useEffect(() => {
     getSiteSettings().then((value) => setSettings(normalizeSiteSettings(value))).catch(() => {});
@@ -37,13 +41,14 @@ export default function Portfolio() {
     <section className="section">
       <div className="container">
         <div className="portfolio-filters">
-          {categories(settings).map(c => <button key={c.key} className={`filter-btn${active === c.key ? ' active' : ''}`} onClick={() => setActive(c.key)}>{c.label}</button>)}
+          {categories(settings).map(c => <button key={c.key} className={`filter-btn${active === c.key ? ' active' : ''}`} onClick={() => { setActive(c.key); setPage(1); }}>{c.label}</button>)}
         </div>
         {loading ? <p className="state-msg">{settings?.content?.portfolio?.loading || 'در حال بارگذاری نمونه‌کارها...'}</p> :
           (items.length === 0) ? <p className="state-msg">{settings?.content?.portfolio?.empty || 'نمونه‌کاری در این دسته یافت نشد.'}</p> :
           <div className="grid grid-3">
-            {items.map(item => item.demoType === 'parts-procurement' ? <PartsPortfolioCard item={item} key={item.id} /> : <PortfolioCard key={item.id} item={item} />)}
+            {pageItems.map(item => item.demoType === 'parts-procurement' ? <PartsPortfolioCard item={item} key={item.id} /> : <PortfolioCard key={item.id} item={item} />)}
           </div>}
+        {!loading && items.length > 0 && <Pagination page={page} pageSize={pageSize} totalItems={items.length} onPageChange={setPage} onPageSizeChange={(size) => { setPageSize(size); setPage(1); }} />}
       </div>
     </section>
   </>;
