@@ -15,7 +15,7 @@ function ShowcaseDemo({item}){
  const [notice,setNotice]=useState('');
  const [query,setQuery]=useState('');
  const [selected,setSelected]=useState(-1);
- const records=profile.map((title,i)=>({title,code:'PRJ-'+item.id.toUpperCase()+'-'+String(241+i),meta:['به‌روزرسانی امروز','در انتظار بررسی','تکمیل‌شده'][i],status:['فعال','در انتظار','تکمیل'][i]}));
+ const records=profile.slice(1).map((title,i)=>({title,code:'PRJ-'+item.id.toUpperCase()+'-'+String(241+i),meta:['به‌روزرسانی امروز','در انتظار بررسی','تکمیل‌شده'][i],status:['فعال','در انتظار','تکمیل'][i]}));
  const visible=records.filter(x=>(x.title+' '+x.code+' '+x.meta).toLowerCase().includes(query.toLowerCase()));
  return <div className="demo-screen demo-app" dir="rtl">
   <div className="demo-browser"><span/><span/><span/><b>{demo.title}</b><small>پیش‌نمایش محصول</small></div>
