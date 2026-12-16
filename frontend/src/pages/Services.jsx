@@ -43,6 +43,7 @@ export default function Services() {
               ))}
             </div>
           )}
+          {!loading && <Pagination page={page} pageSize={pageSize} totalItems={services.length} onPageChange={setPage} onPageSizeChange={(size) => { setPageSize(size); setPage(1); }} />}
         </div>
       </section>
 
