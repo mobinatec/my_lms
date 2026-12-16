@@ -48,6 +48,7 @@ export default function Portfolio() {
           <div className="grid grid-3">
             {pageItems.map(item => item.demoType === 'parts-procurement' ? <PartsPortfolioCard item={item} key={item.id} /> : <PortfolioCard key={item.id} item={item} />)}
           </div>}
+        {!loading && items.length > 0 && <Pagination page={page} pageSize={pageSize} totalItems={items.length} onPageChange={setPage} onPageSizeChange={(size) => { setPageSize(size); setPage(1); }} />}
       </div>
     </section>
   </>;
