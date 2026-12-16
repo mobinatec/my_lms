@@ -63,6 +63,70 @@ async function syncCourseRow(item) {
   else await getPool().query('DELETE FROM lessons WHERE course_id=$1 AND id <> ALL($2::text[])',[c.id,lessons.map((l,i)=>String(l.id||`${c.id}_lesson_${i+1}`))]);
 }
 
+async function syncPortfolioPresentation() {
+  const pool = getPool();
+  const client = await pool.connect();
+  const migrationId = '20261217_sync_portfolio_presentation_v1';
+  const fields = [
+    'images',
+    'demoType',
+    'demoData',
+    'demoVideo',
+    'demoUrl',
+    'demoGallery',
+    'demoProducts',
+    'demoDescription',
+    'liveUrl',
+    'liveLabel'
+  ];
+
+  try {
+    await client.query('BEGIN');
+    await client.query(`CREATE TABLE IF NOT EXISTS app_data_migrations (
+      id TEXT PRIMARY KEY,
+      applied_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    )`);
+
+    const applied = await client.query(
+      'SELECT 1 FROM app_data_migrations WHERE id = $1 LIMIT 1',
+      [migrationId]
+    );
+    if (applied.rowCount) {
+      await client.query('COMMIT');
+      return;
+    }
+
+    const items = legacy('portfolio');
+    let updated = 0;
+    for (const item of items) {
+      const patch = {};
+      for (const field of fields) {
+        if (Object.prototype.hasOwnProperty.call(item, field)) patch[field] = item[field];
+      }
+      if (!Object.keys(patch).length) continue;
+      const result = await client.query(
+        `UPDATE content_items
+         SET payload = payload || $2::jsonb, updated_at = NOW()
+         WHERE content_type = 'portfolio' AND id = $1`,
+        [String(item.id), JSON.stringify(patch)]
+      );
+      updated += result.rowCount;
+    }
+
+    await client.query(
+      'INSERT INTO app_data_migrations(id) VALUES($1)',
+      [migrationId]
+    );
+    await client.query('COMMIT');
+    console.log(`✔ Synchronized portfolio presentation fields: ${updated} records`);
+  } catch (error) {
+    await client.query('ROLLBACK');
+    throw error;
+  } finally {
+    client.release();
+  }
+}
+
 async function seedLegacyContent() {
   const pool = getPool();
   for (const type of Object.keys(SOURCES)) {
@@ -85,6 +149,7 @@ async function seedLegacyContent() {
     }
     if (items.length) console.log(`✔ Seeded/synchronized ${type}: ${items.length}`);
   }
+  await syncPortfolioPresentation();
 }
 
 async function all(type, { category, level } = {}) {
