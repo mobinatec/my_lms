@@ -15,7 +15,7 @@ function ShowcaseDemo({item}){
  const [notice,setNotice]=useState('');
  const [query,setQuery]=useState('');
  const [draft,setDraft]=useState('');
- const [records,setRecords]=useState(config.views.map((v)=>v.slice(1).map((title,i)=>({title,code:'${item.id.toUpperCase()}-'+String(241+i),status:['فعال','در انتظار','تکمیل‌شده'][i],meta:['به‌روزرسانی امروز','در حال پیگیری','آخرین تغییر دیروز'][i]}))));
+ const [records,setRecords]=useState(config.views.map((v)=>v.slice(1).map((title,i)=>({title,code:item.id.toUpperCase()+'-'+String(241+i),status:['فعال','در انتظار','تکمیل‌شده'][i],meta:['به‌روزرسانی امروز','در حال پیگیری','آخرین تغییر دیروز'][i]}))));
  const [selected,setSelected]=useState(null);
  const rows=records[active].filter(x=>(x.title+' '+x.code+' '+x.status).toLowerCase().includes(query.toLowerCase()));
  const addRecord=()=>{
