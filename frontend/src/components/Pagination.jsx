@@ -1,4 +1,5 @@
 import React from 'react';
+import './Pagination.css';
 
 export default function Pagination({ page, pageSize, totalItems, onPageChange, onPageSizeChange, forceVisible = false }) {
   const pageCount = Math.max(1, Math.ceil(totalItems / pageSize));
