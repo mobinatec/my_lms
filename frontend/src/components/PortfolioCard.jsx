@@ -6,24 +6,35 @@ const catalog={
  p6:[{name:'پیتزای مخصوص',price:285000,icon:'🍕',group:'پیتزا'},{name:'برگر کلاسیک',price:195000,icon:'🍔',group:'برگر'},{name:'سالاد تازه',price:145000,icon:'🥗',group:'پیش‌غذا'},{name:'نوشیدنی خنک',price:65000,icon:'🥤',group:'نوشیدنی'}]
 };
 
+const showcaseProfiles = {"p7":["فایل‌های تازه ثبت‌شده","آپارتمان ۱۲۵ متری · سعادت‌آباد","ویلای دوبلکس · کردان","واحد اداری · ونک"],"p8":["درخواست‌های امروز","تعمیر پکیج · تهرانپارس","سرویس کولر · شهرک غرب","نصب ماشین لباسشویی · نارمک"],"p9":["رزروهای اخیر","اتاق دبل · هتل آسمان","سوئیت خانوادگی · اقامتگاه بام","اتاق سینگل · هتل پارسه"],"p10":["درخواست‌های پرسنلی","مرخصی سالانه · سارا احمدی","ماموریت کاری · علی رضایی","اصلاح اطلاعات بانکی · نرگس محمدی"],"p11":["فعالیت‌های ثبت‌شده","پیاده‌روی صبحگاهی · ۳٬۲۰۰ گام","تمرین قدرتی · ۳۵ دقیقه","دوچرخه‌سواری · ۲۴ دقیقه"],"p12":["ماموریت‌های ناوگان","ارسال بار · خودرو ۲۱الف۴۵","توزیع منطقه غرب · خودرو ۸۸ب۱۲","سرویس دوره‌ای · خودرو ۳۴ج۷۷"],"p13":["تورهای پرطرفدار","تور سه‌روزه ماسال","طبیعت‌گردی فیلبند","تور فرهنگی اصفهان"],"p14":["رویدادهای فعال","همایش فناوری و نوآوری","کنسرت موسیقی زنده","کارگاه تجربه کاربری"],"p15":["تراکنش‌های اخیر","خرید روزانه · فروشگاه شهروند","دریافت حقوق · حساب اصلی","قبض خدمات · پرداخت خودکار"],"p16":["درخواست‌های شهروندی","پیگیری جمع‌آوری پسماند","درخواست مجوز کسب‌وکار","گزارش خرابی روشنایی معبر"],"p17":["گردش موجودی انبار","ورود کالا · انبار مرکزی","خروج سفارش · انبار غرب","هشدار نقطه سفارش · کالای ۴۸۲"],"p18":["درس‌های در حال یادگیری","English A2 · مکالمه روزمره","واژگان سفر · درس ۱۲","گرامر کاربردی · زمان گذشته"],"p19":["پرونده‌های حقوقی","مشاوره قرارداد تجاری","پیگیری پرونده ملکی","تنظیم لایحه حقوقی"],"p20":["کلاس‌های امروز","تمرین بدنسازی · ساعت ۱۰","یوگا · ساعت ۱۷","فیتنس گروهی · ساعت ۱۹"],"p21":["سفارش‌های عمده","برنج هاشمی · ۵۰ کیسه","روغن خوراکی · ۱۲۰ کارتن","حبوبات بسته‌بندی · ۸۰ کارتن"],"p22":["پروژه‌های انرژی","نیروگاه خورشیدی ۲۰ کیلووات","بازدید سایت صنعتی · یزد","پیشنهاد سامانه خورشیدی خانگی"],"p23":["کلاس‌های در حال برگزاری","طراحی رابط کاربری · گروه ۲","برنامه‌نویسی مقدماتی · گروه ۱","زبان انگلیسی · سطح B1"],"p24":["برنامه سفر","اقامت شیراز · ۲ شب","پرواز تهران به کیش","هزینه گروهی سفر شمال"],"p25":["پرونده‌های بیمه","درخواست خسارت خودرو","تمدید بیمه تکمیلی","استعلام وضعیت بیمه‌نامه"],"p26":["وظایف فعال تیم","طراحی صفحه گزارش‌ها · مریم","بازبینی API پرداخت · امیر","تست نسخه موبایل · سارا"],"p27":["جلسات پیش‌رو","مشاوره کسب‌وکار · ۱۰:۳۰","جلسه روان‌شناسی · ۱۳:۰۰","مشاوره تحصیلی · ۱۶:۱۵"],"p28":["محصولات کشاورزی","زعفران ممتاز · خراسان","پسته اکبری · کرمان","خرمای پیارم · هرمزگان"],"p29":["منابع پرامانت","مبانی طراحی نرم‌افزار","مدیریت پایگاه داده","تاریخ معاصر ایران"],"p30":["گزارش‌های فروش","فروش روزانه · شعبه مرکزی","مقایسه عملکرد ماهانه","محصولات پرفروش فصل"]};
+
 function ShowcaseDemo({item}){
- const demo=item.demoData; const [active,setActive]=useState(0); const [notice,setNotice]=useState(''); const [query,setQuery]=useState('');
- const examples=demo.modules.filter(x=>x.includes(query));
+ const demo=item.demoData;
+ const profile=showcaseProfiles[item.id] || demo.modules;
+ const [active,setActive]=useState(0);
+ const [notice,setNotice]=useState('');
+ const [query,setQuery]=useState('');
+ const [selected,setSelected]=useState(-1);
+ const records=profile.slice(1).map((title,i)=>({title,code:'PRJ-'+item.id.toUpperCase()+'-'+String(241+i),meta:['به‌روزرسانی امروز','در انتظار بررسی','تکمیل‌شده'][i],status:['فعال','در انتظار','تکمیل'][i]}));
+ const visible=records.filter(x=>(x.title+' '+x.code+' '+x.meta).toLowerCase().includes(query.toLowerCase()));
  return <div className="demo-screen demo-app" dir="rtl">
-  <div className="demo-browser"><span/><span/><span/><b>{demo.title}</b><small>محیط نمایشی</small></div>
-  <div className="demo-app-nav">{demo.modules.map((x,i)=><button key={x} className={active===i?'active':''} onClick={()=>{setActive(i);setNotice('')}}>{x}</button>)}</div>
-  <div className="demo-welcome"><div><small>داشبورد سامانه</small><h3>{demo.modules[active]}</h3><p>{demo.description}</p></div><b className="demo-icon">{demo.icon}</b></div>
+  <div className="demo-browser"><span/><span/><span/><b>{demo.title}</b><small>پیش‌نمایش محصول</small></div>
+  <div className="demo-app-nav">{demo.modules.map((x,i)=><button key={x} className={active===i?'active':''} onClick={()=>{setActive(i);setSelected(-1);setNotice('')}}>{x}</button>)}</div>
+  <div className="demo-welcome"><div><small>پنل مدیریت · نمای کلی</small><h3>{demo.modules[active]}</h3><p>{demo.description}</p></div><b className="demo-icon">{demo.icon}</b></div>
   <div className="demo-stat-row">{demo.stats.map(([label,value])=><div key={label}><small>{label}</small><b>{value}</b></div>)}</div>
-  <div className="demo-panel"><h4>{demo.modules[active]}</h4><div className="demo-shop-tools"><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="جست‌وجو در بخش‌های نمونه..."/></div>
-   {examples.map((x,i)=><div className="demo-list-row" key={x}><span><b>{String(i+1).padStart(2,'0')}</b> · {x}</span><button onClick={()=>setNotice('بخش «'+x+'» در پیش‌نمایش انتخاب شد.')}>مشاهده</button></div>)}
-   {!examples.length&&<p>موردی مطابق جست‌وجو پیدا نشد.</p>}
-   <button className="demo-primary-action" onClick={()=>setNotice(demo.action+' · عملیات نمایشی انجام شد؛ داده‌ای ذخیره یا ارسال نمی‌شود.')}>{demo.action}</button>
+  <div className="demo-panel">
+   <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:12,flexWrap:'wrap'}}><h4>{profile[0]}</h4><small>به‌روزرسانی لحظه‌ای · داده نمایشی</small></div>
+   <div className="demo-shop-tools"><input value={query} onChange={e=>{setQuery(e.target.value);setSelected(-1)}} placeholder="جست‌وجو در رکوردها و شناسه‌ها..."/></div>
+   <div style={{display:'grid',gridTemplateColumns:'minmax(0,1fr) auto auto',gap:10,padding:'10px 12px',fontSize:12,opacity:.65,borderBottom:'1px solid var(--border,#ddd)'}}><b>عنوان / شناسه</b><b>وضعیت</b><b>جزئیات</b></div>
+   {visible.map((row,i)=><div className="demo-list-row" key={row.code} style={{display:'grid',gridTemplateColumns:'minmax(0,1fr) auto auto',gap:10,alignItems:'center'}}><span><b style={{display:'block'}}>{row.title}</b><small>{row.code} · {row.meta}</small></span><span style={{fontSize:12,whiteSpace:'nowrap',color:row.status==='تکمیل'?'#16a34a':row.status==='در انتظار'?'#d97706':'#0891b2'}}>{row.status}</span><button onClick={()=>{setSelected(i);setNotice('جزئیات «'+row.title+'» در پنل نمایشی باز شد.')}}>بررسی</button></div>)}
+   {!visible.length&&<p>رکوردی با این عبارت پیدا نشد.</p>}
+   {selected>=0&&visible[selected]&&<div style={{marginTop:12,padding:12,borderRadius:10,background:'rgba(34,211,238,.08)'}}><b>{visible[selected].title}</b><p style={{margin:'6px 0',fontSize:13}}>شناسه: {visible[selected].code} · وضعیت: {visible[selected].status}</p><small>این جزئیات نمونه برای نمایش ساختار واقعی محصول ساخته شده است.</small></div>}
+   <button className="demo-primary-action" onClick={()=>setNotice(demo.action+' · عملیات نمایشی انجام شد؛ اطلاعاتی ذخیره یا ارسال نمی‌شود.')}>{demo.action}</button>
   </div>
   {notice&&<div className="demo-notice" role="status">{notice}<button onClick={()=>setNotice('')}>×</button></div>}
-  <div className="demo-footnote">نسخه نمایشی · داده‌ها ساختگی هستند و عملیات به سامانه واقعی متصل نیستند</div>
+  <div className="demo-footnote">محیط تعاملی نمونه · تمام رکوردها ساختگی‌اند و به سرویس عملیاتی متصل نیستند</div>
  </div>;
 }
-
 function DemoScreen({item}){
  if(item.demoData) return <ShowcaseDemo item={item}/>;
  const [section,setSection]=useState('خانه'); const [notice,setNotice]=useState(''); const [search,setSearch]=useState('');
