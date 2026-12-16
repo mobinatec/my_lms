@@ -55,7 +55,7 @@ export default function Portfolio() {
     </div>
     <section className="section">
       <div className="container">
-        <div className="portfolio-filters">
+        <div className="portfolio-filters" ref={portfolioTopRef}>
           {categories(settings).map(c => <button key={c.key} className={`filter-btn${active === c.key ? ' active' : ''}`} onClick={() => { setActive(c.key); setPage(1); }}>{c.label}</button>)}
         </div>
         {loading ? <p className="state-msg">{settings?.content?.portfolio?.loading || 'در حال بارگذاری نمونه‌کارها...'}</p> :
