@@ -122,15 +122,15 @@
     "demoType": "parts-procurement",
     "demoGallery": [
       {
-        "src": "/project-demo/parts-procurement.svg",
-        "title": "نمای اصلی سامانه تأمین قطعات"
+        "src": "https://raw.githubusercontent.com/mobinatec/parts/main/frontend/public/images/vehicles/hero-car.jpg",
+        "title": "تصویر اصلی سامانه قطعات خودرو"
       },
       {
-        "src": "/project-demo/parts-catalog.svg",
-        "title": "کاتالوگ و جزئیات قطعات"
+        "src": "https://raw.githubusercontent.com/mobinatec/parts/main/frontend/public/images/vehicles/part-placeholder.svg",
+        "title": "نمای قطعه"
       },
       {
-        "src": "/project-demo/vehicle-selection.svg",
+        "src": "https://raw.githubusercontent.com/mobinatec/parts/main/frontend/public/images/vehicles/car-placeholder.svg",
         "title": "انتخاب خودرو"
       }
     ],
@@ -178,7 +178,7 @@
     ],
     "demoDescription": "محیط نمایشی مستقل با داده نمونه",
     "images": [
-      "/project-demo/parts-procurement.svg"
+      "https://raw.githubusercontent.com/mobinatec/parts/main/frontend/public/images/vehicles/hero-car.jpg"
     ]
   },
   {
