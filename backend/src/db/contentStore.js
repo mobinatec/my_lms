@@ -66,18 +66,10 @@ async function syncCourseRow(item) {
 async function syncPortfolioPresentation() {
   const pool = getPool();
   const client = await pool.connect();
-  const migrationId = '20261217_sync_portfolio_presentation_v1';
+  const migrationId = '20261217_sync_portfolio_local_images_v2';
   const fields = [
     'images',
-    'demoType',
-    'demoData',
-    'demoVideo',
-    'demoUrl',
-    'demoGallery',
-    'demoProducts',
-    'demoDescription',
-    'liveUrl',
-    'liveLabel'
+    'demoGallery'
   ];
 
   try {
