@@ -91,5 +91,414 @@
     ],
     "year": 1403,
     "accent": "#60a5fa"
+  },
+  {
+    "id": "p7",
+    "title": "سامانه جامع مدیریت املاک و مستغلات",
+    "category": "web",
+    "client": "پروژه نمونه",
+    "summary": "پلتفرم ثبت و جست‌وجوی ملک، مدیریت فایل مشاوران، درخواست بازدید و پیگیری مذاکرات در یک داشبورد یکپارچه.",
+    "stack": [
+      "Next.js",
+      "Node.js",
+      "PostgreSQL"
+    ],
+    "year": 1404,
+    "accent": "#38bdf8",
+    "images": [
+      "/project-demo/corporate.svg"
+    ]
+  },
+  {
+    "id": "p8",
+    "title": "اپلیکیشن خدمات و تعمیرات در محل",
+    "category": "mobile",
+    "client": "پروژه نمونه",
+    "summary": "اپلیکیشن ثبت درخواست خدمات، انتخاب زمان مراجعه، رهگیری تکنسین و پرداخت آنلاین برای مشتریان.",
+    "stack": [
+      "Flutter",
+      "NestJS",
+      "MongoDB"
+    ],
+    "year": 1405,
+    "accent": "#a78bfa",
+    "images": [
+      "/project-demo/mobile.svg"
+    ]
+  },
+  {
+    "id": "p9",
+    "title": "سامانه رزرو هتل و اقامتگاه",
+    "category": "web",
+    "client": "پروژه نمونه",
+    "summary": "جست‌وجوی اقامتگاه، مقایسه اتاق‌ها، تقویم ظرفیت، رزرو آنلاین و پنل مدیریت پذیرش.",
+    "stack": [
+      "React",
+      "Express",
+      "MySQL"
+    ],
+    "year": 1404,
+    "accent": "#f59e0b",
+    "images": [
+      "/project-demo/restaurant.svg"
+    ]
+  },
+  {
+    "id": "p10",
+    "title": "پرتال سازمانی منابع انسانی",
+    "category": "corporate",
+    "client": "پروژه نمونه",
+    "summary": "مدیریت پرونده پرسنلی، مرخصی، حضور و غیاب، ارزیابی عملکرد و گردش‌کارهای منابع انسانی.",
+    "stack": [
+      "React",
+      "Laravel",
+      "PostgreSQL"
+    ],
+    "year": 1405,
+    "accent": "#34d399",
+    "images": [
+      "/project-demo/corporate.svg"
+    ]
+  },
+  {
+    "id": "p11",
+    "title": "اپلیکیشن سلامت و پایش سبک زندگی",
+    "category": "mobile",
+    "client": "پروژه نمونه",
+    "summary": "ثبت فعالیت روزانه، یادآوری برنامه‌ها، نمودار پیشرفت و ارتباط با مربی در یک تجربه موبایلی ساده.",
+    "stack": [
+      "React Native",
+      "Node.js",
+      "Firebase"
+    ],
+    "year": 1404,
+    "accent": "#fb7185",
+    "images": [
+      "/project-demo/mobile.svg"
+    ]
+  },
+  {
+    "id": "p12",
+    "title": "سامانه مدیریت ناوگان حمل‌ونقل",
+    "category": "web",
+    "client": "پروژه نمونه",
+    "summary": "مدیریت خودروها و رانندگان، برنامه‌ریزی مأموریت، ثبت هزینه‌ها و گزارش عملکرد ناوگان.",
+    "stack": [
+      "Vue.js",
+      "Django",
+      "PostgreSQL"
+    ],
+    "year": 1405,
+    "accent": "#60a5fa",
+    "images": [
+      "/project-demo/software.svg"
+    ]
+  },
+  {
+    "id": "p13",
+    "title": "وب‌سایت گردشگری و تورهای داخلی",
+    "category": "corporate",
+    "client": "پروژه نمونه",
+    "summary": "معرفی مقصدها و خدمات گردشگری، نمایش برنامه سفر، فرم درخواست مشاوره و مدیریت محتوای مقصدها.",
+    "stack": [
+      "Next.js",
+      "Strapi",
+      "PostgreSQL"
+    ],
+    "year": 1404,
+    "accent": "#2dd4bf",
+    "images": [
+      "/project-demo/corporate.svg"
+    ]
+  },
+  {
+    "id": "p14",
+    "title": "سامانه فروش و مدیریت بلیت رویداد",
+    "category": "web",
+    "client": "پروژه نمونه",
+    "summary": "تعریف رویداد و سانس، ظرفیت‌گذاری، صدور بلیت دیجیتال و کنترل ورود شرکت‌کنندگان.",
+    "stack": [
+      "React",
+      "Node.js",
+      "Redis"
+    ],
+    "year": 1405,
+    "accent": "#f472b6",
+    "images": [
+      "/project-demo/software.svg"
+    ]
+  },
+  {
+    "id": "p15",
+    "title": "اپلیکیشن مدیریت مالی شخصی",
+    "category": "mobile",
+    "client": "پروژه نمونه",
+    "summary": "ثبت درآمد و هزینه، دسته‌بندی تراکنش‌ها، بودجه‌بندی ماهانه و نمایش گزارش‌های مالی.",
+    "stack": [
+      "Flutter",
+      "NestJS",
+      "SQLite"
+    ],
+    "year": 1404,
+    "accent": "#facc15",
+    "images": [
+      "/project-demo/mobile.svg"
+    ]
+  },
+  {
+    "id": "p16",
+    "title": "پرتال خدمات شهروندی",
+    "category": "corporate",
+    "client": "پروژه نمونه",
+    "summary": "درگاه یکپارچه ثبت درخواست، پیگیری پرونده، اطلاع‌رسانی وضعیت و دسترسی به خدمات شهری.",
+    "stack": [
+      "React",
+      "ASP.NET Core",
+      "SQL Server"
+    ],
+    "year": 1405,
+    "accent": "#818cf8",
+    "images": [
+      "/project-demo/corporate.svg"
+    ]
+  },
+  {
+    "id": "p17",
+    "title": "سامانه مدیریت انبار و زنجیره تأمین",
+    "category": "web",
+    "client": "پروژه نمونه",
+    "summary": "کنترل موجودی چندانباره، ثبت ورود و خروج کالا، هشدار نقطه سفارش و گزارش گردش موجودی.",
+    "stack": [
+      "Angular",
+      "Node.js",
+      "PostgreSQL"
+    ],
+    "year": 1404,
+    "accent": "#4ade80",
+    "images": [
+      "/project-demo/software.svg"
+    ]
+  },
+  {
+    "id": "p18",
+    "title": "اپلیکیشن آموزش زبان",
+    "category": "mobile",
+    "client": "پروژه نمونه",
+    "summary": "مسیر یادگیری شخصی‌سازی‌شده، تمرین واژگان، آزمون‌های کوتاه و پیگیری استمرار مطالعه.",
+    "stack": [
+      "React Native",
+      "NestJS",
+      "MongoDB"
+    ],
+    "year": 1405,
+    "accent": "#c084fc",
+    "images": [
+      "/project-demo/lms.svg"
+    ]
+  },
+  {
+    "id": "p19",
+    "title": "وب‌سایت معرفی خدمات حقوقی",
+    "category": "corporate",
+    "client": "پروژه نمونه",
+    "summary": "معرفی حوزه‌های تخصصی، پروفایل مشاوران، درخواست وقت مشاوره و انتشار محتوای حقوقی.",
+    "stack": [
+      "Next.js",
+      "Strapi",
+      "PostgreSQL"
+    ],
+    "year": 1404,
+    "accent": "#94a3b8",
+    "images": [
+      "/project-demo/corporate.svg"
+    ]
+  },
+  {
+    "id": "p20",
+    "title": "سامانه مدیریت باشگاه ورزشی",
+    "category": "web",
+    "client": "پروژه نمونه",
+    "summary": "ثبت اعضا، تعریف پلن اشتراک، برنامه کلاس‌ها، رزرو سانس و پیگیری تمدید عضویت.",
+    "stack": [
+      "React",
+      "Laravel",
+      "MySQL"
+    ],
+    "year": 1405,
+    "accent": "#fb923c",
+    "images": [
+      "/project-demo/software.svg"
+    ]
+  },
+  {
+    "id": "p21",
+    "title": "پلتفرم سفارش عمده مواد غذایی",
+    "category": "web",
+    "client": "پروژه نمونه",
+    "summary": "اتصال تأمین‌کنندگان و خریداران عمده، ثبت سفارش دوره‌ای، مدیریت قیمت و پیگیری ارسال.",
+    "stack": [
+      "Next.js",
+      "Node.js",
+      "PostgreSQL"
+    ],
+    "year": 1404,
+    "accent": "#22c55e",
+    "images": [
+      "/project-demo/restaurant.svg"
+    ]
+  },
+  {
+    "id": "p22",
+    "title": "وب‌سایت شرکتی انرژی‌های تجدیدپذیر",
+    "category": "corporate",
+    "client": "پروژه نمونه",
+    "summary": "معرفی راهکارهای خورشیدی، نمایش پروژه‌ها، محاسبه‌گر اولیه ظرفیت و فرم درخواست بازدید.",
+    "stack": [
+      "React",
+      "Express",
+      "Strapi"
+    ],
+    "year": 1405,
+    "accent": "#eab308",
+    "images": [
+      "/project-demo/corporate.svg"
+    ]
+  },
+  {
+    "id": "p23",
+    "title": "سامانه مدیریت آموزشگاه و کلاس‌ها",
+    "category": "web",
+    "client": "پروژه نمونه",
+    "summary": "ثبت‌نام هنرجویان، زمان‌بندی کلاس، مدیریت مدرس‌ها، حضور و غیاب و گزارش شهریه.",
+    "stack": [
+      "Vue.js",
+      "Laravel",
+      "MySQL"
+    ],
+    "year": 1404,
+    "accent": "#06b6d4",
+    "images": [
+      "/project-demo/lms.svg"
+    ]
+  },
+  {
+    "id": "p24",
+    "title": "اپلیکیشن مدیریت سفر و هزینه‌ها",
+    "category": "mobile",
+    "client": "پروژه نمونه",
+    "summary": "ساخت برنامه سفر، ذخیره مکان‌های منتخب، تقسیم هزینه گروهی و ثبت یادداشت‌های سفر.",
+    "stack": [
+      "Flutter",
+      "Firebase",
+      "Node.js"
+    ],
+    "year": 1405,
+    "accent": "#f97316",
+    "images": [
+      "/project-demo/mobile.svg"
+    ]
+  },
+  {
+    "id": "p25",
+    "title": "پرتال اطلاع‌رسانی و خدمات بیمه",
+    "category": "corporate",
+    "client": "پروژه نمونه",
+    "summary": "معرفی پوشش‌ها، راهنمای فرایند خسارت، ثبت درخواست و پیگیری وضعیت پرونده بیمه‌ای.",
+    "stack": [
+      "React",
+      "NestJS",
+      "PostgreSQL"
+    ],
+    "year": 1404,
+    "accent": "#0ea5e9",
+    "images": [
+      "/project-demo/corporate.svg"
+    ]
+  },
+  {
+    "id": "p26",
+    "title": "سامانه مدیریت پروژه و وظایف تیمی",
+    "category": "web",
+    "client": "پروژه نمونه",
+    "summary": "تعریف پروژه و وظیفه، تعیین مسئول، پیگیری پیشرفت، ثبت زمان و داشبورد وضعیت تیم.",
+    "stack": [
+      "React",
+      "Node.js",
+      "MongoDB"
+    ],
+    "year": 1405,
+    "accent": "#a3e635",
+    "images": [
+      "/project-demo/software.svg"
+    ]
+  },
+  {
+    "id": "p27",
+    "title": "پلتفرم مشاوره و نوبت‌دهی آنلاین",
+    "category": "web",
+    "client": "پروژه نمونه",
+    "summary": "جست‌وجوی متخصص، مشاهده زمان‌های آزاد، رزرو جلسه و مدیریت سوابق مشاوره.",
+    "stack": [
+      "Next.js",
+      "NestJS",
+      "PostgreSQL"
+    ],
+    "year": 1404,
+    "accent": "#d946ef",
+    "images": [
+      "/project-demo/clinic.svg"
+    ]
+  },
+  {
+    "id": "p28",
+    "title": "وب‌سایت معرفی محصولات کشاورزی",
+    "category": "corporate",
+    "client": "پروژه نمونه",
+    "summary": "معرفی محصولات و نهاده‌ها، راهنمای مصرف، مقالات تخصصی و فرم ارتباط با کارشناسان.",
+    "stack": [
+      "WordPress",
+      "PHP",
+      "MySQL"
+    ],
+    "year": 1405,
+    "accent": "#84cc16",
+    "images": [
+      "/project-demo/corporate.svg"
+    ]
+  },
+  {
+    "id": "p29",
+    "title": "سامانه مدیریت کتابخانه دیجیتال",
+    "category": "web",
+    "client": "پروژه نمونه",
+    "summary": "فهرست‌نویسی منابع، جست‌وجوی پیشرفته، امانت و بازگشت، رزرو کتاب و پنل اعضا.",
+    "stack": [
+      "React",
+      "Django",
+      "PostgreSQL"
+    ],
+    "year": 1404,
+    "accent": "#6366f1",
+    "images": [
+      "/project-demo/lms.svg"
+    ]
+  },
+  {
+    "id": "p30",
+    "title": "داشبورد هوشمند تحلیل فروش",
+    "category": "web",
+    "client": "پروژه نمونه",
+    "summary": "تجمیع داده‌های فروش، نمایش شاخص‌های کلیدی، مقایسه بازه‌های زمانی و گزارش‌گیری مدیریتی.",
+    "stack": [
+      "React",
+      "Python",
+      "FastAPI",
+      "PostgreSQL"
+    ],
+    "year": 1405,
+    "accent": "#14b8a6",
+    "images": [
+      "/project-demo/software.svg"
+    ]
   }
 ]
