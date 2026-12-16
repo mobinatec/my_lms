@@ -45,6 +45,7 @@ export default function Courses() {
               ))}
             </div>
           )}
+          {!loading && <Pagination page={page} pageSize={pageSize} totalItems={courses.length} onPageChange={setPage} onPageSizeChange={(size) => { setPageSize(size); setPage(1); }} />}
         </div>
       </section>
     </>
