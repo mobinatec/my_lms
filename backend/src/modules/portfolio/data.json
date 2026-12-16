@@ -14,10 +14,7 @@
     "year": 1402,
     "accent": "#22d3ee",
     "images": [
-      "/project-demo/gallery-1.jpg",
-      "/project-demo/gallery-2.jpg",
-      "/project-demo/gallery-3.jpg",
-      "/project-demo/gallery-4.jpg"
+      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=85"
     ],
     "demoVideo": "/project-demo/default-demo.mp4",
     "demoUrl": "#"
@@ -34,7 +31,10 @@
       "MySQL"
     ],
     "year": 1401,
-    "accent": "#a78bfa"
+    "accent": "#a78bfa",
+    "images": [
+      "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=85"
+    ]
   },
   {
     "id": "p3",
@@ -48,7 +48,10 @@
       "MongoDB"
     ],
     "year": 1403,
-    "accent": "#facc15"
+    "accent": "#facc15",
+    "images": [
+      "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1200&q=85"
+    ]
   },
   {
     "id": "p4",
@@ -62,7 +65,10 @@
       "PostgreSQL"
     ],
     "year": 1402,
-    "accent": "#34d399"
+    "accent": "#34d399",
+    "images": [
+      "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=85"
+    ]
   },
   {
     "id": "p5",
@@ -76,7 +82,10 @@
       "Strapi"
     ],
     "year": 1401,
-    "accent": "#fb7185"
+    "accent": "#fb7185",
+    "images": [
+      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85"
+    ]
   },
   {
     "id": "p6",
@@ -90,7 +99,10 @@
       "Socket.io"
     ],
     "year": 1403,
-    "accent": "#60a5fa"
+    "accent": "#60a5fa",
+    "images": [
+      "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=85"
+    ]
   },
   {
     "id": "parts-procurement",
@@ -180,7 +192,7 @@
     "year": 1404,
     "accent": "#38bdf8",
     "images": [
-      "/project-demo/showcase-p7.svg"
+      "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=85"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -224,7 +236,7 @@
     "year": 1405,
     "accent": "#a78bfa",
     "images": [
-      "/project-demo/showcase-p8.svg"
+      "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1200&q=85"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -268,7 +280,7 @@
     "year": 1404,
     "accent": "#f59e0b",
     "images": [
-      "/project-demo/showcase-p9.svg"
+      "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=85"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -312,7 +324,7 @@
     "year": 1405,
     "accent": "#34d399",
     "images": [
-      "/project-demo/showcase-p10.svg"
+      "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -356,7 +368,7 @@
     "year": 1404,
     "accent": "#fb7185",
     "images": [
-      "/project-demo/showcase-p11.svg"
+      "https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1200&q=85"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -400,7 +412,7 @@
     "year": 1405,
     "accent": "#60a5fa",
     "images": [
-      "/project-demo/showcase-p12.svg"
+      "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=85"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -444,7 +456,7 @@
     "year": 1404,
     "accent": "#2dd4bf",
     "images": [
-      "/project-demo/showcase-p13.svg"
+      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -488,7 +500,7 @@
     "year": 1405,
     "accent": "#f472b6",
     "images": [
-      "/project-demo/showcase-p14.svg"
+      "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=1200&q=85"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -532,7 +544,7 @@
     "year": 1404,
     "accent": "#facc15",
     "images": [
-      "/project-demo/showcase-p15.svg"
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -576,7 +588,7 @@
     "year": 1405,
     "accent": "#818cf8",
     "images": [
-      "/project-demo/showcase-p16.svg"
+      "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=85"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -620,7 +632,7 @@
     "year": 1404,
     "accent": "#4ade80",
     "images": [
-      "/project-demo/showcase-p17.svg"
+      "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=85"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -664,7 +676,7 @@
     "year": 1405,
     "accent": "#c084fc",
     "images": [
-      "/project-demo/showcase-p18.svg"
+      "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1200&q=85"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -708,7 +720,7 @@
     "year": 1404,
     "accent": "#94a3b8",
     "images": [
-      "/project-demo/showcase-p19.svg"
+      "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1200&q=85"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -752,7 +764,7 @@
     "year": 1405,
     "accent": "#fb923c",
     "images": [
-      "/project-demo/showcase-p20.svg"
+      "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=85"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -796,7 +808,7 @@
     "year": 1404,
     "accent": "#22c55e",
     "images": [
-      "/project-demo/showcase-p21.svg"
+      "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=85"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -840,7 +852,7 @@
     "year": 1405,
     "accent": "#eab308",
     "images": [
-      "/project-demo/showcase-p22.svg"
+      "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=85"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -884,7 +896,7 @@
     "year": 1404,
     "accent": "#06b6d4",
     "images": [
-      "/project-demo/showcase-p23.svg"
+      "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=85"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -928,7 +940,7 @@
     "year": 1405,
     "accent": "#f97316",
     "images": [
-      "/project-demo/showcase-p24.svg"
+      "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1200&q=85"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -972,7 +984,7 @@
     "year": 1404,
     "accent": "#0ea5e9",
     "images": [
-      "/project-demo/showcase-p25.svg"
+      "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1200&q=85"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -1016,7 +1028,7 @@
     "year": 1405,
     "accent": "#a3e635",
     "images": [
-      "/project-demo/showcase-p26.svg"
+      "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=85"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -1060,7 +1072,7 @@
     "year": 1404,
     "accent": "#d946ef",
     "images": [
-      "/project-demo/showcase-p27.svg"
+      "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=85"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -1104,7 +1116,7 @@
     "year": 1405,
     "accent": "#84cc16",
     "images": [
-      "/project-demo/showcase-p28.svg"
+      "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=85"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -1148,7 +1160,7 @@
     "year": 1404,
     "accent": "#6366f1",
     "images": [
-      "/project-demo/showcase-p29.svg"
+      "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1200&q=85"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -1193,7 +1205,7 @@
     "year": 1405,
     "accent": "#14b8a6",
     "images": [
-      "/project-demo/showcase-p30.svg"
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85"
     ],
     "demoType": "showcase",
     "demoData": {
