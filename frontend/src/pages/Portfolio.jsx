@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { normalizeSiteSettings } from '../utils/normalizeSiteSettings.js';
 import PortfolioCard from '../components/PortfolioCard.jsx';
 import PartsPortfolioCard from '../components/PartsPortfolioCard.jsx';
@@ -19,6 +19,21 @@ export default function Portfolio() {
   const [settings, setSettings] = useState(null);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(9);
+  const portfolioTopRef = useRef(null);
+  const isInitialPage = useRef(true);
+
+  useEffect(() => {
+    if (isInitialPage.current) {
+      isInitialPage.current = false;
+      return;
+    }
+    const target = portfolioTopRef.current;
+    if (!target) return;
+    const header = document.querySelector('.site-header, header');
+    const headerHeight = header?.getBoundingClientRect().height || 0;
+    const top = target.getBoundingClientRect().top + window.scrollY - headerHeight - 16;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  }, [page]);
   const pageItems = items.slice((page - 1) * pageSize, page * pageSize);
 
   useEffect(() => {
