@@ -1,8 +1,8 @@
 import React from 'react';
 
-export default function Pagination({ page, pageSize, totalItems, onPageChange, onPageSizeChange }) {
+export default function Pagination({ page, pageSize, totalItems, onPageChange, onPageSizeChange, forceVisible = false }) {
   const pageCount = Math.max(1, Math.ceil(totalItems / pageSize));
-  if (totalItems <= 9 && pageSize === 9) return null;
+  if (!forceVisible && totalItems <= 9 && pageSize === 9) return null;
 
   const start = totalItems === 0 ? 0 : (page - 1) * pageSize + 1;
   const end = Math.min(page * pageSize, totalItems);
