@@ -16,7 +16,10 @@ export default function NotificationCenter() {
       const detail = event.detail || {};
       window.requestAnimationFrame(() => window.scrollTo({ top: 0, left: 0, behavior: 'smooth' }));
       const id = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
-      const item = { id, message: detail.message || 'عملیات انجام شد.', type: detail.type || 'info', action: detail.action || null };
+      const message = detail.message || 'عملیات انجام شد.';
+      const needsLogin = /ابتدا وارد حساب کاربری خود شوید/.test(message);
+      const action = detail.action || (needsLogin ? { label: 'ورود / ثبت نام', to: '/auth' } : null);
+      const item = { id, message, type: detail.type || 'info', action };
       setItems((current) => [...current.slice(-3), item]);
       window.setTimeout(() => setItems((current) => current.filter((x) => x.id !== id)), detail.duration || 4200);
     };
@@ -30,7 +33,7 @@ export default function NotificationCenter() {
       {items.map((item) => (
         <div className={`global-notification ${item.type}`} role="alert" key={item.id}>
           <span className="global-notification-icon">{item.type === 'success' ? '✓' : item.type === 'error' ? '!' : item.type === 'warning' ? '⚠' : 'i'}</span>
-          <div className="global-notification-content"><span>{item.message}</span>{item.action?.to && <Link className="global-notification-action" to={item.action.to}>{item.action.label || 'ورود به حساب کاربری'}</Link>}</div>
+          <div className="global-notification-content"><span>{item.message}</span>{item.action?.to && <a className="global-notification-action" href={item.action.to} role="button">{item.action.label || 'ورود / ثبت نام'}</a>}</div>
           <button type="button" aria-label="بستن" onClick={() => setItems((current) => current.filter((x) => x.id !== item.id))}>×</button>
         </div>
       ))}
