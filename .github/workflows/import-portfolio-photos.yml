@@ -39,8 +39,9 @@ jobs:
           curl -fL 'https://images.unsplash.com/photo-1758270703928-6a8597669abc?auto=format&fit=crop&fm=jpg&q=82&w=1400' -o frontend/public/project-photos/classroom-male-lecture.jpg
           curl -fL 'https://images.unsplash.com/photo-1758270705183-cf829539e436?auto=format&fit=crop&fm=jpg&q=82&w=1400' -o frontend/public/project-photos/classroom-bearded-professor.jpg
           curl -fL 'https://images.unsplash.com/photo-1761917904658-2a9ecb84a169?auto=format&fit=crop&fm=jpg&q=82&w=1400' -o frontend/public/project-photos/fleet-car-carrier.jpg
+          curl -fL 'https://images.pexels.com/photos/27136506/pexels-photo-27136506.jpeg?auto=compress&cs=tinysrgb&w=1400' -o frontend/public/project-photos/agriculture-wheat-harvest.jpg
           file frontend/public/project-photos/*
-          test "$(find frontend/public/project-photos -type f -name "*.jpg" | wc -l)" -eq 15
+          test "$(find frontend/public/project-photos -type f -name "*.jpg" | wc -l)" -eq 16
       - name: Map local photos to portfolio entries (leave parts system untouched)
         run: |
           node <<'NODE'
@@ -55,7 +56,7 @@ jobs:
             p19:'team-collaboration.jpg', p20:'real-estate-interior.jpg', p21:'restaurant-kitchen.jpg',
             p22:'travel-landscape.jpg', p23:'classroom-bearded-professor.jpg', p24:'travel-landscape.jpg',
             p25:'clinic-consultation.jpg', p26:'team-collaboration.jpg', p27:'clinic-consultation.jpg',
-            p28:'travel-landscape.jpg', p29:'online-learning.jpg', p30:'team-collaboration.jpg'
+            p28:'agriculture-wheat-harvest.jpg', p29:'online-learning.jpg', p30:'team-collaboration.jpg'
           };
           for (const path of ['backend/src/modules/portfolio/data.json','frontend/src/data/portfolio/data.json']) {
             const rows = JSON.parse(fs.readFileSync(path,'utf8'));
@@ -91,6 +92,7 @@ jobs:
           - travel-landscape.jpg — Alpine landscape, Unsplash photo ID 1628087236657-0cc963ad15fd
           - team-collaboration.jpg — Team collaboration, Unsplash photo ID 1521737711867-e3b97375f902
           - fleet-car-carrier.jpg — Car carrier truck transporting vehicles on a road, Cooper White, Unsplash photo ID 1761917904658-2a9ecb84a169 (Unsplash License)
+          - agriculture-wheat-harvest.jpg — Combine harvester working in a golden wheat field, Wolfgang Weiser, Pexels photo 27136506 (Pexels License: https://www.pexels.com/license/)
 
           No image is assigned to the parts-procurement entry; its existing content remains unchanged.
           EOF
