@@ -38,4 +38,7 @@ Pexels photographs are used under the Pexels License (https://www.pexels.com/lic
 - fitness-mobile-app.jpg — Fitness and gym training, Unsplash photo ID 1534438327276-14e5300c3a48 (Unsplash License)
 - food-ordering-app.jpg — Food photography for online ordering concept, Unsplash photo ID 1565299624946-b28f40a0ae38 (Unsplash License)
 
+- live-streaming.jpg — Video camera and production equipment, Unsplash photo ID 1574717024653-61fd2cf4d44d (Unsplash License)
+- web-scraping.jpg — Software development and code on screen, Unsplash photo ID 1555949963-ff9fe0c870eb (Unsplash License)
+
 No image is assigned to the parts-procurement entry; its existing content remains unchanged.
