@@ -56,8 +56,10 @@ jobs:
           curl -fL 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1400&q=82&fit=crop&fm=jpg' -o frontend/public/project-photos/telemedicine-app.jpg
           curl -fL 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1400&q=82&fit=crop&fm=jpg' -o frontend/public/project-photos/fitness-mobile-app.jpg
           curl -fL 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1400&q=82&fit=crop&fm=jpg' -o frontend/public/project-photos/food-ordering-app.jpg
+          curl -fL 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=1400&q=82&fit=crop&fm=jpg' -o frontend/public/project-photos/live-streaming.jpg
+          curl -fL 'https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=1400&q=82&fit=crop&fm=jpg' -o frontend/public/project-photos/web-scraping.jpg
           file frontend/public/project-photos/*
-          test "$(find frontend/public/project-photos -type f -name "*.jpg" | wc -l)" -eq 32
+          test "$(find frontend/public/project-photos -type f -name "*.jpg" | wc -l)" -eq 34
       - name: Map local photos to portfolio entries (leave parts system untouched)
         run: |
           node <<'NODE'
@@ -77,7 +79,8 @@ jobs:
             p34:'auto-workshop.jpg', p35:'solar-farm.jpg', p36:'delivery-courier.jpg',
             p37:'factory-production.jpg', p38:'hotel-room.jpg', p39:'pharmacy-store.jpg',
             p40:'dental-clinic.jpg', p41:'doctor-office.jpg', p42:'personal-portfolio.jpg',
-            p43:'telemedicine-app.jpg', p44:'fitness-mobile-app.jpg', p45:'food-ordering-app.jpg'
+            p43:'telemedicine-app.jpg', p44:'fitness-mobile-app.jpg', p45:'food-ordering-app.jpg',
+            p46:'live-streaming.jpg', p47:'web-scraping.jpg'
           };
           for (const path of ['backend/src/modules/portfolio/data.json','frontend/src/data/portfolio/data.json']) {
             const rows = JSON.parse(fs.readFileSync(path,'utf8'));
@@ -131,6 +134,9 @@ jobs:
           - telemedicine-app.jpg — Smartphone-oriented mobile technology, Unsplash photo ID 1512941937669-90a1b58e7e9c (Unsplash License)
           - fitness-mobile-app.jpg — Fitness and gym training, Unsplash photo ID 1534438327276-14e5300c3a48 (Unsplash License)
           - food-ordering-app.jpg — Food photography for online ordering concept, Unsplash photo ID 1565299624946-b28f40a0ae38 (Unsplash License)
+
+          - live-streaming.jpg — Video camera and production equipment, Unsplash photo ID 1574717024653-61fd2cf4d44d (Unsplash License)
+          - web-scraping.jpg — Software development and code on screen, Unsplash photo ID 1555949963-ff9fe0c870eb (Unsplash License)
 
           No image is assigned to the parts-procurement entry; its existing content remains unchanged.
           EOF
