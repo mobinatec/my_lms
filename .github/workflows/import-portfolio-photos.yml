@@ -31,21 +31,25 @@ jobs:
           curl -fL 'https://images.unsplash.com/photo-1698653223689-24b0bfd5150b?w=1400&q=82&fit=crop&fm=jpg' -o frontend/public/project-photos/restaurant-kitchen.jpg
           curl -fL 'https://images.unsplash.com/photo-1628087236657-0cc963ad15fd?w=1400&q=82&fit=crop&fm=jpg' -o frontend/public/project-photos/travel-landscape.jpg
           curl -fL 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1400&q=82&fit=crop&fm=jpg' -o frontend/public/project-photos/team-collaboration.jpg
+          curl -fL 'https://images.unsplash.com/photo-1777428762761-7a525436b1b2?w=1400&q=82&fit=crop&fm=jpg' -o frontend/public/project-photos/real-estate-dream-home.jpg
+          curl -fL 'https://images.unsplash.com/photo-1664382953518-4a664ab8a8c9?w=1400&q=82&fit=crop&fm=jpg' -o frontend/public/project-photos/classroom-whiteboard.jpg
+          curl -fL 'https://images.unsplash.com/photo-1758270705696-ec9caffc73dd?w=1400&q=82&fit=crop&fm=jpg' -o frontend/public/project-photos/language-classroom.jpg
+          curl -fL 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1400&q=82&fit=crop&fm=jpg' -o frontend/public/project-photos/classroom-learning.jpg
           file frontend/public/project-photos/*
-          test "$(find frontend/public/project-photos -type f -name "*.jpg" | wc -l)" -eq 8
+          test "$(find frontend/public/project-photos -type f -name "*.jpg" | wc -l)" -eq 12
       - name: Map local photos to portfolio entries (leave parts system untouched)
         run: |
           node <<'NODE'
           const fs = require('fs');
           const mapping = {
             p1:'digital-commerce.jpg', p2:'clinic-consultation.jpg', p3:'digital-commerce.jpg',
-            p4:'online-learning.jpg', p5:'team-collaboration.jpg', p6:'restaurant-kitchen.jpg',
-            p7:'real-estate-interior.jpg', p8:'team-collaboration.jpg', p9:'hotel-reception.jpg',
+            p4:'classroom-whiteboard.jpg', p5:'team-collaboration.jpg', p6:'restaurant-kitchen.jpg',
+            p7:'real-estate-dream-home.jpg', p8:'team-collaboration.jpg', p9:'hotel-reception.jpg',
             p10:'team-collaboration.jpg', p11:'clinic-consultation.jpg', p12:'travel-landscape.jpg',
             p13:'travel-landscape.jpg', p14:'restaurant-kitchen.jpg', p15:'digital-commerce.jpg',
-            p16:'team-collaboration.jpg', p17:'digital-commerce.jpg', p18:'online-learning.jpg',
+            p16:'team-collaboration.jpg', p17:'digital-commerce.jpg', p18:'language-classroom.jpg',
             p19:'team-collaboration.jpg', p20:'real-estate-interior.jpg', p21:'restaurant-kitchen.jpg',
-            p22:'travel-landscape.jpg', p23:'online-learning.jpg', p24:'travel-landscape.jpg',
+            p22:'travel-landscape.jpg', p23:'classroom-learning.jpg', p24:'travel-landscape.jpg',
             p25:'clinic-consultation.jpg', p26:'team-collaboration.jpg', p27:'clinic-consultation.jpg',
             p28:'travel-landscape.jpg', p29:'online-learning.jpg', p30:'team-collaboration.jpg'
           };
@@ -72,6 +76,10 @@ jobs:
           - clinic-consultation.jpg — A smiling doctor in a white coat talking to a patient in a clinic, National Cancer Institute, Unsplash photo ID 1631217868264-e5b90bb7e133
           - online-learning.jpg — Study Session in a Cozy Library, Unsplash photo ID 1584697964328-b1e7f63dca95
           - real-estate-interior.jpg — Modern Open-Plan Apartment Interior, Unsplash photo ID 1639663742190-1b3dba2eebcf
+          - real-estate-dream-home.jpg — A suburban house with a manicured garden entrance, QY Liu, Unsplash photo ID 1777428762761-7a525436b1b2
+          - classroom-whiteboard.jpg — A person writing on a whiteboard, Centre for Ageing Better, Unsplash photo ID 1664382953518-4a664ab8a8c9
+          - language-classroom.jpg — Teacher interacting with students in a classroom, Vitaly Gariev, Unsplash photo ID 1758270705696-ec9caffc73dd
+          - classroom-learning.jpg — Students in classroom with teacher presenting, Quilia, Unsplash photo ID 1509062522246-3755977927d7
           - hotel-reception.jpg — Hotel Reception with Wooden Accents, Unsplash photo ID 1759038085950-1234ca8f5fed
           - restaurant-kitchen.jpg — Restaurant Kitchen Chef, Unsplash photo ID 1698653223689-24b0bfd5150b
           - travel-landscape.jpg — Alpine Solitude, Unsplash photo ID 1628087236657-0cc963ad15fd
