@@ -19,5 +19,6 @@ https://unsplash.com/license
 - travel-landscape.jpg — Alpine landscape, Unsplash photo ID 1628087236657-0cc963ad15fd
 - team-collaboration.jpg — Team collaboration, Unsplash photo ID 1521737711867-e3b97375f902
 - fleet-car-carrier.jpg — Car carrier truck transporting vehicles on a road, Cooper White, Unsplash photo ID 1761917904658-2a9ecb84a169 (Unsplash License)
+- agriculture-wheat-harvest.jpg — Combine harvester working in a golden wheat field, Wolfgang Weiser, Pexels photo 27136506 (Pexels License: https://www.pexels.com/license/)
 
 No image is assigned to the parts-procurement entry; its existing content remains unchanged.
