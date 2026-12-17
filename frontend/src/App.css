@@ -1235,3 +1235,50 @@
 .portfolio-empty-state h3,.portfolio-empty-state p{margin:0}
 .portfolio-empty-state p{color:var(--muted);font-size:.88rem;margin-bottom:8px}
 @media(max-width:600px){.portfolio-discovery{padding:12px;border-radius:16px}.portfolio-search-box{gap:8px;padding:0 10px}.portfolio-search-box input{font-size:.82rem}.portfolio-search-hint{display:none}.portfolio-discovery-bottom{align-items:flex-start;flex-direction:column}.portfolio-result-count{white-space:normal}}
+
+/* Portfolio explorer — advanced discovery controls */
+.portfolio-explorer{direction:rtl;margin:0 0 30px;padding:24px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,color-mix(in srgb,var(--surface) 98%,var(--cyan)),var(--surface));box-shadow:0 16px 42px rgba(0,0,0,.07)}
+.portfolio-explorer-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:20px}
+.portfolio-explorer-eyebrow{display:block;color:var(--cyan);font:800 .64rem 'JetBrains Mono',monospace;letter-spacing:.14em}
+.portfolio-explorer-heading h2{margin:7px 0 5px;font-size:1.2rem;font-weight:850}
+.portfolio-explorer-heading p{margin:0;color:var(--muted);font-size:.84rem}
+.portfolio-total-stat{display:grid;justify-items:center;min-width:94px;padding:11px 16px;border:1px solid color-mix(in srgb,var(--cyan) 28%,var(--line));border-radius:15px;background:color-mix(in srgb,var(--cyan) 6%,var(--surface))}
+.portfolio-total-stat strong{font-size:1.35rem;line-height:1.3;color:var(--cyan);font-variant-numeric:tabular-nums}
+.portfolio-total-stat span{font-size:.68rem;color:var(--muted)}
+.portfolio-explorer-search{display:flex;align-items:center;gap:12px;min-height:60px;padding:0 16px;border:1px solid color-mix(in srgb,var(--cyan) 28%,var(--line));border-radius:15px;background:var(--bg,var(--surface));transition:border-color .2s,box-shadow .2s}
+.portfolio-explorer-search:focus-within{border-color:var(--cyan);box-shadow:0 0 0 4px color-mix(in srgb,var(--cyan) 11%,transparent)}
+.portfolio-explorer-search-icon{font-size:1.8rem;line-height:1;color:var(--cyan)}
+.portfolio-explorer-search input{flex:1;min-width:0;height:56px;padding:0;border:0!important;outline:0!important;background:transparent!important;color:var(--text)!important;font:inherit!important;box-shadow:none!important}
+.portfolio-explorer-search input::placeholder{color:var(--muted);opacity:.85}
+.portfolio-explorer-search>button{width:30px;height:30px;border:0;border-radius:9px;background:var(--surface-2);color:var(--text);font-size:1.15rem;cursor:pointer}
+.portfolio-explorer-search kbd{padding:5px 9px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);color:var(--muted);font:600 .68rem inherit;white-space:nowrap}
+.portfolio-category-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:15px 0}
+.portfolio-category-row button{display:flex;align-items:center;justify-content:space-between;gap:9px;min-height:48px;padding:9px 13px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--muted);font:600 .78rem inherit;cursor:pointer;transition:border-color .18s,background .18s,color .18s}
+.portfolio-category-row button b{display:grid;place-items:center;min-width:27px;height:25px;padding:0 6px;border-radius:8px;background:var(--surface-2);color:var(--text);font-size:.72rem;font-variant-numeric:tabular-nums}
+.portfolio-category-row button:hover{border-color:color-mix(in srgb,var(--cyan) 55%,var(--line));color:var(--text)}
+.portfolio-category-row button.is-selected{border-color:var(--cyan);background:color-mix(in srgb,var(--cyan) 9%,var(--surface));color:var(--text);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--cyan) 18%,transparent)}
+.portfolio-category-row button.is-selected b{background:var(--cyan);color:#07131d}
+.portfolio-filter-toolbar{display:grid;grid-template-columns:minmax(160px,.8fr) minmax(0,2.4fr) auto;align-items:end;gap:15px;padding:17px;border:1px solid var(--line);border-radius:15px;background:color-mix(in srgb,var(--surface-2) 48%,var(--surface))}
+.portfolio-filter-title{display:grid;grid-template-columns:27px 1fr;align-items:center;column-gap:7px;padding-bottom:5px}
+.portfolio-filter-title>span{grid-row:span 2;display:grid;place-items:center;width:27px;height:27px;border-radius:8px;background:color-mix(in srgb,var(--cyan) 12%,transparent);color:var(--cyan);font-size:1.1rem}
+.portfolio-filter-title strong{font-size:.8rem}
+.portfolio-filter-title small{color:var(--muted);font-size:.68rem}
+.portfolio-filter-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.portfolio-filter-fields label{display:grid;gap:6px;min-width:0}
+.portfolio-filter-fields label>span{font-size:.7rem;font-weight:700;color:var(--muted)}
+.portfolio-filter-fields select{width:100%;height:42px;padding:0 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:600 .76rem inherit;outline:none;cursor:pointer}
+.portfolio-filter-fields select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px color-mix(in srgb,var(--cyan) 12%,transparent)}
+.portfolio-filter-fields option{background:var(--surface);color:var(--text)}
+.portfolio-reset-filters{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:41px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--muted);font:700 .72rem inherit;white-space:nowrap;cursor:pointer;transition:all .18s}
+.portfolio-reset-filters:hover:not(:disabled){border-color:var(--cyan);color:var(--text);background:color-mix(in srgb,var(--cyan) 7%,var(--surface))}
+.portfolio-reset-filters:disabled{opacity:.42;cursor:not-allowed}
+.portfolio-explorer-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px}
+.portfolio-explorer-footer>p{margin:0;color:var(--text);font-size:.8rem}
+.portfolio-explorer-footer>p strong{color:var(--cyan);font-size:1rem;font-variant-numeric:tabular-nums}
+.portfolio-explorer-footer>p span{margin-right:5px;color:var(--muted);font-size:.73rem}
+.portfolio-active-filters{display:flex;flex-wrap:wrap;gap:6px}
+.portfolio-active-filters button{display:inline-flex;align-items:center;gap:7px;max-width:260px;padding:5px 9px;border:1px solid color-mix(in srgb,var(--cyan) 22%,var(--line));border-radius:8px;background:color-mix(in srgb,var(--cyan) 6%,var(--surface));color:var(--text);font:600 .68rem inherit;cursor:pointer;overflow-wrap:anywhere}
+.portfolio-active-filters button b{color:var(--cyan);font-size:.95rem}
+@media(max-width:900px){.portfolio-filter-toolbar{grid-template-columns:1fr}.portfolio-filter-title{grid-template-columns:27px auto 1fr}.portfolio-filter-title>span{grid-row:auto}.portfolio-filter-title small{margin-right:7px}}
+@media(max-width:620px){.portfolio-explorer{padding:15px;border-radius:17px}.portfolio-explorer-heading{align-items:flex-start}.portfolio-explorer-heading h2{font-size:1.02rem}.portfolio-explorer-heading p{font-size:.75rem;line-height:1.8}.portfolio-total-stat{min-width:74px;padding:8px 10px}.portfolio-total-stat strong{font-size:1.1rem}.portfolio-category-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.portfolio-category-row button{min-height:44px;padding:8px 10px;font-size:.7rem}.portfolio-filter-toolbar{padding:12px}.portfolio-filter-fields{grid-template-columns:1fr 1fr}.portfolio-filter-fields label:last-child{grid-column:1/-1}.portfolio-explorer-search{gap:8px;padding:0 10px}.portfolio-explorer-search input{font-size:.77rem}.portfolio-explorer-search kbd{display:none}.portfolio-explorer-footer{align-items:flex-start;flex-direction:column}}
+@media(max-width:380px){.portfolio-filter-fields{grid-template-columns:1fr}.portfolio-filter-fields label:last-child{grid-column:auto}.portfolio-explorer-heading{gap:8px}.portfolio-explorer-heading p{max-width:220px}}
