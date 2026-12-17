@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { normalizeSiteSettings } from '../utils/normalizeSiteSettings.js';
 import CourseCard from '../components/CourseCard.jsx';
 import Pagination from '../components/Pagination.jsx';
@@ -9,12 +10,19 @@ export default function Courses() {
   const [loading, setLoading] = useState(true); const [settings,setSettings]=useState(null);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(9);
+  const location = useLocation();
   const pageItems = courses.slice((page - 1) * pageSize, page * pageSize);
 
   useEffect(() => {
     getSiteSettings().then((value) => setSettings(normalizeSiteSettings(value))).catch(()=>{});
     getCourses().then((data) => { setCourses(data); setPage(1); }).catch(() => {}).finally(() => setLoading(false));
   }, []);
+
+  useEffect(() => {
+    if (location.hash === '#learning-path') {
+      requestAnimationFrame(() => document.getElementById('learning-path')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    }
+  }, [location.pathname, location.hash]);
 
   return (
     <>
@@ -25,7 +33,7 @@ export default function Courses() {
         </div>
       </div>
 
-      <section className="section course-intro-section">
+      <section id="learning-path" className="section course-intro-section" style={{ scrollMarginTop: 100 }}>
         <div className="container">
           <div className="course-intro card">
             <div><span className="eyebrow">{settings?.content?.courses?.introEyebrow || 'آموزش برنامه‌نویسی در مبینا فناوران'}</span><h2>{settings?.content?.courses?.introTitle || 'مسیر یادگیری واقعی، از شروع تا ساخت پروژه'}</h2><p>{settings?.content?.courses?.introDescription || 'دوره‌ها با درس‌های مرحله‌ای، تمرین، پروژه و امکان ارتباط با مدرس طراحی شده‌اند. برای شروع، یک دوره رایگان برای مهمان‌ها در دسترس است و برای مسیرهای پیشرفته می‌توانید پلن مناسب خود را انتخاب کنید.'}</p></div>
