@@ -30,4 +30,12 @@ Pexels photographs are used under the Pexels License (https://www.pexels.com/lic
 - hotel-room.jpg — Pexels photo 40756975, licensed under the Pexels License (https://www.pexels.com/license/)
 - sports-volleyball.jpg — Volleyball players in action on an indoor court, Pexels photo 6203510 (Pexels License: https://www.pexels.com/license/)
 
+- pharmacy-store.jpg — Pharmacy shelves, Unsplash photo ID 1576602976047-174e57a47881 (Unsplash License)
+- dental-clinic.jpg — Dental clinic treatment, Unsplash photo ID 1606811971618-4486d14f3f99 (Unsplash License)
+- doctor-office.jpg — Doctor consultation in a medical office, Unsplash photo ID 1758691462878-6edc3d3da1be (Unsplash License)
+- personal-portfolio.jpg — Portfolio website displayed on a laptop, Unsplash photo ID 1637502875124-eb4a9843a2fa (Unsplash License)
+- telemedicine-app.jpg — Smartphone-oriented mobile technology, Unsplash photo ID 1512941937669-90a1b58e7e9c (Unsplash License)
+- fitness-mobile-app.jpg — Fitness and gym training, Unsplash photo ID 1534438327276-14e5300c3a48 (Unsplash License)
+- food-ordering-app.jpg — Food photography for online ordering concept, Unsplash photo ID 1565299624946-b28f40a0ae38 (Unsplash License)
+
 No image is assigned to the parts-procurement entry; its existing content remains unchanged.
