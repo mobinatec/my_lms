@@ -3,7 +3,7 @@ name: codesazan-ci-cd
 on:
   push:
   pull_request:
-  workflow_dispatch:
+  workflow_dispatch: # Also deploy after asset-import workflows that push with GITHUB_TOKEN.
 
 concurrency:
   group: production-deploy
