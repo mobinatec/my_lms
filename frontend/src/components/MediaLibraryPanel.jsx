@@ -19,10 +19,6 @@ function collectStrings(value, path = [], output = []) {
   return output;
 }
 
-function getAtPath(value, path) {
-  return path.reduce((current, key) => current == null ? undefined : current[key], value);
-}
-
 export default function MediaLibraryPanel({ data = {}, onEdit, onReplace }) {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('all');
@@ -33,10 +29,10 @@ export default function MediaLibraryPanel({ data = {}, onEdit, onReplace }) {
     const grouped = new Map();
     ['portfolio', 'team', 'blog', 'courses', 'services'].forEach(type => {
       (Array.isArray(data[type]) ? data[type] : []).forEach(item => {
-        collectStrings(item).forEach(({ url, path }) => {
+        collectStrings(item).forEach(({ url }) => {
           const key = url;
           const entry = grouped.get(key) || { url, usedBy: [] };
-          entry.usedBy.push({ type, id: item.id, title: item.title || item.name || item.id, item, path });
+          entry.usedBy.push({ type, id: item.id, title: item.title || item.name || item.id, item });
           grouped.set(key, entry);
         });
       });
