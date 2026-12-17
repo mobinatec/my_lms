@@ -1,12 +1,12 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { getBlogPost, getCourseDetail, getPublicCmsPage } from '../api/client.js';
+import { getBlogPost, getCourseDetail, getPublicCmsPage, getPortfolio } from '../api/client.js';
 import { getServiceLandingPage } from '../pages/serviceLandingData.js';
 
 const SITE_URL = 'https://mobinatec.ir';
 const BRAND = 'مبینا فناوران';
 const DEFAULT_TITLE = 'مبینافناوران | طراحی سایت، توسعه نرم‌افزار و آموزش برنامه‌نویسی';
-const DEFAULT_DESCRIPTION = 'مبینا فناوران ارائه‌دهنده خدمات طراحی وب‌سایت، توسعه نرم‌افزار اختصاصی، اپلیکیشن، مشاوره فناوری و آموزش برنامه‌نویسی.';
+const DEFAULT_DESCRIPTION = 'مبینا فناوران ارائه‌دهنده خدمات طراحی وب‌سایت، توسعه نرم‌افزار اختصاصی، اپلیکیشن، مشاوره فناوری و آموزش برنامه‌نویسی.';\n\nconst portfolioSlug = (item) => {\n  const title = String(item?.title || '').trim().toLowerCase().replace(/[^\\u0600-\\u06FF\\w\\s-]/g, '').replace(/[\\s_]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');\n  return `${item?.id}-${title}`;\n};
 
 const pages = [
   { path: '/', title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION },
@@ -92,8 +92,8 @@ export default function SeoManager() {
     const blogMatch = normalizedPath.match(/^\/blog\/([^/]+)$/);
     const courseMatch = normalizedPath.match(/^\/courses\/([^/]+)$/);
     const isNotFound = !page && !landingPage && !blogMatch && !courseMatch && !isPrivate;
-    const title = page?.title || landingPage?.seoTitle || (blogMatch ? `مقاله | وبلاگ ${BRAND}` : courseMatch ? `دوره آموزشی | ${BRAND}` : isNotFound ? `صفحه پیدا نشد | ${BRAND}` : DEFAULT_TITLE);
-    const description = page?.description || landingPage?.seoDescription || (blogMatch ? `مطالب تخصصی ${BRAND} درباره فناوری و توسعه نرم‌افزار.` : courseMatch ? `جزئیات دوره، سرفصل‌ها و آموزش برنامه‌نویسی در ${BRAND}.` : DEFAULT_DESCRIPTION);
+    const title = page?.title || landingPage?.seoTitle || (blogMatch ? `مقاله | وبلاگ ${BRAND}` : courseMatch ? `دوره آموزشی | ${BRAND}` : portfolioMatch ? `جزئیات نمونه‌کار | ${BRAND}` : isNotFound ? `صفحه پیدا نشد | ${BRAND}` : DEFAULT_TITLE);
+    const description = page?.description || landingPage?.seoDescription || (blogMatch ? `مطالب تخصصی ${BRAND} درباره فناوری و توسعه نرم‌افزار.` : courseMatch ? `جزئیات دوره، سرفصل‌ها و آموزش برنامه‌نویسی در ${BRAND}.` : portfolioMatch ? `معرفی جزئیات پروژه، امکانات و فناوری‌های استفاده‌شده در نمونه‌کارهای ${BRAND}.` : DEFAULT_DESCRIPTION);
 
     const landingSchema = landingPage ? {
       '@context': 'https://schema.org',
@@ -202,6 +202,49 @@ export default function SeoManager() {
             author: { '@type': 'Organization', name: BRAND, url: SITE_URL },
             publisher: { '@type': 'Organization', name: BRAND, url: SITE_URL },
             keywords: Array.isArray(post.tags) ? post.tags.join(', ') : undefined,
+          },
+        });
+      }).catch(() => {});
+    }
+
+    if (portfolioMatch) {
+      getPortfolio().then((items) => {
+        if (cancelled) return;
+        const project = (Array.isArray(items) ? items : []).find((item) => portfolioSlug(item) === decodeURIComponent(portfolioMatch[1]));
+        if (!project) {
+          applyMetadata({ title: `نمونه‌کار پیدا نشد | ${BRAND}`, description: 'نمونه‌کار موردنظر در دسترس نیست.', path: normalizedPath, privatePage: true });
+          return;
+        }
+        const projectTitle = `${project.title} | نمونه‌کارهای ${BRAND}`;
+        const projectDescription = cleanDescription(project.summary || project.demoDescription, `جزئیات ${project.title}؛ معرفی امکانات و فناوری‌های پروژه.`);
+        const image = Array.isArray(project.images) && project.images.length ? project.images[0] : '';
+        applyMetadata({
+          title: projectTitle,
+          description: projectDescription,
+          path: normalizedPath,
+          image: image.startsWith('http') ? image : image ? `${SITE_URL}${image.startsWith('/') ? '' : '/'}${image}` : '',
+          schema: {
+            '@context': 'https://schema.org',
+            '@graph': [
+              {
+                '@type': 'CreativeWork',
+                name: project.title,
+                description: projectDescription,
+                inLanguage: 'fa-IR',
+                author: { '@type': 'Organization', name: BRAND, url: SITE_URL },
+                url: `${SITE_URL}${normalizedPath}`,
+                image: image ? (image.startsWith('http') ? image : `${SITE_URL}${image.startsWith('/') ? '' : '/'}${image}`) : undefined,
+                keywords: [project.category, ...(Array.isArray(project.stack) ? project.stack : [])].filter(Boolean).join(', '),
+              },
+              {
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                  { '@type': 'ListItem', position: 1, name: 'خانه', item: SITE_URL },
+                  { '@type': 'ListItem', position: 2, name: 'نمونه‌کارها', item: SITE_URL + '/portfolio' },
+                  { '@type': 'ListItem', position: 3, name: project.title, item: SITE_URL + normalizedPath },
+                ],
+              },
+            ],
           },
         });
       }).catch(() => {});
