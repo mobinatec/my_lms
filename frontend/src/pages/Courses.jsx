@@ -86,7 +86,7 @@ export default function Courses() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section course-list-section">
         <div className="container">
           {loading ? (
             <p className="state-msg">{settings?.content?.courses?.loading || 'در حال بارگذاری دوره‌ها...'}</p>
