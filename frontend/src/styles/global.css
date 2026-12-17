@@ -916,3 +916,9 @@ html{scroll-padding-top:92px}.section,.page-header,.course-hero{scroll-margin-to
  .portfolio-inline-search .portfolio-explorer-search input{font-size:.7rem!important}
  .portfolio-unified-search-row>.portfolio-result-count{order:3;width:100%;text-align:start}
 }
+
+
+/* Tighten the gap between the portfolio page header and its controls */
+.portfolio-section{padding-top:24px!important}
+.portfolio-section .portfolio-unified-search-row{margin-top:0!important}
+@media(max-width:640px){.portfolio-section{padding-top:16px!important}}
