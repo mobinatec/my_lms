@@ -38,8 +38,9 @@ jobs:
           curl -fL 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1400&q=82&fit=crop&fm=jpg' -o frontend/public/project-photos/classroom-learning.jpg
           curl -fL 'https://images.unsplash.com/photo-1758270703928-6a8597669abc?auto=format&fit=crop&fm=jpg&q=82&w=1400' -o frontend/public/project-photos/classroom-male-lecture.jpg
           curl -fL 'https://images.unsplash.com/photo-1758270705183-cf829539e436?auto=format&fit=crop&fm=jpg&q=82&w=1400' -o frontend/public/project-photos/classroom-bearded-professor.jpg
+          curl -fL 'https://images.unsplash.com/photo-1761917904658-2a9ecb84a169?auto=format&fit=crop&fm=jpg&q=82&w=1400' -o frontend/public/project-photos/fleet-car-carrier.jpg
           file frontend/public/project-photos/*
-          test "$(find frontend/public/project-photos -type f -name "*.jpg" | wc -l)" -eq 14
+          test "$(find frontend/public/project-photos -type f -name "*.jpg" | wc -l)" -eq 15
       - name: Map local photos to portfolio entries (leave parts system untouched)
         run: |
           node <<'NODE'
@@ -48,7 +49,7 @@ jobs:
             p1:'digital-commerce.jpg', p2:'clinic-consultation.jpg', p3:'digital-commerce.jpg',
             p4:'online-learning.jpg', p5:'team-collaboration.jpg', p6:'restaurant-kitchen.jpg',
             p7:'real-estate-dream-home.jpg', p8:'team-collaboration.jpg', p9:'hotel-reception.jpg',
-            p10:'team-collaboration.jpg', p11:'clinic-consultation.jpg', p12:'travel-landscape.jpg',
+            p10:'team-collaboration.jpg', p11:'clinic-consultation.jpg', p12:'fleet-car-carrier.jpg',
             p13:'travel-landscape.jpg', p14:'restaurant-kitchen.jpg', p15:'digital-commerce.jpg',
             p16:'team-collaboration.jpg', p17:'digital-commerce.jpg', p18:'classroom-male-lecture.jpg',
             p19:'team-collaboration.jpg', p20:'real-estate-interior.jpg', p21:'restaurant-kitchen.jpg',
@@ -89,6 +90,7 @@ jobs:
           - restaurant-kitchen.jpg — Restaurant kitchen, Unsplash photo ID 1698653223689-24b0bfd5150b
           - travel-landscape.jpg — Alpine landscape, Unsplash photo ID 1628087236657-0cc963ad15fd
           - team-collaboration.jpg — Team collaboration, Unsplash photo ID 1521737711867-e3b97375f902
+          - fleet-car-carrier.jpg — Car carrier truck transporting vehicles on a road, Cooper White, Unsplash photo ID 1761917904658-2a9ecb84a169 (Unsplash License)
 
           No image is assigned to the parts-procurement entry; its existing content remains unchanged.
           EOF
