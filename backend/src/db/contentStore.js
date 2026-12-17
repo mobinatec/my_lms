@@ -110,7 +110,7 @@ async function syncPortfolioPresentation() {
       [migrationId]
     );
     await client.query('COMMIT');
-    console.log(`✔ Synchronized portfolio presentation fields: ${updated} records`);
+    console.log(`✔ Synchronized portfolio presentation fields (v6): ${updated} records`);
   } catch (error) {
     await client.query('ROLLBACK');
     throw error;
