@@ -1,4 +1,7 @@
 import React, { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+
+const portfolioSlug = (item) => { const title = String(item?.title || '').trim().toLowerCase().replace(/[^\u0600-\u06FF\w\s-]/g, '').replace(/[\s_]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, ''); return `${item?.id}-${title}`; };
 
 const money = value => new Intl.NumberFormat('fa-IR').format(Number(value) || 0) + ' تومان';
 
@@ -45,7 +48,7 @@ export default function PartsPortfolioCard({ item }) {
         <div className="portfolio-bottom">
           <div className="stack-row">{(item.stack || []).slice(0, 3).map(tech => <span className="badge" key={tech}>{tech}</span>)}</div>
           <div className="portfolio-actions">
-            <button type="button" className="portfolio-view gallery-trigger" onClick={event => { event.stopPropagation(); show(); }}>مشاهده دمو و گالری ↗</button>
+            <button type="button" className="portfolio-view gallery-trigger" onClick={event => { event.stopPropagation(); show(); }}>مشاهده دمو و گالری ↗</button><Link className="portfolio-live-link" to={`/portfolio/${portfolioSlug(item)}`} onClick={event => event.stopPropagation()}>جزئیات پروژه و معرفی کامل ↗</Link>
             {liveUrl && <a className="portfolio-live-link" href={liveUrl} target="_blank" rel="noreferrer" onClick={event => event.stopPropagation()}>{item.liveLabel || 'مشاهده سایت اصلی'} ↗</a>}
           </div>
         </div>
