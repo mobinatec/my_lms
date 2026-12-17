@@ -158,14 +158,15 @@ export default function Portfolio() {
                 </button>
               ))}
             </div>
-            <p className="portfolio-result-count" aria-live="polite">
-              {filteredItems.length.toLocaleString('fa-IR')} مورد از {items.length.toLocaleString('fa-IR')} نمونه‌کار
-            </p>
-          </div>
-
-          <div className="portfolio-filter-toolbar">
-            <div className="portfolio-filter-title"><span aria-hidden="true">☷</span><strong>فیلترهای تخصصی</strong><small>نتایج را محدود و مرتب کنید</small></div>
-            <div className="portfolio-filter-fields">
+            <div className="portfolio-category-meta">
+              <p className="portfolio-result-count" aria-live="polite">
+                {filteredItems.length.toLocaleString('fa-IR')} مورد از {items.length.toLocaleString('fa-IR')} نمونه‌کار
+              </p>
+              <details className="portfolio-advanced-details">
+                <summary><span aria-hidden="true">☷</span> فیلتر پیشرفته <span className="portfolio-advanced-chevron" aria-hidden="true">⌄</span></summary>
+                <div className="portfolio-filter-toolbar portfolio-advanced-panel">
+                  <div className="portfolio-filter-title"><span aria-hidden="true">⚙</span><strong>تنظیم دقیق نتایج</strong><small>سال، فناوری و ترتیب نمایش</small></div>
+                  <div className="portfolio-filter-fields">
               <label>
                 <span>سال اجرا</span>
                 <select value={year} onChange={event => changeFilter(setYear)(event.target.value)}>
@@ -188,10 +189,13 @@ export default function Portfolio() {
                   <option value="title">عنوان پروژه (الفبا)</option>
                 </select>
               </label>
+                  </div>
+                  <button type="button" className="portfolio-reset-filters" onClick={resetFilters} disabled={!hasFilters}>
+                    <span aria-hidden="true">↺</span> پاک‌کردن فیلترها
+                  </button>
+                </div>
+              </details>
             </div>
-            <button type="button" className="portfolio-reset-filters" onClick={resetFilters} disabled={!hasFilters}>
-              <span aria-hidden="true">↺</span> پاک‌کردن فیلترها
-            </button>
           </div>
 
           <div className="portfolio-explorer-footer">
