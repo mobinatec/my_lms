@@ -11,17 +11,26 @@ const links = [
   { to: '/courses', key: 'courses', label: 'دوره‌ها' },
   { to: '/subscriptions', key: 'subscriptions', label: 'اشتراک‌ها' },
   { to: '/blog', key: 'blog', label: 'وبلاگ' },
-  { to: '/about', key: 'about', label: 'تیم ما' },
+  { to: '/about#team', key: 'about', label: 'تیم ما' },
   { to: '/contact', key: 'contact', label: 'تماس' },
 ];
+
+function readStoredUser(storage, key) {
+  try {
+    const value = storage.getItem(key);
+    return value ? JSON.parse(value) : null;
+  } catch {
+    return null;
+  }
+}
 
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [settings, setSettings] = useState(null);
   const location = useLocation();
   const navigate = useNavigate();
-  const user = JSON.parse(localStorage.getItem('codesazan-user') || 'null');
-  const adminSession = JSON.parse(sessionStorage.getItem('codesazan-admin-user') || 'null');
+  const user = readStoredUser(localStorage, 'codesazan-user');
+  const adminSession = readStoredUser(sessionStorage, 'codesazan-admin-user');
   const activeUser = adminSession?.role === 'admin' ? adminSession : user;
 
   useEffect(() => {
