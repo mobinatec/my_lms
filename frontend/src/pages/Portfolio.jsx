@@ -93,18 +93,6 @@ export default function Portfolio() {
     <section className="section">
       <div className="container">
         <div className="portfolio-explorer" ref={portfolioTopRef}>
-          <div className="portfolio-explorer-heading">
-            <div>
-              <span className="portfolio-explorer-eyebrow">PROJECT EXPLORER</span>
-              <h2>پروژه موردنظرتان را پیدا کنید</h2>
-              <p>با جست‌وجوی هوشمند، نمونه‌کار موردنظرتان را سریع پیدا کنید.</p>
-            </div>
-            <div className="portfolio-total-stat">
-              <strong>{items.length.toLocaleString('fa-IR')}</strong>
-              <span>پروژه ثبت‌شده</span>
-            </div>
-          </div>
-
           <div className="portfolio-discovery-bottom portfolio-explorer-categories portfolio-unified-search-row">
             <div className="portfolio-filters" role="group" aria-label="فیلتر دسته‌بندی نمونه‌کارها">
               {['all', 'web', 'mobile', 'corporate'].map(key => (
