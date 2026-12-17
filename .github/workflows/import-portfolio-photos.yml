@@ -85,8 +85,8 @@ jobs:
           # Portfolio photo credits
 
           These photographs are downloaded and stored locally in this repository. They are not hot-linked at runtime.
-          All photographs are sourced from Unsplash and used under the Unsplash License:
-          https://unsplash.com/license
+          Unsplash photographs are used under the Unsplash License (https://unsplash.com/license).
+          Pexels photographs are used under the Pexels License (https://www.pexels.com/license/).
 
           - digital-commerce.jpg — Contactless Café Payment, Unsplash photo ID 1594025741226-9586279bd513
           - clinic-consultation.jpg — Clinic consultation, National Cancer Institute, Unsplash photo ID 1631217868264-e5b90bb7e133
