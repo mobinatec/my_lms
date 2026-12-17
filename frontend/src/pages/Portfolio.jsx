@@ -133,13 +133,23 @@ export default function Portfolio() {
             <kbd>جست‌وجو</kbd>
           </div>
 
-          <div className="portfolio-category-row" role="group" aria-label="دسته‌بندی پروژه‌ها">
-            {['all', 'web', 'mobile', 'corporate'].map(key => {
-              const count = key === 'all' ? items.length : categoryCounts[key] || 0;
-              return <button key={key} type="button" className={active === key ? 'is-selected' : ''} onClick={() => changeFilter(setActive)(key)} aria-pressed={active === key}>
-                <span>{labels[key]}</span><b>{count.toLocaleString('fa-IR')}</b>
-              </button>;
-            })}
+          <div className="portfolio-discovery-bottom portfolio-explorer-categories">
+            <div className="portfolio-filters" role="group" aria-label="فیلتر دسته‌بندی نمونه‌کارها">
+              {['all', 'web', 'mobile', 'corporate'].map(key => (
+                <button
+                  key={key}
+                  type="button"
+                  className={`filter-btn${active === key ? ' active' : ''}`}
+                  onClick={() => changeFilter(setActive)(key)}
+                  aria-pressed={active === key}
+                >
+                  {labels[key]}
+                </button>
+              ))}
+            </div>
+            <p className="portfolio-result-count" aria-live="polite">
+              {filteredItems.length.toLocaleString('fa-IR')} مورد از {items.length.toLocaleString('fa-IR')} نمونه‌کار
+            </p>
           </div>
 
           <div className="portfolio-filter-toolbar">
