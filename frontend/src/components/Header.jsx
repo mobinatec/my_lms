@@ -11,7 +11,7 @@ const links = [
   { to: '/courses', key: 'courses', label: 'دوره‌ها' },
   { to: '/subscriptions', key: 'subscriptions', label: 'اشتراک‌ها' },
   { to: '/blog', key: 'blog', label: 'وبلاگ' },
-  { to: '/about', key: 'about', label: 'تیم ما' },
+  { to: '/about#team', key: 'about', label: 'تیم ما' },
   { to: '/contact', key: 'contact', label: 'تماس' },
 ];
 
