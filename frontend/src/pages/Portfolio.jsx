@@ -120,17 +120,28 @@ export default function Portfolio() {
             </div>
           </div>
 
-          <div className="portfolio-explorer-search">
-            <span className="portfolio-explorer-search-icon" aria-hidden="true">⌕</span>
-            <input
-              type="search"
-              value={searchTerm}
-              onChange={(event) => changeFilter(setSearchTerm)(event.target.value)}
-              placeholder="نام پروژه، حوزه فعالیت یا فناوری موردنظر را جست‌وجو کنید..."
-              aria-label="جست‌وجو در نمونه‌کارها"
-            />
-            {searchTerm && <button type="button" onClick={() => changeFilter(setSearchTerm)('')} aria-label="پاک کردن عبارت جست‌وجو">×</button>}
-            <kbd>جست‌وجو</kbd>
+          <div className="portfolio-search-panel">
+            <div className="portfolio-search-panel-heading">
+              <div>
+                <span className="portfolio-search-panel-label">جست‌وجوی هوشمند</span>
+                <p>عنوان پروژه، فناوری یا حوزه فعالیت را وارد کنید</p>
+              </div>
+              <span className="portfolio-search-panel-hint">نتایج به‌صورت زنده نمایش داده می‌شوند</span>
+            </div>
+            <div className="portfolio-explorer-search">
+              <span className="portfolio-explorer-search-icon" aria-hidden="true">⌕</span>
+              <input
+                type="search"
+                value={searchTerm}
+                onChange={(event) => changeFilter(setSearchTerm)(event.target.value)}
+                placeholder="مثلاً طراحی سایت، اپلیکیشن، React، فروشگاه اینترنتی..."
+                aria-label="جست‌وجو در نمونه‌کارها"
+              />
+              {searchTerm && <button className="portfolio-search-clear" type="button" onClick={() => changeFilter(setSearchTerm)('')} aria-label="پاک کردن عبارت جست‌وجو">×</button>}
+              <button className="portfolio-search-submit" type="button" onClick={() => setPage(1)}>
+                <span aria-hidden="true">⌕</span> جست‌وجو
+              </button>
+            </div>
           </div>
 
           <div className="portfolio-discovery-bottom portfolio-explorer-categories">
