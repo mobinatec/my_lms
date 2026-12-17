@@ -1,4 +1,7 @@
 import React,{useMemo,useState} from 'react';
+import { Link } from 'react-router-dom';
+
+const portfolioSlug = (item) => { const title = String(item?.title || '').trim().toLowerCase().replace(/[^\u0600-\u06FF\w\s-]/g, '').replace(/[\s_]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, ''); return `${item?.id}-${title}`; };
 
 const money=n=>new Intl.NumberFormat('fa-IR').format(n)+' تومان';
 const catalog={
@@ -86,7 +89,7 @@ export default function PortfolioCard({item}){
  return <>
   <article className="portfolio-card-v2" style={{'--accent':item.accent||'#22d3ee'}} onClick={showGallery} role="button" tabIndex={0} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showGallery()}}}>
    <div className="portfolio-art">{images[0]?<img src={images[0]} alt={`${item.title} - پیش‌نمایش پروژه`} loading="lazy"/>:<><span className="art-grid"/><span className="art-code">{initials}</span></>}<span className="art-year">{item.year}</span><span className="art-arrow">↗</span><span className="portfolio-demo-chip">مشاهده دمو</span></div>
-   <div className="portfolio-body"><div className="portfolio-topline"><span>{item.client}</span><span>{item.category}</span></div><h3>{item.title}</h3><p>{item.summary}</p><div className="portfolio-bottom"><div className="stack-row">{(item.stack||[]).slice(0,3).map(s=><span className="badge" key={s}>{s}</span>)}</div><div className="portfolio-actions"><button type="button" className="portfolio-view gallery-trigger" onClick={e=>{e.stopPropagation();showGallery()}}>مشاهده دمو و تصاویر ↗</button>{item.liveUrl&&item.liveUrl!=='#'&&<a className="portfolio-live-link" href={item.liveUrl} target="_blank" rel="noreferrer" onClick={e=>e.stopPropagation()}>{item.liveLabel||'مشاهده سایت'} ↗</a>}</div></div></div>
+   <div className="portfolio-body"><div className="portfolio-topline"><span>{item.client}</span><span>{item.category}</span></div><h3>{item.title}</h3><p>{item.summary}</p><div className="portfolio-bottom"><div className="stack-row">{(item.stack||[]).slice(0,3).map(s=><span className="badge" key={s}>{s}</span>)}</div><div className="portfolio-actions"><button type="button" className="portfolio-view gallery-trigger" onClick={e=>{e.stopPropagation();showGallery()}}>مشاهده دمو و تصاویر ↗</button><Link className="portfolio-live-link" to={`/portfolio/${portfolioSlug(item)}`} onClick={e=>e.stopPropagation()}>جزئیات پروژه و معرفی کامل ↗</Link>{item.liveUrl&&item.liveUrl!=='#'&&<a className="portfolio-live-link" href={item.liveUrl} target="_blank" rel="noreferrer" onClick={e=>e.stopPropagation()}>{item.liveLabel||'مشاهده سایت'} ↗</a>}</div></div></div>
   </article>
   {open&&<div className="modal-backdrop portfolio-demo-backdrop" onClick={()=>setOpen(false)}><div className="editor-modal portfolio-modal" onClick={e=>e.stopPropagation()}>
    <div className="panel-title"><div><h2>{item.title}</h2><span className="muted">{item.client} · پیش‌نمایش تعاملی</span></div><button type="button" aria-label="بستن" onClick={()=>setOpen(false)}>×</button></div>

@@ -7,6 +7,7 @@ const About = lazy(() => import('./pages/About.jsx'));
 const Services = lazy(() => import('./pages/Services.jsx'));
 const ServiceLandingPage = lazy(() => import('./pages/ServiceLandingPage.jsx'));
 const Portfolio = lazy(() => import('./pages/Portfolio.jsx'));
+const PortfolioDetail = lazy(() => import('./pages/PortfolioDetail.jsx'));
 const Courses = lazy(() => import('./pages/Courses.jsx'));
 const Blog = lazy(() => import('./pages/Blog.jsx'));
 const BlogDetail = lazy(() => import('./pages/BlogDetail.jsx'));
@@ -32,6 +33,7 @@ export default function App() {
           <Route path="/services" element={<Services />} />
           <Route path="/services/:slug" element={<ServiceLandingPage />} />
           <Route path="/portfolio" element={<Portfolio />} />
+          <Route path="/portfolio/:slug" element={<PortfolioDetail />} />
           <Route path="/courses" element={<Courses />} />
           <Route path="/courses/:id" element={<CourseDetail />} />
           <Route path="/auth" element={<Auth />} />
