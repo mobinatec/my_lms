@@ -1,8 +1,8 @@
 # Portfolio photo credits
 
 These photographs are downloaded and stored locally in this repository. They are not hot-linked at runtime.
-All photographs are sourced from Unsplash and used under the Unsplash License:
-https://unsplash.com/license
+Unsplash photographs are used under the Unsplash License (https://unsplash.com/license).
+Pexels photographs are used under the Pexels License (https://www.pexels.com/license/).
 
 - digital-commerce.jpg — Contactless Café Payment, Unsplash photo ID 1594025741226-9586279bd513
 - clinic-consultation.jpg — Clinic consultation, National Cancer Institute, Unsplash photo ID 1631217868264-e5b90bb7e133
@@ -20,5 +20,13 @@ https://unsplash.com/license
 - team-collaboration.jpg — Team collaboration, Unsplash photo ID 1521737711867-e3b97375f902
 - fleet-car-carrier.jpg — Car carrier truck transporting vehicles on a road, Cooper White, Unsplash photo ID 1761917904658-2a9ecb84a169 (Unsplash License)
 - agriculture-wheat-harvest.jpg — Combine harvester working in a golden wheat field, Wolfgang Weiser, Pexels photo 27136506 (Pexels License: https://www.pexels.com/license/)
+- finance-accounting.jpg — Pexels photo 6694492, licensed under the Pexels License (https://www.pexels.com/license/)
+- construction-site.jpg — Pexels photo 27946397, licensed under the Pexels License (https://www.pexels.com/license/)
+- warehouse-management.jpg — Pexels photo 36126305, licensed under the Pexels License (https://www.pexels.com/license/)
+- auto-workshop.jpg — Pexels photo 33814735, licensed under the Pexels License (https://www.pexels.com/license/)
+- solar-farm.jpg — Pexels photo 9229392, licensed under the Pexels License (https://www.pexels.com/license/)
+- delivery-courier.jpg — Pexels photo 20319691, licensed under the Pexels License (https://www.pexels.com/license/)
+- factory-production.jpg — Pexels photo 32407077, licensed under the Pexels License (https://www.pexels.com/license/)
+- hotel-room.jpg — Pexels photo 40756975, licensed under the Pexels License (https://www.pexels.com/license/)
 
 No image is assigned to the parts-procurement entry; its existing content remains unchanged.
