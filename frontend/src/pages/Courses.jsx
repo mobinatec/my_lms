@@ -27,10 +27,11 @@ export default function Courses() {
       const target = document.getElementById('learning-path');
       if (!target) return;
       const header = document.querySelector('.site-header');
-      const headerHeight = header?.getBoundingClientRect().height || 0;
-      const breathingRoom = 20;
-      const top = window.scrollY + target.getBoundingClientRect().top - headerHeight - breathingRoom;
-      window.scrollTo({ top: Math.max(0, top), left: 0, behavior: 'smooth' });
+      const headerBottom = header?.getBoundingClientRect().bottom || 0;
+      const targetTop = target.getBoundingClientRect().top;
+      // Align the card's top edge exactly with the bottom edge of the sticky header.
+      const top = window.scrollY + targetTop - headerBottom;
+      window.scrollTo({ top: Math.max(0, top), left: 0, behavior: 'auto' });
     };
 
     // Wait for the route and sticky header layout to settle before measuring.
@@ -55,7 +56,7 @@ export default function Courses() {
 
       <section className="section course-intro-section">
         <div className="container">
-          <div id="learning-path" className="course-intro card" style={{ scrollMarginTop: 'calc(var(--site-header-height, 88px) + 20px)' }}>
+          <div id="learning-path" className="course-intro card" style={{ scrollMarginTop: 0 }}>
             <div><span className="eyebrow">{settings?.content?.courses?.introEyebrow || 'آموزش برنامه‌نویسی در مبینا فناوران'}</span><h2>{settings?.content?.courses?.introTitle || 'مسیر یادگیری واقعی، از شروع تا ساخت پروژه'}</h2><p>{settings?.content?.courses?.introDescription || 'دوره‌ها با درس‌های مرحله‌ای، تمرین، پروژه و امکان ارتباط با مدرس طراحی شده‌اند. برای شروع، یک دوره رایگان برای مهمان‌ها در دسترس است و برای مسیرهای پیشرفته می‌توانید پلن مناسب خود را انتخاب کنید.'}</p></div>
             <div className="course-intro-points"><span>✓ {settings?.content?.courses?.point1 || 'دوره رایگان برای مهمان'}</span><span>✓ {settings?.content?.courses?.point2 || 'مسیرهای مقدماتی تا پیشرفته'}</span><span>✓ {settings?.content?.courses?.point3 || 'تمرین و پروژه عملی'}</span></div>
           </div>
