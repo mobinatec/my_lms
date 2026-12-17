@@ -45,7 +45,7 @@ export default function PortfolioDetail() {
   const item = useMemo(() => items.find((entry) => portfolioSlug(entry) === slug), [items, slug]);
   const images = useMemo(() => {
     if (!item) return [];
-    const source = item.demoGallery?.length ? item.demoGallery : (item.images || []);
+    const source = item.images?.length ? item.images : (item.demoGallery || []);
     return source.map((image, index) => asImage(image, item, index)).filter(image => image.src);
   }, [item]);
 
