@@ -3,6 +3,7 @@ const baseURL=import.meta.env.VITE_API_URL||'/api';
 const client=axios.create({baseURL,timeout:120000});
 export const getServices=()=>client.get('/services').then(r=>r.data.data||[]);
 export const getPortfolio=category=>client.get('/portfolio',{params:category?{category}:{}}).then(r=>r.data.data||[]);
+export const getPortfolioItem=id=>client.get(`/portfolio/${encodeURIComponent(id)}`).then(r=>r.data.data||null);
 export const getCourses=level=>client.get('/courses',{params:level?{level}:{}}).then(r=>r.data.data||[]);
 export const getBlogPosts=()=>client.get('/blog').then(r=>r.data.data||[]);
 export const getBlogPost=id=>client.get(`/blog/${id}`).then(r=>r.data.data||null);
