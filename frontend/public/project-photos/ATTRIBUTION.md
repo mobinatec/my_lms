@@ -28,5 +28,6 @@ Pexels photographs are used under the Pexels License (https://www.pexels.com/lic
 - delivery-courier.jpg — Pexels photo 20319691, licensed under the Pexels License (https://www.pexels.com/license/)
 - factory-production.jpg — Pexels photo 32407077, licensed under the Pexels License (https://www.pexels.com/license/)
 - hotel-room.jpg — Pexels photo 40756975, licensed under the Pexels License (https://www.pexels.com/license/)
+- sports-volleyball.jpg — Volleyball players in action on an indoor court, Pexels photo 6203510 (Pexels License: https://www.pexels.com/license/)
 
 No image is assigned to the parts-procurement entry; its existing content remains unchanged.
