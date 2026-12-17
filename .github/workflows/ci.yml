@@ -3,6 +3,7 @@ name: codesazan-ci-cd
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 concurrency:
   group: production-deploy
@@ -55,8 +56,6 @@ jobs:
       - name: Compose validation
         run: docker compose -f docker-compose.yml -f docker-compose.production.yml config
       - name: Docker production build
-        # Use an isolated, empty Docker credential store. A stale/injected
-        # Docker Hub login on the runner was causing 401s for public base images.
         env:
           DOCKER_CONFIG: ${{ runner.temp }}/docker-config
         run: |
@@ -75,7 +74,7 @@ jobs:
   deploy:
     name: CD - Deploy production (after CI)
     needs: validate
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+    if: (github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     environment: production
     steps:
