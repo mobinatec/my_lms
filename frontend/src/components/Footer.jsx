@@ -2,8 +2,12 @@ import React from 'react';
 import { Link } from 'react-router-dom';import {useEffect,useState} from 'react';import {getSiteSettings} from '../api/client.js';
 import {normalizeSiteSettings} from '../utils/normalizeSiteSettings.js';
 
+const DEFAULT_PHONE = '09334468024';
+const phoneHref = value => `tel:${String(value || DEFAULT_PHONE).replace(/[^\d+]/g, '')}`;
+
 export default function Footer() {
   const [s,setS]=useState(null);useEffect(()=>{getSiteSettings().then((value) => setS(normalizeSiteSettings(value))).catch(()=>{})},[]);
+  const phone = s?.phone || DEFAULT_PHONE;
   return (
     <footer className="site-footer">
       <div className="container">
@@ -36,7 +40,7 @@ export default function Footer() {
             <div className="footer-col">
               <h4>{s?.content?.footer?.contactTitle||'ارتباط'}</h4>
               <ul>
-                <li><Link to="/contact">{s?.content?.footer?.contactLink||'تماس با ما'}</Link></li>{s?.phone && <li>{s.phone}</li>}{s?.email && <li>{s.email}</li>}
+                <li><Link to="/contact">{s?.content?.footer?.contactLink||'تماس با ما'}</Link></li><li><a href={phoneHref(phone)} dir="ltr">{phone}</a></li>{s?.email && <li><a href={`mailto:${s.email}`}>{s.email}</a></li>}
                 <li><Link to="/courses">{s?.content?.footer?.coursesLink||'دوره‌های آموزشی'}</Link></li>
               </ul>
             </div>
