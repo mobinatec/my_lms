@@ -97,7 +97,7 @@ export default function Portfolio() {
             <div>
               <span className="portfolio-explorer-eyebrow">PROJECT EXPLORER</span>
               <h2>پروژه موردنظرتان را پیدا کنید</h2>
-              <p>در نمونه‌کارها جست‌وجو کنید یا با فیلترهای تخصصی، نتایج را دقیق‌تر کنید.</p>
+              <p>با جست‌وجوی هوشمند، نمونه‌کار موردنظرتان را سریع پیدا کنید.</p>
             </div>
             <div className="portfolio-total-stat">
               <strong>{items.length.toLocaleString('fa-IR')}</strong>
