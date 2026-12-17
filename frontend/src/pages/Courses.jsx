@@ -21,29 +21,52 @@ export default function Courses() {
   useEffect(() => {
     if (location.hash !== '#learning-path') return undefined;
 
-    let firstFrame;
-    let secondFrame;
+    let cancelled = false;
+    let frame = 0;
+    let observer;
+
     const alignLearningPath = () => {
+      if (cancelled) return;
       const target = document.getElementById('learning-path');
-      if (!target) return;
       const header = document.querySelector('.site-header');
-      const headerBottom = header?.getBoundingClientRect().bottom || 0;
+      if (!target || !header) return;
+
+      // The settings and web fonts can change the height of content above the
+      // target after the route first renders. Measure the final layout each time.
+      const headerBottom = header.getBoundingClientRect().bottom;
       const targetTop = target.getBoundingClientRect().top;
-      // Align the card's top edge exactly with the bottom edge of the sticky header.
-      const top = window.scrollY + targetTop - headerBottom;
-      window.scrollTo({ top: Math.max(0, top), left: 0, behavior: 'auto' });
+      const destination = window.scrollY + targetTop - headerBottom;
+      window.scrollTo({ top: Math.max(0, destination), left: 0, behavior: 'auto' });
     };
 
-    // Wait for the route and sticky header layout to settle before measuring.
-    firstFrame = requestAnimationFrame(() => {
-      secondFrame = requestAnimationFrame(alignLearningPath);
-    });
+    const scheduleAlignment = () => {
+      if (cancelled) return;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => requestAnimationFrame(alignLearningPath));
+    };
+
+    scheduleAlignment();
+
+    const header = document.querySelector('.site-header');
+    if (header && typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(scheduleAlignment);
+      observer.observe(header);
+    }
+
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(scheduleAlignment).catch(() => {});
+    }
+
+    // Re-align after asynchronously loaded page settings have been rendered.
+    const settleTimer = window.setTimeout(scheduleAlignment, 250);
 
     return () => {
-      cancelAnimationFrame(firstFrame);
-      if (secondFrame) cancelAnimationFrame(secondFrame);
+      cancelled = true;
+      cancelAnimationFrame(frame);
+      window.clearTimeout(settleTimer);
+      observer?.disconnect();
     };
-  }, [location.pathname, location.hash]);
+  }, [location.pathname, location.hash, settings]);
 
   return (
     <>
