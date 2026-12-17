@@ -112,7 +112,7 @@ app.get('/api/sitemap.xml', async (req, res, next) => {
           .replace(/[\s_]+/g, '-')
           .replace(/-+/g, '-')
           .replace(/^-|-$/g, '');
-        return \`/portfolio/\${item.id}-\${titleSlug}\`;
+        return '/portfolio/' + item.id + '-' + titleSlug;
       });
     const dynamicPaths = [
       ...landingPaths,
