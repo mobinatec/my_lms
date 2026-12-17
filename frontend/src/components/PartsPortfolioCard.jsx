@@ -37,7 +37,7 @@ export default function PartsPortfolioCard({ item }) {
     <article className="portfolio-card-v2" style={{ '--accent': item.accent || '#e0a23b' }} role="button" tabIndex={0}
       onClick={show} onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') show(); }}>
       <div className="portfolio-art">
-        {gallery[0]?.src && <img src={gallery[0].src} alt={item.title} loading="lazy" />}
+        {gallery[0]?.src && <img src={gallery[0].src} alt={item.imageAlt || item.title} loading="lazy" decoding="async" />}
         <span className="art-year">{item.year || ''}</span><span className="art-arrow">↗</span>
         <span className="portfolio-demo-chip">مشاهده دمو</span>
       </div>
