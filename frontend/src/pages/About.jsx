@@ -1,14 +1,21 @@
 import React, { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { normalizeSiteSettings } from '../utils/normalizeSiteSettings.js';
 import SectionHead from '../components/SectionHead.jsx';
 import { getTeam,getResumeUrl,getSiteSettings } from '../api/client.js';
 
 export default function About() {
   const [team,setTeam]=useState([]); const [settings,setSettings]=useState(null);
+  const location = useLocation();
   useEffect(()=>{getTeam().then(setTeam).catch(()=>{});getSiteSettings().then((value) => setSettings(normalizeSiteSettings(value))).catch(()=>{})},[]);
+  useEffect(() => {
+    if (location.hash === '#team') {
+      requestAnimationFrame(() => document.getElementById('team')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    }
+  }, [location.pathname, location.hash]);
   return <>
     <div className="page-header"><div className="container"><span className="page-kicker">{settings?.content?.about?.kicker || 'THE PEOPLE BEHIND THE CODE'}</span><h1>{settings?.content?.about?.title || 'شرکت مبینا فناوران'}</h1><p>{settings?.content?.about?.description || 'مبینا فناوران در زمینه طراحی وب‌سایت و توسعه نرم‌افزارهای اختصاصی فعالیت می‌کند و از تحلیل نیاز تا طراحی، پیاده‌سازی و پشتیبانی در کنار کسب‌وکارهاست.'}</p></div></div>
-    <section className="section"><div className="container">
+    <section id="team" className="section" style={{ scrollMarginTop: 100 }}><div className="container">
       <SectionHead eyebrow={settings?.content?.about?.teamEyebrow || 'اعضای تیم'} title={settings?.content?.about?.teamTitle || 'آدم‌ها، نه فقط رزومه‌ها'} description={settings?.content?.about?.teamDescription || 'با تیمی آشنا شوید که مسئولیت فنی و تجربه محصول شما را بر عهده می‌گیرد.'} center/>
       <div className="team-grid">
         {team.map(m=><article className="team-card" key={m.id}>
