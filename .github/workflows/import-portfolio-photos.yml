@@ -32,7 +32,7 @@ jobs:
           curl -fL 'https://images.unsplash.com/photo-1628087236657-0cc963ad15fd?w=1400&q=82&fit=crop&fm=jpg' -o frontend/public/project-photos/travel-landscape.jpg
           curl -fL 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1400&q=82&fit=crop&fm=jpg' -o frontend/public/project-photos/team-collaboration.jpg
           file frontend/public/project-photos/*
-          test "$(find frontend/public/project-photos -type f | wc -l)" -eq 8
+          test "$(find frontend/public/project-photos -type f -name "*.jpg" | wc -l)" -eq 8
       - name: Map local photos to portfolio entries (leave parts system untouched)
         run: |
           node <<'NODE'
