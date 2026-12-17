@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 
 export function notify(message, type, duration = 4200, action = null) {
   if (!message) return;
