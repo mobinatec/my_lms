@@ -103,6 +103,16 @@ app.get('/api/sitemap.xml', async (req, res, next) => {
     const landingPaths = defaultLandingSlugs
       .filter((slug) => { const stored = cmsPages.find((page) => page?.slug === slug); return !stored || (stored.published === true && stored.status !== 'draft'); })
       .map((slug) => `/services/${slug}`);
+    const portfolioPaths = portfolioItems
+      .filter((item) => item?.id && item?.title)
+      .map((item) => {
+        const titleSlug = String(item.title).trim().toLowerCase()
+          .replace(/[^\\p{L}\\p{N}\\s-]/gu, '')
+          .replace(/[\\s_]+/g, '-')
+          .replace(/-+/g, '-')
+          .replace(/^-|-$/g, '');
+        return `/portfolio/${item.id}-${titleSlug}`;
+      });
     const dynamicPaths = [
       ...landingPaths,
       ...posts.map((post) => post?.id ? `/blog/${encodeURIComponent(String(post.id))}` : null),
