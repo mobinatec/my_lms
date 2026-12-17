@@ -30,7 +30,8 @@ export default function NotificationCenter() {
       {items.map((item) => (
         <div className={`global-notification ${item.type}`} role="alert" key={item.id}>
           <span className="global-notification-icon">{item.type === 'success' ? '✓' : item.type === 'error' ? '!' : item.type === 'warning' ? '⚠' : 'i'}</span>
-          <div className="global-notification-content"><span>{item.message}</span>{item.action?.to && <Link className="global-notification-action" to={item.action.to}>{item.action.label || 'ورود به حساب کاربری'}</Link>}</div>
+          <div className="global-notification-content"><span>{item.message}</span></div>
+          {item.action?.to && <Link className="global-notification-action" to={item.action.to}>{item.action.label || 'ورود به حساب کاربری'}</Link>}
           <button type="button" aria-label="بستن" onClick={() => setItems((current) => current.filter((x) => x.id !== item.id))}>×</button>
         </div>
       ))}
