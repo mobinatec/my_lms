@@ -225,14 +225,16 @@ export default function SeoManager() {
           applyMetadata({ title: `نمونه‌کار پیدا نشد | ${BRAND}`, description: 'نمونه‌کار موردنظر در دسترس نیست.', path: normalizedPath, privatePage: true });
           return;
         }
-        const projectTitle = `${project.title} | نمونه‌کارهای ${BRAND}`;
-        const projectDescription = cleanDescription(project.summary || project.demoDescription, `جزئیات ${project.title}؛ معرفی امکانات و فناوری‌های پروژه.`);
-        const image = Array.isArray(project.images) && project.images.length ? project.images[0] : '';
+        const projectTitle = cleanDescription(project.seoTitle, `${project.title} | نمونه‌کارهای ${BRAND}`).slice(0, 70);
+        const projectDescription = cleanDescription(project.seoDescription || project.longDescription || project.summary || project.demoDescription, `جزئیات ${project.title}؛ معرفی قابلیت‌ها و فناوری‌های پروژه.`);
+        const firstImage = Array.isArray(project.images) && project.images.length ? project.images[0] : '';
+        const image = project.ogImage || (typeof firstImage === 'string' ? firstImage : firstImage?.src || '');
+        const imageUrl = image.startsWith('http') ? image : image ? `${SITE_URL}${image.startsWith('/') ? '' : '/'}${image}` : '';
         applyMetadata({
           title: projectTitle,
           description: projectDescription,
           path: normalizedPath,
-          image: image.startsWith('http') ? image : image ? `${SITE_URL}${image.startsWith('/') ? '' : '/'}${image}` : '',
+          image: imageUrl,
           schema: {
             '@context': 'https://schema.org',
             '@graph': [
@@ -243,8 +245,8 @@ export default function SeoManager() {
                 inLanguage: 'fa-IR',
                 author: { '@type': 'Organization', name: BRAND, url: SITE_URL },
                 url: `${SITE_URL}${normalizedPath}`,
-                image: image ? (image.startsWith('http') ? image : `${SITE_URL}${image.startsWith('/') ? '' : '/'}${image}`) : undefined,
-                keywords: [project.category, ...(Array.isArray(project.stack) ? project.stack : [])].filter(Boolean).join(', '),
+                image: imageUrl || undefined,
+                keywords: [project.focusKeyword, project.category, ...(Array.isArray(project.stack) ? project.stack : [])].filter(Boolean).join(', '),
               },
               {
                 '@type': 'BreadcrumbList',
