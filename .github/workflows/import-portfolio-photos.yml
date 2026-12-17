@@ -49,8 +49,15 @@ jobs:
           curl -fL 'https://images.pexels.com/photos/32407077/pexels-photo-32407077.jpeg?auto=compress&cs=tinysrgb&w=1400' -o frontend/public/project-photos/factory-production.jpg
           curl -fL 'https://images.pexels.com/photos/40756975/pexels-photo-40756975.jpeg?auto=compress&cs=tinysrgb&w=1400' -o frontend/public/project-photos/hotel-room.jpg
           curl -fL 'https://images.pexels.com/photos/6203510/pexels-photo-6203510.jpeg?auto=compress&cs=tinysrgb&w=1400' -o frontend/public/project-photos/sports-volleyball.jpg
+          curl -fL 'https://images.unsplash.com/photo-1576602976047-174e57a47881?w=1400&q=82&fit=crop&fm=jpg' -o frontend/public/project-photos/pharmacy-store.jpg
+          curl -fL 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=1400&q=82&fit=crop&fm=jpg' -o frontend/public/project-photos/dental-clinic.jpg
+          curl -fL 'https://images.unsplash.com/photo-1758691462878-6edc3d3da1be?w=1400&q=82&fit=crop&fm=jpg' -o frontend/public/project-photos/doctor-office.jpg
+          curl -fL 'https://images.unsplash.com/photo-1637502875124-eb4a9843a2fa?w=1400&q=82&fit=crop&fm=jpg' -o frontend/public/project-photos/personal-portfolio.jpg
+          curl -fL 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1400&q=82&fit=crop&fm=jpg' -o frontend/public/project-photos/telemedicine-app.jpg
+          curl -fL 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1400&q=82&fit=crop&fm=jpg' -o frontend/public/project-photos/fitness-mobile-app.jpg
+          curl -fL 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1400&q=82&fit=crop&fm=jpg' -o frontend/public/project-photos/food-ordering-app.jpg
           file frontend/public/project-photos/*
-          test "$(find frontend/public/project-photos -type f -name "*.jpg" | wc -l)" -eq 25
+          test "$(find frontend/public/project-photos -type f -name "*.jpg" | wc -l)" -eq 32
       - name: Map local photos to portfolio entries (leave parts system untouched)
         run: |
           node <<'NODE'
@@ -68,7 +75,9 @@ jobs:
             p28:'agriculture-wheat-harvest.jpg', p29:'online-learning.jpg', p30:'team-collaboration.jpg',
             p31:'finance-accounting.jpg', p32:'construction-site.jpg', p33:'warehouse-management.jpg',
             p34:'auto-workshop.jpg', p35:'solar-farm.jpg', p36:'delivery-courier.jpg',
-            p37:'factory-production.jpg', p38:'hotel-room.jpg'
+            p37:'factory-production.jpg', p38:'hotel-room.jpg', p39:'pharmacy-store.jpg',
+            p40:'dental-clinic.jpg', p41:'doctor-office.jpg', p42:'personal-portfolio.jpg',
+            p43:'telemedicine-app.jpg', p44:'fitness-mobile-app.jpg', p45:'food-ordering-app.jpg'
           };
           for (const path of ['backend/src/modules/portfolio/data.json','frontend/src/data/portfolio/data.json']) {
             const rows = JSON.parse(fs.readFileSync(path,'utf8'));
@@ -114,6 +123,14 @@ jobs:
           - factory-production.jpg — Pexels photo 32407077, licensed under the Pexels License (https://www.pexels.com/license/)
           - hotel-room.jpg — Pexels photo 40756975, licensed under the Pexels License (https://www.pexels.com/license/)
           - sports-volleyball.jpg — Volleyball players in action on an indoor court, Pexels photo 6203510 (Pexels License: https://www.pexels.com/license/)
+
+          - pharmacy-store.jpg — Pharmacy shelves, Unsplash photo ID 1576602976047-174e57a47881 (Unsplash License)
+          - dental-clinic.jpg — Dental clinic treatment, Unsplash photo ID 1606811971618-4486d14f3f99 (Unsplash License)
+          - doctor-office.jpg — Doctor consultation in a medical office, Unsplash photo ID 1758691462878-6edc3d3da1be (Unsplash License)
+          - personal-portfolio.jpg — Portfolio website displayed on a laptop, Unsplash photo ID 1637502875124-eb4a9843a2fa (Unsplash License)
+          - telemedicine-app.jpg — Smartphone-oriented mobile technology, Unsplash photo ID 1512941937669-90a1b58e7e9c (Unsplash License)
+          - fitness-mobile-app.jpg — Fitness and gym training, Unsplash photo ID 1534438327276-14e5300c3a48 (Unsplash License)
+          - food-ordering-app.jpg — Food photography for online ordering concept, Unsplash photo ID 1565299624946-b28f40a0ae38 (Unsplash License)
 
           No image is assigned to the parts-procurement entry; its existing content remains unchanged.
           EOF
