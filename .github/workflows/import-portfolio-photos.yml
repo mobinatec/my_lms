@@ -57,9 +57,11 @@ jobs:
           curl -fL 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1400&q=82&fit=crop&fm=jpg' -o frontend/public/project-photos/fitness-mobile-app.jpg
           curl -fL 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1400&q=82&fit=crop&fm=jpg' -o frontend/public/project-photos/food-ordering-app.jpg
           curl -fL 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=1400&q=82&fit=crop&fm=jpg' -o frontend/public/project-photos/live-streaming.jpg
+          curl -fL 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=1400&q=82&fit=crop&fm=jpg' -o frontend/public/project-photos/psychology-clinic.jpg
+          curl -fL 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1400&q=82&fit=crop&fm=jpg' -o frontend/public/project-photos/clinical-assessments.jpg
           curl -fL 'https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=1400&q=82&fit=crop&fm=jpg' -o frontend/public/project-photos/web-scraping.jpg
           file frontend/public/project-photos/*
-          test "$(find frontend/public/project-photos -type f -name "*.jpg" | wc -l)" -eq 34
+          test "$(find frontend/public/project-photos -type f -name "*.jpg" | wc -l)" -eq 36
       - name: Map local photos to portfolio entries (leave parts system untouched)
         run: |
           node <<'NODE'
@@ -80,7 +82,8 @@ jobs:
             p37:'factory-production.jpg', p38:'hotel-room.jpg', p39:'pharmacy-store.jpg',
             p40:'dental-clinic.jpg', p41:'doctor-office.jpg', p42:'personal-portfolio.jpg',
             p43:'telemedicine-app.jpg', p44:'fitness-mobile-app.jpg', p45:'food-ordering-app.jpg',
-            p46:'live-streaming.jpg', p47:'web-scraping.jpg'
+            p46:'live-streaming.jpg', p47:'web-scraping.jpg', p48:'psychology-clinic.jpg',
+            p49:'clinical-assessments.jpg'
           };
           for (const path of ['backend/src/modules/portfolio/data.json','frontend/src/data/portfolio/data.json']) {
             const rows = JSON.parse(fs.readFileSync(path,'utf8'));
@@ -137,6 +140,8 @@ jobs:
 
           - live-streaming.jpg — Video camera and production equipment, Unsplash photo ID 1574717024653-61fd2cf4d44d (Unsplash License)
           - web-scraping.jpg — Software development and code on screen, Unsplash photo ID 1555949963-ff9fe0c870eb (Unsplash License)
+          - psychology-clinic.jpg — Professional consultation setting, Unsplash photo ID 1573496359142-b8d87734a5a2 (Unsplash License)
+          - clinical-assessments.jpg — Digital questionnaire and assessment workflow concept, Unsplash photo ID 1516321318423-f06f85e504b3 (Unsplash License)
 
           No image is assigned to the parts-procurement entry; its existing content remains unchanged.
           EOF
