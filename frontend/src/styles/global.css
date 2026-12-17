@@ -931,3 +931,15 @@ html{scroll-padding-top:92px}.section,.page-header,.course-hero{scroll-margin-to
  .course-intro-section{padding-bottom:16px!important}
  .course-list-section{padding-top:14px!important}
 }
+
+
+/* Guest cart login notice: visible, persistent and actionable */
+.global-notifications{position:fixed;z-index:10000;top:calc(var(--header-height, 76px) + 14px);inset-inline:16px;display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none}
+.global-notification{pointer-events:auto;width:min(620px,100%);display:flex;align-items:flex-start;gap:12px;padding:16px 18px;border:1px solid color-mix(in srgb,var(--amber) 55%,var(--line));border-radius:16px;background:var(--surface);color:var(--text);box-shadow:0 16px 44px rgba(0,0,0,.24);font-size:.92rem;line-height:1.9}
+.global-notification.warning{border-color:color-mix(in srgb,var(--amber) 70%,var(--line));background:color-mix(in srgb,var(--amber) 10%,var(--surface))}
+.global-notification-icon{flex:0 0 30px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--amber) 22%,transparent);color:var(--amber);font-weight:900}
+.global-notification-content{display:flex;flex:1;min-width:0;flex-direction:column;gap:8px;font-weight:700}
+.global-notification-action{align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;padding:7px 15px;border-radius:9px;background:var(--amber);color:#17130a!important;font-size:.82rem;font-weight:900;text-decoration:none!important}
+.global-notification-action:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.global-notification>button{flex:0 0 28px;width:28px;height:28px;border:0;border-radius:8px;background:transparent;color:var(--text);font-size:1.35rem;cursor:pointer}
+@media(max-width:600px){.global-notifications{top:calc(var(--header-height, 68px) + 8px);inset-inline:10px}.global-notification{padding:13px 14px;font-size:.84rem}}
