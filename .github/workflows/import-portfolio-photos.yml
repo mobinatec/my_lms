@@ -48,8 +48,9 @@ jobs:
           curl -fL 'https://images.pexels.com/photos/20319691/pexels-photo-20319691.jpeg?auto=compress&cs=tinysrgb&w=1400' -o frontend/public/project-photos/delivery-courier.jpg
           curl -fL 'https://images.pexels.com/photos/32407077/pexels-photo-32407077.jpeg?auto=compress&cs=tinysrgb&w=1400' -o frontend/public/project-photos/factory-production.jpg
           curl -fL 'https://images.pexels.com/photos/40756975/pexels-photo-40756975.jpeg?auto=compress&cs=tinysrgb&w=1400' -o frontend/public/project-photos/hotel-room.jpg
+          curl -fL 'https://images.pexels.com/photos/6203510/pexels-photo-6203510.jpeg?auto=compress&cs=tinysrgb&w=1400' -o frontend/public/project-photos/sports-volleyball.jpg
           file frontend/public/project-photos/*
-          test "$(find frontend/public/project-photos -type f -name "*.jpg" | wc -l)" -eq 24
+          test "$(find frontend/public/project-photos -type f -name "*.jpg" | wc -l)" -eq 25
       - name: Map local photos to portfolio entries (leave parts system untouched)
         run: |
           node <<'NODE'
@@ -61,7 +62,7 @@ jobs:
             p10:'team-collaboration.jpg', p11:'clinic-consultation.jpg', p12:'fleet-car-carrier.jpg',
             p13:'travel-landscape.jpg', p14:'restaurant-kitchen.jpg', p15:'digital-commerce.jpg',
             p16:'team-collaboration.jpg', p17:'digital-commerce.jpg', p18:'classroom-male-lecture.jpg',
-            p19:'team-collaboration.jpg', p20:'real-estate-interior.jpg', p21:'restaurant-kitchen.jpg',
+            p19:'team-collaboration.jpg', p20:'sports-volleyball.jpg', p21:'restaurant-kitchen.jpg',
             p22:'travel-landscape.jpg', p23:'classroom-bearded-professor.jpg', p24:'travel-landscape.jpg',
             p25:'clinic-consultation.jpg', p26:'team-collaboration.jpg', p27:'clinic-consultation.jpg',
             p28:'agriculture-wheat-harvest.jpg', p29:'online-learning.jpg', p30:'team-collaboration.jpg',
@@ -112,6 +113,7 @@ jobs:
           - delivery-courier.jpg — Pexels photo 20319691, licensed under the Pexels License (https://www.pexels.com/license/)
           - factory-production.jpg — Pexels photo 32407077, licensed under the Pexels License (https://www.pexels.com/license/)
           - hotel-room.jpg — Pexels photo 40756975, licensed under the Pexels License (https://www.pexels.com/license/)
+          - sports-volleyball.jpg — Volleyball players in action on an indoor court, Pexels photo 6203510 (Pexels License: https://www.pexels.com/license/)
 
           No image is assigned to the parts-procurement entry; its existing content remains unchanged.
           EOF

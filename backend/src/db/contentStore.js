@@ -66,7 +66,7 @@ async function syncCourseRow(item) {
 async function syncPortfolioPresentation() {
   const pool = getPool();
   const client = await pool.connect();
-  const migrationId = '20261217_sync_portfolio_photo_paths_v9';
+  const migrationId = '20261217_sync_portfolio_photo_paths_v10';
   const fields = [
     'images',
     'demoGallery'
