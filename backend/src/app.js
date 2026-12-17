@@ -94,10 +94,11 @@ app.get('/api/sitemap.xml', async (req, res, next) => {
       '/', '/about', '/services', '/portfolio',
             '/courses', '/blog', '/subscriptions', '/contact'
     ];
-    const [posts, courses, cmsPages] = await Promise.all([
+    const [posts, courses, cmsPages, portfolioItems] = await Promise.all([
       contentStore.all('blog'),
       contentStore.all('courses'),
-      contentStore.all('pages')
+      contentStore.all('pages'),
+      contentStore.all('portfolio')
     ]);
     const defaultLandingSlugs = ['website-design','custom-software','ecommerce-design','business-automation'];
     const landingPaths = defaultLandingSlugs
@@ -107,14 +108,15 @@ app.get('/api/sitemap.xml', async (req, res, next) => {
       .filter((item) => item?.id && item?.title)
       .map((item) => {
         const titleSlug = String(item.title).trim().toLowerCase()
-          .replace(/[^\\p{L}\\p{N}\\s-]/gu, '')
-          .replace(/[\\s_]+/g, '-')
+          .replace(/[^\p{L}\p{N}\s-]/gu, '')
+          .replace(/[\s_]+/g, '-')
           .replace(/-+/g, '-')
           .replace(/^-|-$/g, '');
-        return `/portfolio/${item.id}-${titleSlug}`;
+        return \`/portfolio/\${item.id}-\${titleSlug}\`;
       });
     const dynamicPaths = [
       ...landingPaths,
+      ...portfolioPaths,
       ...posts.map((post) => post?.id ? `/blog/${encodeURIComponent(String(post.id))}` : null),
       ...courses.map((course) => course?.id ? `/courses/${encodeURIComponent(String(course.id))}` : null),
       ...cmsPages.filter((page) => page?.published === true && page?.status !== 'draft' && page?.slug).map((page) => `/services/${encodeURIComponent(String(page.slug))}`)
