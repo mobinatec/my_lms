@@ -90,7 +90,7 @@ export default function Portfolio() {
         <p>{settings?.content?.portfolio?.description || 'نمونه پروژه‌های طراحی وب‌سایت، توسعه نرم‌افزار و سامانه‌های اختصاصی مبینا فناوران را بررسی کنید.'}</p>
       </div>
     </div>
-    <section className="section">
+    <section className="section portfolio-section">
       <div className="container">
         <div className="portfolio-explorer" ref={portfolioTopRef}>
           <div className="portfolio-discovery-bottom portfolio-explorer-categories portfolio-unified-search-row">
