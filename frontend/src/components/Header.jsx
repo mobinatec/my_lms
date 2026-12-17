@@ -8,7 +8,7 @@ const links = [
   { to: '/', key: 'home', label: 'خانه' },
   { to: '/services', key: 'services', label: 'خدمات' },
   { to: '/portfolio', key: 'portfolio', label: 'نمونه‌کارها' },
-  { to: '/courses', key: 'courses', label: 'دوره‌ها' },
+  { to: '/courses#learning-path', key: 'courses', label: 'دوره‌ها' },
   { to: '/subscriptions', key: 'subscriptions', label: 'اشتراک‌ها' },
   { to: '/blog', key: 'blog', label: 'وبلاگ' },
   { to: '/about#team', key: 'about', label: 'تیم ما' },
