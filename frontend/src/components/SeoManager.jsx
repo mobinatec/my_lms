@@ -8,7 +8,14 @@ const BRAND = 'مبینا فناوران';
 const DEFAULT_TITLE = 'مبینافناوران | طراحی سایت، توسعه نرم‌افزار و آموزش برنامه‌نویسی';
 const DEFAULT_DESCRIPTION = 'مبینا فناوران ارائه‌دهنده خدمات طراحی وب‌سایت، توسعه نرم‌افزار اختصاصی، اپلیکیشن، مشاوره فناوری و آموزش برنامه‌نویسی.';
 
-const portfolioSlug = (item) => {\n  const title = String(item?.title || '').trim().toLowerCase().replace(/[^\\u0600-\\u06FF\\w\\s-]/g, '').replace(/[\\s_]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');\n  return `${item?.id}-${title}`;\n};
+const portfolioSlug = (item) => {
+  const title = String(item?.title || '').trim().toLowerCase()
+    .replace(/[^\p{L}\p{N}\s-]/gu, '')
+    .replace(/[\s_]+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '');
+  return `${item?.id}-${title}`;
+};
 
 const pages = [
   { path: '/', title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION },
@@ -93,7 +100,8 @@ export default function SeoManager() {
     const landingPage = landingMatch ? getServiceLandingPage(decodeURIComponent(landingMatch[1])) : null;
     const blogMatch = normalizedPath.match(/^\/blog\/([^/]+)$/);
     const courseMatch = normalizedPath.match(/^\/courses\/([^/]+)$/);
-    const isNotFound = !page && !landingPage && !blogMatch && !courseMatch && !isPrivate;
+    const portfolioMatch = normalizedPath.match(/^\/portfolio\/([^/]+)$/);
+    const isNotFound = !page && !landingPage && !blogMatch && !courseMatch && !portfolioMatch && !isPrivate;
     const title = page?.title || landingPage?.seoTitle || (blogMatch ? `مقاله | وبلاگ ${BRAND}` : courseMatch ? `دوره آموزشی | ${BRAND}` : portfolioMatch ? `جزئیات نمونه‌کار | ${BRAND}` : isNotFound ? `صفحه پیدا نشد | ${BRAND}` : DEFAULT_TITLE);
     const description = page?.description || landingPage?.seoDescription || (blogMatch ? `مطالب تخصصی ${BRAND} درباره فناوری و توسعه نرم‌افزار.` : courseMatch ? `جزئیات دوره، سرفصل‌ها و آموزش برنامه‌نویسی در ${BRAND}.` : portfolioMatch ? `معرفی جزئیات پروژه، امکانات و فناوری‌های استفاده‌شده در نمونه‌کارهای ${BRAND}.` : DEFAULT_DESCRIPTION);
 
