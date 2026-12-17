@@ -40,5 +40,7 @@ Pexels photographs are used under the Pexels License (https://www.pexels.com/lic
 
 - live-streaming.jpg — Video camera and production equipment, Unsplash photo ID 1574717024653-61fd2cf4d44d (Unsplash License)
 - web-scraping.jpg — Software development and code on screen, Unsplash photo ID 1555949963-ff9fe0c870eb (Unsplash License)
+- psychology-clinic.jpg — Professional consultation setting, Unsplash photo ID 1573496359142-b8d87734a5a2 (Unsplash License)
+- clinical-assessments.jpg — Digital questionnaire and assessment workflow concept, Unsplash photo ID 1516321318423-f06f85e504b3 (Unsplash License)
 
 No image is assigned to the parts-procurement entry; its existing content remains unchanged.
