@@ -4,8 +4,8 @@ import { getPortfolio } from '../api/client.js';
 
 export const portfolioSlug = (item) => {
   const title = String(item?.title || '').trim().toLowerCase()
-    .replace(/[^\\u0600-\\u06FF\\w\\s-]/g, '')
-    .replace(/[\\s_]+/g, '-')
+    .replace(/[^\u0600-\u06FF\w\s-]/g, '')
+    .replace(/[\s_]+/g, '-')
     .replace(/-+/g, '-')
     .replace(/^-|-$/g, '');
   return `${item?.id}-${title}`;
