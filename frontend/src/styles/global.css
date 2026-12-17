@@ -943,3 +943,7 @@ html{scroll-padding-top:92px}.section,.page-header,.course-hero{scroll-margin-to
 .global-notification-action:hover{filter:brightness(1.06);transform:translateY(-1px)}
 .global-notification>button{flex:0 0 28px;width:28px;height:28px;border:0;border-radius:8px;background:transparent;color:var(--text);font-size:1.35rem;cursor:pointer}
 @media(max-width:600px){.global-notifications{top:calc(var(--header-height, 68px) + 8px);inset-inline:10px}.global-notification{padding:13px 14px;font-size:.84rem}}
+
+
+/* Compact login/register action inside the guest cart notice */
+.global-notification-action{padding:5px 12px!important;border-radius:8px!important;font-size:.76rem!important;line-height:1.5!important;min-height:30px}
