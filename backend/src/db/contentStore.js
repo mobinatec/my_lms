@@ -56,7 +56,7 @@ async function syncCourseRow(item) {
     const mediaId=videoMeta.mediaId||videoMeta.id||l.videoKey||null;
     await getPool().query(`INSERT INTO lessons(id,course_id,title,position,video_key,video_duration_seconds,metadata)
       VALUES($1,$2,$3,$4,$5,$6,$7::jsonb)
-      ON CONFLICT(id) DO UPDATE SET course_id=EXCLUDED.course_id,title=EXCLUDED.title,position=EXCLUDED.position,video_key=COALESCE(EXCLUDED.video_key,lessons.video_key),video_duration_seconds=COALESCE(EXCLUDED.video_duration_seconds,lessons.video_duration_seconds),metadata=EXCLUDED.metadata,updated_at=NOW()`,
+      ON CONFLICT(id) DO UPDATE SET course_id=EXCLUDED.course_id,title=EXCLUDED.title,position=EXCLUDED.position,video_key=EXCLUDED.video_key,video_duration_seconds=EXCLUDED.video_duration_seconds,metadata=EXCLUDED.metadata,updated_at=NOW()`,
       [lessonId,c.id,String(l.title||`جلسه ${i+1}`),i+1,mediaId,(Number.isFinite(Number(l.durationSeconds))?Math.round(Number(l.durationSeconds)):null),JSON.stringify({...l,videoMeta,videoKey:mediaId})]);
   }
   if(lessons.length===0) await getPool().query('DELETE FROM lessons WHERE course_id=$1',[c.id]);
@@ -188,7 +188,7 @@ async function save(type, item) {
         const l=lessons[i]||{}, lessonId=String(l.id||`${c.id}_lesson_${i+1}`), videoMeta=l.videoMeta||{}, mediaId=videoMeta.mediaId||videoMeta.id||l.videoKey||null;
         await client.query(`INSERT INTO lessons(id,course_id,title,position,video_key,video_duration_seconds,metadata)
           VALUES($1,$2,$3,$4,$5,$6,$7::jsonb)
-          ON CONFLICT(id) DO UPDATE SET course_id=EXCLUDED.course_id,title=EXCLUDED.title,position=EXCLUDED.position,video_key=COALESCE(EXCLUDED.video_key,lessons.video_key),video_duration_seconds=COALESCE(EXCLUDED.video_duration_seconds,lessons.video_duration_seconds),metadata=EXCLUDED.metadata,updated_at=NOW()`,
+          ON CONFLICT(id) DO UPDATE SET course_id=EXCLUDED.course_id,title=EXCLUDED.title,position=EXCLUDED.position,video_key=EXCLUDED.video_key,video_duration_seconds=EXCLUDED.video_duration_seconds,metadata=EXCLUDED.metadata,updated_at=NOW()`,
           [lessonId,c.id,String(l.title||`جلسه ${i+1}`),i+1,mediaId,(Number.isFinite(Number(l.durationSeconds))?Math.round(Number(l.durationSeconds)):null),JSON.stringify({...l,videoMeta,videoKey:mediaId})]);
       }
       // Do not delete database lessons during a course metadata save. The editor payload may be stale or omit normalized lesson rows; preserve existing lesson/media links unless an explicit lesson-delete operation is used.
@@ -249,7 +249,7 @@ async function save(type, item) {
         const l=lessons[i]||{}, lessonId=String(l.id||`${c.id}_lesson_${i+1}`), videoMeta=l.videoMeta||{}, mediaId=videoMeta.mediaId||videoMeta.id||l.videoKey||null;
         await client.query(`INSERT INTO lessons(id,course_id,title,position,video_key,video_duration_seconds,metadata)
           VALUES($1,$2,$3,$4,$5,$6,$7::jsonb)
-          ON CONFLICT(id) DO UPDATE SET course_id=EXCLUDED.course_id,title=EXCLUDED.title,position=EXCLUDED.position,video_key=COALESCE(EXCLUDED.video_key,lessons.video_key),video_duration_seconds=COALESCE(EXCLUDED.video_duration_seconds,lessons.video_duration_seconds),metadata=EXCLUDED.metadata,updated_at=NOW()`,
+          ON CONFLICT(id) DO UPDATE SET course_id=EXCLUDED.course_id,title=EXCLUDED.title,position=EXCLUDED.position,video_key=EXCLUDED.video_key,video_duration_seconds=EXCLUDED.video_duration_seconds,metadata=EXCLUDED.metadata,updated_at=NOW()`,
           [lessonId,c.id,String(l.title||`جلسه ${i+1}`),i+1,mediaId,(Number.isFinite(Number(l.durationSeconds))?Math.round(Number(l.durationSeconds)):null),JSON.stringify({...l,videoMeta,videoKey:mediaId})]);
       }
       // Do not delete database lessons during a course metadata save. The editor payload may be stale or omit normalized lesson rows; preserve existing lesson/media links unless an explicit lesson-delete operation is used.
