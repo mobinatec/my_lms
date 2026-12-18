@@ -120,7 +120,7 @@ export default function Header() {
               onClick={() => scrollTopIfCurrentRoute(link.to)}
               className={({ isActive }) => (isActive ? 'active' : '')}
             >
-              {link.key === 'about' ? 'تیم ما' : (settings?.content?.global?.[link.key] || link.label)}
+              {link.key === 'about' ? 'تیم ما' : (link.key === 'courses' ? 'دوره‌ها' : (settings?.content?.global?.[link.key] || link.label))}
             </NavLink>
           ))}
           {activeUser && <Link to="/cart" onClick={() => setOpen(false)}>{settings?.content?.global?.cart || 'سبد خرید'}</Link>}
