@@ -134,6 +134,20 @@ jobs:
             p48:'psychology-clinic.jpg',
             p49:'clinical-assessments.jpg'
           };;
+          const migrationPath = 'backend/src/db/contentStore.js';
+          let migrationSource = fs.readFileSync(migrationPath, 'utf8');
+          const nextMigrationId = `20261218_sync_portfolio_photo_paths_${Date.now()}`;
+          migrationSource = migrationSource.replace(
+            /const migrationId = '[^']+';/,
+            `const migrationId = '${nextMigrationId}';`
+          );
+          migrationSource = migrationSource.replace(
+            /Synchronized portfolio presentation fields \(v\\d+\)/,
+            `Synchronized portfolio presentation fields (${nextMigrationId})`
+          );
+          if (!migrationSource.includes(nextMigrationId)) throw new Error('Could not update portfolio photo sync migration ID');
+          fs.writeFileSync(migrationPath, migrationSource);
+
           for (const path of ['backend/src/modules/portfolio/data.json','frontend/src/data/portfolio/data.json']) {
             const rows = JSON.parse(fs.readFileSync(path,'utf8'));
             for (const item of rows) {
@@ -216,7 +230,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add frontend/public/project-photos backend/src/modules/portfolio/data.json frontend/src/data/portfolio/data.json
+          git add frontend/public/project-photos backend/src/modules/portfolio/data.json frontend/src/data/portfolio/data.json backend/src/db/contentStore.js
           if git diff --cached --quiet; then
             echo "Photo assets and portfolio mappings are already committed."
           else
