@@ -79,7 +79,6 @@ jobs:
           curl -fL 'https://images.unsplash.com/photo-1744551472900-d23f4997e1cd?auto=format&fit=crop&fm=jpg&q=82&w=1400' -o frontend/public/project-photos/fitness-coaching.jpg
           test "$(find frontend/public/project-photos -type f -name "*.jpg" | wc -l)" -eq 53
           file frontend/public/project-photos/*
-          test "$(find frontend/public/project-photos -type f -name "*.jpg" | wc -l)" -eq 36
       - name: Map local photos to portfolio entries (leave parts system untouched)
         run: |
           node <<'NODE'
@@ -134,7 +133,28 @@ jobs:
             p47:'web-scraping.jpg',
             p48:'psychology-clinic.jpg',
             p49:'clinical-assessments.jpg'
-          };;
+          };
+          const migrationPath = 'backend/src/db/contentStore.js';
+          let migrationSource = fs.readFileSync(migrationPath, 'utf8');
+          const nextMigrationId = `20261218_sync_portfolio_photo_paths_${Date.now()}`;
+          migrationSource = migrationSource.replace(
+            /const migrationId = '[^']+';/,
+            `const migrationId = '${nextMigrationId}';`
+          );
+          migrationSource = migrationSource.replace('Synchronized portfolio presentation fields (v15)', 'Synchronized portfolio presentation fields (photo catalog sync)');
+          if (!migrationSource.includes(nextMigrationId)) throw new Error('Could not update portfolio photo sync migration ID');
+          fs.writeFileSync(migrationPath, migrationSource);
+
+          const photoDirectory = 'frontend/public/project-photos';
+          for (const filename of fs.readdirSync(photoDirectory)) {
+            if (filename.toLowerCase().endsWith('.svg')) {
+              fs.unlinkSync(`${photoDirectory}/${filename}`);
+            }
+          }
+          if (fs.readdirSync(photoDirectory).some(filename => filename.toLowerCase().endsWith('.svg'))) {
+            throw new Error('SVG portfolio assets remain after replacing them with real photos');
+          }
+
           for (const path of ['backend/src/modules/portfolio/data.json','frontend/src/data/portfolio/data.json']) {
             const rows = JSON.parse(fs.readFileSync(path,'utf8'));
             for (const item of rows) {
@@ -217,7 +237,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add frontend/public/project-photos backend/src/modules/portfolio/data.json frontend/src/data/portfolio/data.json
+          git add frontend/public/project-photos backend/src/modules/portfolio/data.json frontend/src/data/portfolio/data.json backend/src/db/contentStore.js
           if git diff --cached --quiet; then
             echo "Photo assets and portfolio mappings are already committed."
           else
