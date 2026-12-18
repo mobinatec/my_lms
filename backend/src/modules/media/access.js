@@ -31,7 +31,7 @@ function findSource(mediaId){
 
 async function findLesson(filename, mediaId=null){
   const p=getPool();
-  const r=await p.query(`SELECT l.id,l.course_id AS "courseId",l.video_key AS "videoKey",c.title,c.course_type AS "courseType",c.access_plans AS "accessPlans",c.metadata
+  const r=await p.query(`SELECT l.id,l.course_id AS "courseId",l.video_key AS "videoKey",l.metadata AS "lessonMetadata",c.title,c.course_type AS "courseType",c.access_plans AS "accessPlans",c.metadata
     FROM lessons l JOIN courses c ON c.id=l.course_id
     WHERE l.video_key=$1
        OR ($4::text IS NOT NULL AND l.video_key=$4)
@@ -54,6 +54,7 @@ async function issueForRequest(req,mediaId){
   const lesson=await findLesson(source.filename,mediaId);
   if(!lesson)throw Object.assign(new Error('این فایل به هیچ جلسه‌ای متصل نیست'),{status:404});
   if(user?.status==='suspended')throw Object.assign(new Error('حساب کاربری تعلیق شده است'),{status:403});
+  if(!user && lesson.lessonMetadata?.free!==true)throw Object.assign(new Error('این جلسه برای مهمان قابل مشاهده نیست؛ ابتدا وارد حساب شوید.'),{status:403});
   let access;
   if(user?.role==='admin'||user?.permissions?.includes('*'))access={allowed:true,plan:'admin'};
   else access=await subscriptions.accessForCourse(user?.legacy_id||user?.id,nullSafeCourse(lesson));
