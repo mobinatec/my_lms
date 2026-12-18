@@ -36,7 +36,8 @@ async function removeLesson(courseId, lessonId) {
     await client.query('UPDATE courses SET metadata=$2::jsonb,updated_at=NOW() WHERE id=$1',
       [String(courseId), JSON.stringify(payload)]);
     await client.query('DELETE FROM lesson_progress WHERE lesson_id=$1', [String(lessonId)]);
-    await client.query('DELETE FROM media_attachment_history WHERE lesson_id=$1', [String(lessonId)]);
+    const historyTable = await client.query("SELECT to_regclass('public.media_attachment_history') AS name");
+    if (historyTable.rows[0]?.name) await client.query('DELETE FROM media_attachment_history WHERE lesson_id=$1', [String(lessonId)]);
     await client.query('DELETE FROM lessons WHERE id=$1 AND course_id=$2', [String(lessonId), String(courseId)]);
     await client.query('COMMIT');
     return true;
