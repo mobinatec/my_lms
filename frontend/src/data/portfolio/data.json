@@ -50,7 +50,7 @@
     "year": 1403,
     "accent": "#facc15",
     "images": [
-      "/project-photos/finance-accounting.jpg"
+      "/project-photos/digital-banking.svg"
     ]
   },
   {
@@ -470,7 +470,7 @@
     "year": 1404,
     "accent": "#facc15",
     "images": [
-      "/project-photos/digital-commerce.jpg"
+      "/project-photos/personal-finance.svg"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -514,7 +514,7 @@
     "year": 1405,
     "accent": "#818cf8",
     "images": [
-      "/project-photos/construction-site.jpg"
+      "/project-photos/civic-services.svg"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -646,7 +646,7 @@
     "year": 1404,
     "accent": "#94a3b8",
     "images": [
-      "/project-photos/team-collaboration.jpg"
+      "/project-photos/legal-services.svg"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -866,7 +866,7 @@
     "year": 1405,
     "accent": "#f97316",
     "images": [
-      "/project-photos/travel-landscape.jpg"
+      "/project-photos/travel-planning.svg"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -910,7 +910,7 @@
     "year": 1404,
     "accent": "#0ea5e9",
     "images": [
-      "/project-photos/clinic-consultation.jpg"
+      "/project-photos/insurance-services.svg"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -954,7 +954,7 @@
     "year": 1405,
     "accent": "#a3e635",
     "images": [
-      "/project-photos/team-collaboration.jpg"
+      "/project-photos/project-management.svg"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -1218,7 +1218,7 @@
     "year": 1405,
     "accent": "#f59e0b",
     "images": [
-      "/project-photos/construction-site.jpg"
+      "/project-photos/construction-projects.svg"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -1742,7 +1742,7 @@
     "year": 1405,
     "accent": "#f59e0b",
     "images": [
-      "/project-photos/fitness-mobile-app.jpg"
+      "/project-photos/fitness-coaching.svg"
     ],
     "demoType": "showcase",
     "demoData": {
