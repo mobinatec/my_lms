@@ -66,7 +66,7 @@ async function syncCourseRow(item) {
 async function syncPortfolioPresentation() {
   const pool = getPool();
   const client = await pool.connect();
-  const migrationId = '20261218_sync_portfolio_photo_paths_v15';
+  const migrationId = '20261218_sync_portfolio_photo_paths_1797579202931';
   const fields = [
     'images',
     'demoGallery'
@@ -110,7 +110,7 @@ async function syncPortfolioPresentation() {
       [migrationId]
     );
     await client.query('COMMIT');
-    console.log(`✔ Synchronized portfolio presentation fields (v15): ${updated} records`);
+    console.log(`✔ Synchronized portfolio presentation fields (photo catalog sync): ${updated} records`);
   } catch (error) {
     await client.query('ROLLBACK');
     throw error;

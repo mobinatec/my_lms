@@ -43,4 +43,22 @@ Pexels photographs are used under the Pexels License (https://www.pexels.com/lic
 - psychology-clinic.jpg — Professional consultation setting, Unsplash photo ID 1573496359142-b8d87734a5a2 (Unsplash License)
 - clinical-assessments.jpg — Digital questionnaire and assessment workflow concept, Unsplash photo ID 1516321318423-f06f85e504b3 (Unsplash License)
 
+- digital-banking.jpg — Unsplash photo ID 1681825984459-47ee999da245 (Unsplash License; portfolio project p3)
+- home-services.jpg — Unsplash photo ID 1783587616528-a37972228563 (Unsplash License; portfolio project p8)
+- hr-portal.jpg — Unsplash photo ID 1758520144427-ddb02ac74e9d (Unsplash License; portfolio project p10)
+- events-ticketing.jpg — Unsplash photo ID 1470229722913-7c0e2dbbafd3 (Unsplash License; portfolio project p14)
+- personal-finance.jpg — Unsplash photo ID 1772588627342-5ec373e236d8 (Unsplash License; portfolio project p15)
+- civic-services.jpg — Unsplash photo ID 1790207121446-c16d9fca2562 (Unsplash License; portfolio project p16)
+- logistics-hub.jpg — Unsplash photo ID 1740914994657-f1cdffdc418e (Unsplash License; portfolio project p17)
+- legal-services.jpg — Unsplash photo ID 1765868017186-18a3fc4c2942 (Unsplash License; portfolio project p19)
+- food-supply.jpg — Unsplash photo ID 1777827666784-0344a987f45b (Unsplash License; portfolio project p21)
+- renewable-energy.jpg — Unsplash photo ID 1630770147528-3c38bc9e05a6 (Unsplash License; portfolio project p22)
+- travel-planning.jpg — Unsplash photo ID 1655722723663-75b47de17a31 (Unsplash License; portfolio project p24)
+- insurance-services.jpg — Unsplash photo ID 1789551479810-96e50efdeebb (Unsplash License; portfolio project p25)
+- project-management.jpg — Unsplash photo ID 1743385779347-1549dabf1320 (Unsplash License; portfolio project p26)
+- telehealth-booking.jpg — Unsplash photo ID 1758691461932-d0aa0ebf6b31 (Unsplash License; portfolio project p27)
+- sales-analytics.jpg — Unsplash photo ID 1768839722382-d483ad9b079a (Unsplash License; portfolio project p30)
+- construction-projects.jpg — Unsplash photo ID 1609867271967-a82f85c48531 (Unsplash License; portfolio project p32)
+- fitness-coaching.jpg — Unsplash photo ID 1744551472900-d23f4997e1cd (Unsplash License; portfolio project p44)
+
 No image is assigned to the parts-procurement entry; its existing content remains unchanged.

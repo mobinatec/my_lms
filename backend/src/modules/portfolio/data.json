@@ -50,7 +50,7 @@
     "year": 1403,
     "accent": "#facc15",
     "images": [
-      "/project-photos/digital-banking.svg"
+      "/project-photos/digital-banking.jpg"
     ]
   },
   {
@@ -239,7 +239,7 @@
     "year": 1405,
     "accent": "#a78bfa",
     "images": [
-      "/project-photos/home-services.svg"
+      "/project-photos/home-services.jpg"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -327,7 +327,7 @@
     "year": 1405,
     "accent": "#34d399",
     "images": [
-      "/project-photos/hr-portal.svg"
+      "/project-photos/hr-portal.jpg"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -503,7 +503,7 @@
     "year": 1405,
     "accent": "#f472b6",
     "images": [
-      "/project-photos/events-ticketing.svg"
+      "/project-photos/events-ticketing.jpg"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -547,7 +547,7 @@
     "year": 1404,
     "accent": "#facc15",
     "images": [
-      "/project-photos/personal-finance.svg"
+      "/project-photos/personal-finance.jpg"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -591,7 +591,7 @@
     "year": 1405,
     "accent": "#818cf8",
     "images": [
-      "/project-photos/civic-services.svg"
+      "/project-photos/civic-services.jpg"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -635,7 +635,7 @@
     "year": 1404,
     "accent": "#4ade80",
     "images": [
-      "/project-photos/logistics-hub.svg"
+      "/project-photos/logistics-hub.jpg"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -723,7 +723,7 @@
     "year": 1404,
     "accent": "#94a3b8",
     "images": [
-      "/project-photos/legal-services.svg"
+      "/project-photos/legal-services.jpg"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -811,7 +811,7 @@
     "year": 1404,
     "accent": "#22c55e",
     "images": [
-      "/project-photos/food-supply.svg"
+      "/project-photos/food-supply.jpg"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -855,7 +855,7 @@
     "year": 1405,
     "accent": "#eab308",
     "images": [
-      "/project-photos/renewable-energy.svg"
+      "/project-photos/renewable-energy.jpg"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -943,7 +943,7 @@
     "year": 1405,
     "accent": "#f97316",
     "images": [
-      "/project-photos/travel-planning.svg"
+      "/project-photos/travel-planning.jpg"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -987,7 +987,7 @@
     "year": 1404,
     "accent": "#0ea5e9",
     "images": [
-      "/project-photos/insurance-services.svg"
+      "/project-photos/insurance-services.jpg"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -1031,7 +1031,7 @@
     "year": 1405,
     "accent": "#a3e635",
     "images": [
-      "/project-photos/project-management.svg"
+      "/project-photos/project-management.jpg"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -1075,7 +1075,7 @@
     "year": 1404,
     "accent": "#d946ef",
     "images": [
-      "/project-photos/telehealth-booking.svg"
+      "/project-photos/telehealth-booking.jpg"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -1208,7 +1208,7 @@
     "year": 1405,
     "accent": "#14b8a6",
     "images": [
-      "/project-photos/sales-analytics.svg"
+      "/project-photos/sales-analytics.jpg"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -1295,7 +1295,7 @@
     "year": 1405,
     "accent": "#f59e0b",
     "images": [
-      "/project-photos/construction-projects.svg"
+      "/project-photos/construction-projects.jpg"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -1819,7 +1819,7 @@
     "year": 1405,
     "accent": "#f59e0b",
     "images": [
-      "/project-photos/fitness-coaching.svg"
+      "/project-photos/fitness-coaching.jpg"
     ],
     "demoType": "showcase",
     "demoData": {
