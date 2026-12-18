@@ -22,6 +22,7 @@ export const authLogin=(identifier,password)=>client.post('/auth/login',{identif
 export const authRegister=(payload)=>client.post('/auth/register',payload).then(r=>r.data);
 const userRequest=(method,url,data)=>client({method,url,data,headers:{Authorization:`Bearer ${localStorage.getItem('codesazan-user-token')||''}`}}).then(r=>r.data);
 export const getCourseDetail=id=>client.get(`/learning/courses/${id}`).then(r=>r.data.data||null);
+export const deleteAdminCourseLesson=(courseId,lessonId)=>adminRequest('delete',`/admin/courses/${encodeURIComponent(courseId)}/lessons/${encodeURIComponent(lessonId)}`);
 export const enrollCourse=(id,plan)=>userRequest('post',`/learning/courses/${id}/enroll`,{plan}).then(r=>r.data);
 export const getMyEnrollments=()=>userRequest('get','/learning/me/enrollments').then(r=>r.data);
 export const getAssignedReviews=()=>userRequest('get','/learning/me/reviews/assigned').then(r=>r.data);
