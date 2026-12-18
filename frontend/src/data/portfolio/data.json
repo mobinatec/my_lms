@@ -162,7 +162,7 @@
     "year": 1405,
     "accent": "#a78bfa",
     "images": [
-      "/project-photos/auto-workshop.jpg"
+      "/project-photos/home-services.svg"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -250,7 +250,7 @@
     "year": 1405,
     "accent": "#34d399",
     "images": [
-      "/project-photos/classroom-whiteboard.jpg"
+      "/project-photos/hr-portal.svg"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -426,7 +426,7 @@
     "year": 1405,
     "accent": "#f472b6",
     "images": [
-      "/project-photos/live-streaming.jpg"
+      "/project-photos/events-ticketing.svg"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -558,7 +558,7 @@
     "year": 1404,
     "accent": "#4ade80",
     "images": [
-      "/project-photos/warehouse-management.jpg"
+      "/project-photos/logistics-hub.svg"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -602,7 +602,7 @@
     "year": 1405,
     "accent": "#c084fc",
     "images": [
-      "/project-photos/classroom-male-lecture.jpg"
+      "/project-photos/language-classroom.jpg"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -734,7 +734,7 @@
     "year": 1404,
     "accent": "#22c55e",
     "images": [
-      "/project-photos/agriculture-wheat-harvest.jpg"
+      "/project-photos/food-supply.svg"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -778,7 +778,7 @@
     "year": 1405,
     "accent": "#eab308",
     "images": [
-      "/project-photos/travel-landscape.jpg"
+      "/project-photos/renewable-energy.svg"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -998,7 +998,7 @@
     "year": 1404,
     "accent": "#d946ef",
     "images": [
-      "/project-photos/clinic-consultation.jpg"
+      "/project-photos/telehealth-booking.svg"
     ],
     "demoType": "showcase",
     "demoData": {
@@ -1131,7 +1131,7 @@
     "year": 1405,
     "accent": "#14b8a6",
     "images": [
-      "/project-photos/team-collaboration.jpg"
+      "/project-photos/sales-analytics.svg"
     ],
     "demoType": "showcase",
     "demoData": {
