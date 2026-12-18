@@ -60,5 +60,6 @@ r.delete('/media/:id',p('lessons.manage'),c.media.remove);
 r.get('/courses',p('courses.view'),c.courses.list);
 r.post('/courses',p('courses.manage'),c.courses.create);
 r.put('/courses/:id',p('courses.manage'),c.courses.update);
+r.delete('/courses/:id/lessons/:lessonId',p('courses.manage'),c.courses.removeLesson);
 r.delete('/courses/:id',p('courses.manage'),c.courses.remove);
 module.exports=r;
