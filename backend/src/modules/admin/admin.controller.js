@@ -34,7 +34,8 @@ const courses={
  list:asyncHandler(async(req,res)=>res.json({success:true,data:await coursesService.getAll(req.query||{})})),
  create:asyncHandler(async(req,res)=>res.status(201).json({success:true,data:await coursesService.create(req.body||{})})),
  update:asyncHandler(async(req,res)=>{const x=await coursesService.update(req.params.id,req.body||{});if(!x)return res.status(404).json({success:false});res.json({success:true,data:x})}),
- remove:asyncHandler(async(req,res)=>{if(!(await coursesService.remove(req.params.id)))return res.status(404).json({success:false});res.json({success:true})})
+ remove:asyncHandler(async(req,res)=>{if(!(await coursesService.remove(req.params.id)))return res.status(404).json({success:false});res.json({success:true})}),
+ removeLesson:asyncHandler(async(req,res)=>{if(!(await coursesService.removeLesson(req.params.id,req.params.lessonId)))return res.status(404).json({success:false,message:'جلسه پیدا نشد'});res.json({success:true})})
 };
 const media={
   list:asyncHandler(async(req,res)=>res.json({success:true,data:await mediaAdmin.list()})),
