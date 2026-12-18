@@ -133,7 +133,7 @@ jobs:
             p47:'web-scraping.jpg',
             p48:'psychology-clinic.jpg',
             p49:'clinical-assessments.jpg'
-          };;
+          };
           const migrationPath = 'backend/src/db/contentStore.js';
           let migrationSource = fs.readFileSync(migrationPath, 'utf8');
           const nextMigrationId = `20261218_sync_portfolio_photo_paths_${Date.now()}`;
@@ -141,10 +141,7 @@ jobs:
             /const migrationId = '[^']+';/,
             `const migrationId = '${nextMigrationId}';`
           );
-          migrationSource = migrationSource.replace(
-            /Synchronized portfolio presentation fields \(v\\d+\)/,
-            `Synchronized portfolio presentation fields (${nextMigrationId})`
-          );
+          migrationSource = migrationSource.replace('Synchronized portfolio presentation fields (v15)', 'Synchronized portfolio presentation fields (photo catalog sync)');
           if (!migrationSource.includes(nextMigrationId)) throw new Error('Could not update portfolio photo sync migration ID');
           fs.writeFileSync(migrationPath, migrationSource);
 
