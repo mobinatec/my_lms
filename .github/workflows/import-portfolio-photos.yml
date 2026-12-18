@@ -79,7 +79,6 @@ jobs:
           curl -fL 'https://images.unsplash.com/photo-1744551472900-d23f4997e1cd?auto=format&fit=crop&fm=jpg&q=82&w=1400' -o frontend/public/project-photos/fitness-coaching.jpg
           test "$(find frontend/public/project-photos -type f -name "*.jpg" | wc -l)" -eq 53
           file frontend/public/project-photos/*
-          test "$(find frontend/public/project-photos -type f -name "*.jpg" | wc -l)" -eq 36
       - name: Map local photos to portfolio entries (leave parts system untouched)
         run: |
           node <<'NODE'
