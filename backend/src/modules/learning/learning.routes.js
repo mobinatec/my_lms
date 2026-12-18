@@ -6,7 +6,7 @@ const authService=require('../auth/auth.service');
 async function requestUser(req){const token=(req.headers.authorization||'').replace(/^Bearer\s+/,'').trim();return token?authService.me(token):null;}
 const r=express.Router();
 
-r.get('/courses',async(req,res,next)=>{try{res.json({success:true,data:await coursesDb.getAll(req.query||{})})}catch(e){next(e)}});
+r.get('/courses',async(req,res,next)=>{try{const user=await requestUser(req);const courses=await coursesDb.getAll(req.query||{});res.json({success:true,data:user?courses:courses.map(course=>({...course,lessons:(course.lessons||[]).filter(lesson=>lesson?.free===true)}))})}catch(e){next(e)}});
 r.get('/courses/:id',async(req,res,next)=>{try{const c=await coursesDb.getById(req.params.id);if(!c)return res.status(404).json({success:false});const user=await requestUser(req);const lessons=Array.isArray(c.lessons)?c.lessons:[];const visibleLessons=user?lessons:lessons.filter(lesson=>lesson?.free===true);res.json({success:true,data:{...c,lessons:visibleLessons,reviews:await s.reviews(c.id)}})}catch(e){next(e)}});
 r.post('/courses/:id/enroll',auth,async(req,res,next)=>{try{res.status(201).json({success:true,data:await s.enroll(req.user.id,req.params.id,req.body?.plan)})}catch(e){res.status(400).json({success:false,message:e.message})}});
 r.post('/teacher/courses',auth,async(req,res,next)=>{try{if(req.user.role!=='teacher'&&req.user.role!=='admin')return res.status(403).json({success:false,message:'دسترسی ثبت دوره مجاز نیست'});const x=await s.createCourse({...req.body,createdBy:req.user.id,teacherId:req.user.id,teacher:req.user.name});res.status(201).json({success:true,data:x})}catch(e){next(e)}});
