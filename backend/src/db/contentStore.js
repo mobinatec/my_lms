@@ -150,7 +150,7 @@ async function all(type, { category, level } = {}) {
   const params = [type];
   if (category && type === 'portfolio') { sql += ` AND payload->>'category'=$2`; params.push(category); }
   if (level && type === 'courses') { sql += ` AND payload->>'level'=$2`; params.push(level); }
-  sql += " ORDER BY CASE WHEN jsonb_typeof(payload->'sortOrder') = 'number' THEN (payload->>'sortOrder')::INTEGER ELSE NULL END ASC NULLS LAST, created_at ASC";
+  sql += type === 'blog' ? ' ORDER BY created_at DESC' : " ORDER BY CASE WHEN jsonb_typeof(payload->'sortOrder') = 'number' THEN (payload->>'sortOrder')::INTEGER ELSE NULL END ASC NULLS LAST, created_at ASC";
   const r = await pool.query(sql, params);
   return r.rows.map(x => x.payload);
 }
