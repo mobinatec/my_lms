@@ -37,9 +37,16 @@
         "knowsAbout": ["طراحی وب‌سایت", "توسعه نرم‌افزار اختصاصی", "توسعه وب‌اپلیکیشن", "مشاوره فناوری اطلاعات", "آموزش برنامه‌نویسی"]
       }
     </script>
-  </head>
+  <style>
+.app-preloader{position:fixed;inset:0;z-index:999999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#15365a 0%,#0b1c32 48%,#06101e 100%);color:#eff9ff;font-family:Vazirmatn,Tahoma,sans-serif}
+.loader-card{width:min(440px,calc(100vw - 36px));padding:34px 26px 26px;border:1px solid rgba(119,205,255,.2);border-radius:26px;background:linear-gradient(145deg,rgba(17,42,69,.9),rgba(7,20,37,.9));box-shadow:0 28px 90px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.06);text-align:center}
+.loader-brand{display:flex;align-items:center;justify-content:center;gap:12px}.loader-brand-mark{display:grid;place-items:center;width:52px;height:52px;border-radius:17px;background:linear-gradient(135deg,#20c5ef,#5269f5);box-shadow:0 8px 26px rgba(32,197,239,.28);font:800 17px 'JetBrains Mono',monospace;color:#fff}.loader-brand strong{display:block;font-size:21px;font-weight:900;letter-spacing:-.5px}.loader-brand small{display:block;margin-top:3px;color:#8daeca;font-size:11px}
+.loader-message{margin-top:30px;color:#e5f5ff;font-size:14px;font-weight:700}.loader-road{position:relative;width:270px;max-width:100%;height:72px;margin:6px auto 0;overflow:hidden}.loader-road-line{position:absolute;left:0;right:0;bottom:10px;height:2px;background:linear-gradient(90deg,transparent,#3b759a 18%,#3b759a 82%,transparent)}.loader-road-line:after{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:repeating-linear-gradient(90deg,transparent 0 15px,#a7dfff 15px 29px,transparent 29px 44px);opacity:.65}.loader-car{position:absolute;left:calc(50% - 60px);top:6px;width:120px;height:58px;filter:drop-shadow(0 7px 8px rgba(0,0,0,.35));animation:loader-drive 2.4s ease-in-out infinite alternate}.loader-headlight{animation:loader-lights 1.15s ease-in-out infinite alternate;filter:drop-shadow(0 0 5px #fff3a1)}.loader-caption{color:#7899b8;font-size:11px;letter-spacing:.2px}
+@keyframes loader-drive{from{translate:-68px 0}to{translate:68px 0}}@keyframes loader-lights{from{opacity:.55}to{opacity:1;filter:drop-shadow(0 0 11px #fff3a1)}}
+@media(prefers-reduced-motion:reduce){.loader-car,.loader-headlight{animation:none}}
+</style>\n  </head>
   <body>
-    <div id="root"></div>
+    <div id="app-preloader" class="app-preloader" role="status" aria-live="polite"><div class="loader-card"><div class="loader-brand"><span class="loader-brand-mark">&lt;/&gt;</span><div><strong>مبینا فناوران</strong><small>راهکارهای هوشمند دیجیتال</small></div></div><div class="loader-message">در حال آماده‌سازی تجربه شما</div><div class="loader-road"><span class="loader-road-line"></span><svg class="loader-car" viewBox="0 0 120 58" aria-hidden="true"><path d="M15 38 20 24Q22 19 29 18L40 7Q43 4 50 4H77Q83 4 87 10L98 25Q107 27 109 34L111 43H9L11 39Z" fill="#19b7e8" stroke="#b8f1ff" stroke-width="2"/><path d="m43 9-9 12h51L77 9Z" fill="#102d49" stroke="#8de7ff" stroke-width="1.5"/><path d="M12 30 25 27 23 37 10 39Z" fill="#fff6b8" class="loader-headlight"/><path d="m108 30-12-3 2 10 12 2Z" fill="#fff6b8" class="loader-headlight"/><path d="M24 43h72" stroke="#062039" stroke-width="3"/><circle cx="32" cy="44" r="8" fill="#071322" stroke="#9db5c8" stroke-width="2"/><circle cx="88" cy="44" r="8" fill="#071322" stroke="#9db5c8" stroke-width="2"/><circle cx="32" cy="44" r="3" fill="#d5e8f4"/><circle cx="88" cy="44" r="3" fill="#d5e8f4"/></svg></div><div class="loader-caption">چند لحظه صبر کنید…</div></div></div>\n    <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
