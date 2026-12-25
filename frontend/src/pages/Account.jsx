@@ -33,7 +33,6 @@ export default function Account(){
  const sendReply=async()=>{if(!reply.trim()||!ticket)return;setBusy(true);try{await replyMyTicket(ticket.id,reply);setReply('');setTicket(await getMyTicket(ticket.id));await loadTickets()}catch(e){setTicketMsg(e?.response?.data?.message||'ارسال پاسخ ناموفق بود')}finally{setBusy(false)}};
  const closeTicket=async()=>{if(!ticket)return;setBusy(true);try{await closeMyTicket(ticket.id);setTicket(await getMyTicket(ticket.id));await loadTickets()}catch(e){setTicketMsg(e?.response?.data?.message||'بستن تیکت ناموفق بود')}finally{setBusy(false)}};
  const go=key=>{setActive(key);setTicketMsg('');window.scrollTo({top:0,behavior:'smooth'})};
- const logout=()=>{localStorage.removeItem('codesazan-user');localStorage.removeItem('codesazan-user-token');window.location.href='/auth'};
  const unread=notifications.unread||0;
  const photo=v.profile?.photo||'';
 
