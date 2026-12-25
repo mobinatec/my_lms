@@ -28,6 +28,7 @@ const Cart = lazy(() => import('./pages/Cart.jsx'));
 const ContractSign = lazy(() => import('./pages/ContractSign.jsx'));
 
 export default function App() {
+  useEffect(() => { document.getElementById('app-preloader')?.remove(); }, []);
   return (
     <Layout>
       <Suspense fallback={<LoadingScreen />}>
